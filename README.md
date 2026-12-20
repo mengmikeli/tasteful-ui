@@ -2,7 +2,7 @@
 
 Experimental, plug-and-play interaction craft for **Next.js App Router**, **Tailwind CSS**, and **shadcn/ui** on Vercel/shadcn's **ui-sdk** base (`@ui-sdk/core`, `@ui-sdk/react`).
 
-The showcase plays each upgrade as **Stock vs Tasteful**, side by side, so the difference is easy to record.
+The showcase plays each upgrade as **Stock vs Tasteful**, side by side, so the difference is easy to record. The front page at `/` is a curated landing; the library lives at `/components` and `/components/[slug]`.
 
 ## Quickstart
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Press `d` or use the theme button to switch light and dark mode.
+Open [http://localhost:3000](http://localhost:3000). Browse the library at [http://localhost:3000/components](http://localhost:3000/components). Press `d` or use the theme button to switch light and dark mode.
 
 ```bash
 npm run build
@@ -39,7 +39,7 @@ Published ui-sdk agent APIs used here: `createAgent` (`@ui-sdk/react/agent`) and
 | 6 | Toast pause on hover/focus + friction swipe | `toast-pause-friction` |
 | 7 | HoverCard safe bridge + instant tooltip handoff | `safe-hover-tooltip` |
 
-Guides live in [`public/guides`](./public/guides). The agent index is [`public/llms.txt`](./public/llms.txt).
+Guides live in [`public/guides`](./public/guides). The agent index is [`public/llms.txt`](./public/llms.txt). Each component page links to its guide with **View as Markdown**.
 
 ## Registry
 
