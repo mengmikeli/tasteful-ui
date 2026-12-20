@@ -3,8 +3,10 @@
 > Experimental interaction craft for shadcn/ui on the ui-sdk base. Seven Stock vs Tasteful upgrades, a custom registry, and an agent skill.
 
 Showcase: /
+Components: /components
 Agent skill: /skills/SKILL.md
 Source skill: skills/tasteful-ui/SKILL.md
+Machine-readable index: /llms.txt
 
 ## Stack
 
@@ -13,32 +15,46 @@ Source skill: skills/tasteful-ui/SKILL.md
 - shadcn/ui (`style: ui-sdk-nova`, `base: ui-sdk`)
 - `@ui-sdk/core` and `@ui-sdk/react`
 
+## Pages
+
+- Front page: /
+- Component library: /components
+- For agents: /#for-agents
+
 ## The 7 v1 upgrades
 
 1. Popover / DropdownMenu — origin-aware and flip-aware
+   - Page: /components/origin-aware-popover
    - Guide: /guides/origin-aware-popover.md
    - Registry: /r/origin-aware-popover.json
 2. Button — stable-width label swap
+   - Page: /components/stable-label-swap
    - Guide: /guides/stable-label-swap.md
    - Registry: /r/stable-label-swap.json
 3. Button — hold to delete
+   - Page: /components/hold-to-delete
    - Guide: /guides/hold-to-delete.md
    - Registry: /r/hold-to-delete.json
 4. Dialog — exit faster than enter
+   - Page: /components/exit-faster-than-enter
    - Guide: /guides/exit-faster-than-enter.md
    - Registry: /r/exit-faster-than-enter.json
 5. Command menu — highlight moves, not the list
+   - Page: /components/cmdk-highlight-nearest
    - Guide: /guides/cmdk-highlight-nearest.md
    - Registry: /r/cmdk-highlight-nearest.json
 6. Toast — pause on hover/focus and friction swipe-dismiss
+   - Page: /components/toast-pause-friction
    - Guide: /guides/toast-pause-friction.md
    - Registry: /r/toast-pause-friction.json
 7. HoverCard and Tooltip — safe bridge and instant toolbar handoff
+   - Page: /components/safe-hover-tooltip
    - Guide: /guides/safe-hover-tooltip.md
    - Registry: /r/safe-hover-tooltip.json
 
 Bundle: /r/tasteful-all.json
 Shared helpers: /r/craft.json
+Registry index: /r/registry.json
 
 ## Install
 
