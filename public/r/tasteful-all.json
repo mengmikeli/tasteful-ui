@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tasteful-all",
+  "title": "All tasteful-ui v1 upgrades",
+  "description": "Install every v1 interaction craft upgrade.",
+  "registryDependencies": [
+    "https://tasteful-ui.vercel.app/r/origin-aware-popover.json",
+    "https://tasteful-ui.vercel.app/r/stable-label-swap.json",
+    "https://tasteful-ui.vercel.app/r/hold-to-delete.json",
+    "https://tasteful-ui.vercel.app/r/exit-faster-than-enter.json",
+    "https://tasteful-ui.vercel.app/r/cmdk-highlight-nearest.json",
+    "https://tasteful-ui.vercel.app/r/toast-pause-friction.json",
+    "https://tasteful-ui.vercel.app/r/safe-hover-tooltip.json"
+  ],
+  "files": [
+    {
+      "path": "registry/tasteful/tasteful-all.ts",
+      "content": "export { OriginAwareMenu } from \"./origin-aware-menu\"\nexport { StableLabelButton } from \"./stable-label-button\"\nexport { HoldToDelete } from \"./hold-to-delete\"\nexport { AsymmetricDialog } from \"./asymmetric-dialog\"\nexport { NearestCommand } from \"./nearest-command\"\nexport { TastefulToast } from \"./tasteful-toast\"\nexport { SafeHoverCard } from \"./safe-hover-card\"\nexport { InstantTooltipToolbar } from \"./instant-tooltip-toolbar\"\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:block"
+}

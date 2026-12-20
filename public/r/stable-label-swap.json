@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stable-label-swap",
+  "title": "Stable-width label swap",
+  "description": "Stack every button label in one grid cell so neighbouring controls never shift.",
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/tasteful/stable-label-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\ntype StableLabelButtonProps = Omit<\n  React.ComponentProps<typeof Button>,\n  \"children\"\n> & {\n  labels: readonly string[]\n  index?: number\n  defaultIndex?: number\n  onIndexChange?: (index: number) => void\n}\n\nfunction StableLabelButton({\n  labels,\n  index,\n  defaultIndex = 0,\n  onIndexChange,\n  className,\n  onClick,\n  ...props\n}: StableLabelButtonProps) {\n  const [uncontrolled, setUncontrolled] = React.useState(defaultIndex)\n  const current = index ?? uncontrolled\n  const label = labels[current] ?? labels[0]\n\n  return (\n    <Button\n      className={cn(\"relative\", className)}\n      onClick={(event, details) => {\n        onClick?.(event, details)\n        if (event.defaultPrevented) return\n        const next = (current + 1) % labels.length\n        if (index === undefined) setUncontrolled(next)\n        onIndexChange?.(next)\n      }}\n      {...props}\n    >\n      <span className=\"inline-grid justify-items-center\" aria-hidden=\"true\">\n        {labels.map((item, i) => (\n          <span\n            key={item}\n            data-on={i === current ? \"true\" : \"false\"}\n            className=\"col-start-1 row-start-1 whitespace-nowrap transition-opacity duration-150 ease-out data-[on=false]:opacity-0 motion-reduce:transition-none\"\n          >\n            {item}\n          </span>\n        ))}\n      </span>\n      <span className=\"sr-only\">{label}</span>\n    </Button>\n  )\n}\n\nexport { StableLabelButton }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

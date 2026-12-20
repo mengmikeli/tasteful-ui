@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "craft",
+  "title": "Craft helpers",
+  "description": "Shared helpers for origin measurement, swipe damping, and hover-card safe bridges.",
+  "files": [
+    {
+      "path": "lib/craft.ts",
+      "content": "export function prefersReducedMotion() {\n  if (typeof window === \"undefined\") return false\n  return window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n}\n\n/** Rubber-band damping for a drag in the disallowed direction. */\nexport function dampSwipe(distance: number, limit = 24, k = 1.4) {\n  const magnitude = Math.abs(distance)\n  return -limit * (1 - 1 / ((magnitude / limit) * k + 1))\n}\n\nexport type LandedOrigin = {\n  x: \"left\" | \"right\"\n  y: \"top\" | \"bottom\"\n  flippedAbove: boolean\n  label: string\n}\n\n/** Read transform-origin from the box that actually landed after collision handling. */\nexport function originFromLandedBox(\n  trigger: DOMRect,\n  content: DOMRect\n): LandedOrigin {\n  const flippedAbove = content.bottom <= trigger.top + 1\n  const anchorOnRight = trigger.left + trigger.width / 2 > content.left + content.width / 2\n  const x = anchorOnRight ? \"right\" : \"left\"\n  const y = flippedAbove ? \"bottom\" : \"top\"\n  return {\n    x,\n    y,\n    flippedAbove,\n    label: `${y} ${x}${flippedAbove ? \" (flipped above the trigger)\" : \"\"}`,\n  }\n}\n\nexport function applyOrigin(el: HTMLElement, origin: LandedOrigin) {\n  el.style.setProperty(\"--ox\", origin.x === \"right\" ? \"100%\" : \"0%\")\n  el.style.setProperty(\"--oy\", origin.y === \"bottom\" ? \"100%\" : \"0%\")\n  el.style.transformOrigin = `${origin.x} ${origin.y}`\n}\n\ntype Point = { x: number; y: number }\n\nfunction pointInTriangle(p: Point, a: Point, b: Point, c: Point) {\n  const area = (p1: Point, p2: Point, p3: Point) =>\n    (p1.x * (p2.y - p3.y) + p2.x * (p3.y - p1.y) + p3.x * (p1.y - p2.y)) / 2\n  const areaAll = Math.abs(area(a, b, c))\n  const areaSum =\n    Math.abs(area(p, b, c)) + Math.abs(area(a, p, c)) + Math.abs(area(a, b, p))\n  return Math.abs(areaAll - areaSum) < 0.75\n}\n\n/** Invisible diagonal-safe triangle from the last pointer point to the hover card. */\nexport function pointerInSafeBridge(\n  point: Point,\n  from: Point,\n  card: DOMRect\n) {\n  const corners: Point[] = [\n    { x: card.left, y: card.top },\n    { x: card.right, y: card.top },\n    { x: card.left, y: card.bottom },\n    { x: card.right, y: card.bottom },\n  ]\n  const nearest = [...corners].sort(\n    (a, b) =>\n      (a.x - from.x) ** 2 + (a.y - from.y) ** 2 - ((b.x - from.x) ** 2 + (b.y - from.y) ** 2)\n  )\n  return (\n    pointInTriangle(point, from, nearest[0], nearest[1]) ||\n    pointInTriangle(point, from, nearest[0], nearest[2])\n  )\n}\n",
+      "type": "registry:lib"
+    },
+    {
+      "path": "registry/tasteful/tasteful.css",
+      "content": ".tasteful-toast {\n  user-select: none;\n}\n\n.tasteful-origin-menu {\n  transform-origin: var(--ox, 100%) var(--oy, 0%);\n}\n\n.tasteful-toast-timer {\n  animation: tasteful-toast-countdown var(--toast-duration, 4000ms) linear\n    forwards;\n}\n\n.tasteful-toast-pause:hover .tasteful-toast-timer,\n.tasteful-toast-pause:focus-within .tasteful-toast-timer {\n  animation-play-state: paused;\n}\n\n@keyframes tasteful-toast-countdown {\n  from {\n    transform: scaleX(1);\n  }\n  to {\n    transform: scaleX(0);\n  }\n}\n\n.tasteful-asymmetric-dialog[data-open],\n.tasteful-asymmetric-dialog[data-starting-style] {\n  transition-duration: 250ms;\n}\n\n.tasteful-asymmetric-dialog[data-closed],\n.tasteful-asymmetric-dialog[data-ending-style] {\n  transition-duration: 150ms;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .tasteful-asymmetric-dialog[data-open],\n  .tasteful-asymmetric-dialog[data-closed] {\n    transition-duration: 120ms;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "app/tasteful.css"
+    }
+  ],
+  "type": "registry:lib"
+}

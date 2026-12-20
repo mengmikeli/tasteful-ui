@@ -1,0 +1,43 @@
+.tasteful-toast {
+  user-select: none;
+}
+
+.tasteful-origin-menu {
+  transform-origin: var(--ox, 100%) var(--oy, 0%);
+}
+
+.tasteful-toast-timer {
+  animation: tasteful-toast-countdown var(--toast-duration, 4000ms) linear
+    forwards;
+}
+
+.tasteful-toast-pause:hover .tasteful-toast-timer,
+.tasteful-toast-pause:focus-within .tasteful-toast-timer {
+  animation-play-state: paused;
+}
+
+@keyframes tasteful-toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.tasteful-asymmetric-dialog[data-open],
+.tasteful-asymmetric-dialog[data-starting-style] {
+  transition-duration: 250ms;
+}
+
+.tasteful-asymmetric-dialog[data-closed],
+.tasteful-asymmetric-dialog[data-ending-style] {
+  transition-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tasteful-asymmetric-dialog[data-open],
+  .tasteful-asymmetric-dialog[data-closed] {
+    transition-duration: 120ms;
+  }
+}
