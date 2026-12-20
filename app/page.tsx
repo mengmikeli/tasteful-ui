@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <div className="min-h-svh bg-background">
       <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-        <section className="py-16">
+        <section className="py-12 sm:py-16">
           <p className="mb-3 text-sm text-muted-foreground">
             Interaction craft for shadcn/ui + ui-sdk
           </p>

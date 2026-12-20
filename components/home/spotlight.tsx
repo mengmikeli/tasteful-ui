@@ -23,6 +23,7 @@ function Spotlight() {
   const [paused, setPaused] = React.useState(false)
   const slug = SPOTLIGHT_SLUGS[index] ?? SPOTLIGHT_SLUGS[0]
   const item = getComponent(slug)
+  const rotating = autoRotate && !paused
 
   React.useEffect(() => {
     if (!autoRotate || paused || prefersReducedMotion()) return
@@ -78,12 +79,17 @@ function Spotlight() {
             variant="ghost"
             size="sm"
             onClick={() => {
-              setAutoRotate((value) => !value)
+              if (rotating) {
+                setAutoRotate(false)
+                setPaused(false)
+                return
+              }
+              setAutoRotate(true)
               setPaused(false)
             }}
           >
-            {autoRotate && !paused ? <PauseIcon /> : <PlayIcon />}
-            {autoRotate && !paused ? "Auto-rotate on" : "Auto-rotate off"}
+            {rotating ? <PauseIcon /> : <PlayIcon />}
+            {rotating ? "Auto-rotate on" : "Auto-rotate off"}
           </Button>
         </div>
       </div>
