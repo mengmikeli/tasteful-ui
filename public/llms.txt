@@ -1,0 +1,58 @@
+# tasteful-ui
+
+> Experimental interaction craft for shadcn/ui on the ui-sdk base. Seven Stock vs Tasteful upgrades, a custom registry, and an agent skill.
+
+Showcase: /
+Agent skill: /skills/SKILL.md
+Source skill: skills/tasteful-ui/SKILL.md
+
+## Stack
+
+- Next.js App Router
+- Tailwind CSS
+- shadcn/ui (`style: ui-sdk-nova`, `base: ui-sdk`)
+- `@ui-sdk/core` and `@ui-sdk/react`
+
+## The 7 v1 upgrades
+
+1. Popover / DropdownMenu — origin-aware and flip-aware
+   - Guide: /guides/origin-aware-popover.md
+   - Registry: /r/origin-aware-popover.json
+2. Button — stable-width label swap
+   - Guide: /guides/stable-label-swap.md
+   - Registry: /r/stable-label-swap.json
+3. Button — hold to delete
+   - Guide: /guides/hold-to-delete.md
+   - Registry: /r/hold-to-delete.json
+4. Dialog — exit faster than enter
+   - Guide: /guides/exit-faster-than-enter.md
+   - Registry: /r/exit-faster-than-enter.json
+5. Command menu — highlight moves, not the list
+   - Guide: /guides/cmdk-highlight-nearest.md
+   - Registry: /r/cmdk-highlight-nearest.json
+6. Toast — pause on hover/focus and friction swipe-dismiss
+   - Guide: /guides/toast-pause-friction.md
+   - Registry: /r/toast-pause-friction.json
+7. HoverCard and Tooltip — safe bridge and instant toolbar handoff
+   - Guide: /guides/safe-hover-tooltip.md
+   - Registry: /r/safe-hover-tooltip.json
+
+Bundle: /r/tasteful-all.json
+Shared helpers: /r/craft.json
+
+## Install
+
+```
+npx shadcn add <origin>/r/tasteful-all.json
+npx shadcn add mengmikeli/tasteful-ui/tasteful-all
+```
+
+## Agent layer
+
+Use `createAgent` from `@ui-sdk/react/agent` and `agentTools` from `@ui-sdk/core/agent`.
+The showcase Agent Inspector prints live `snapshot()` state and can `act()` on registered components.
+`defineAgentBehavior` is not in the published `@ui-sdk/core` beta; custom primitives join the bridge with an `agent` key.
+
+## ui-sdk docs in this repo
+
+After install: `node_modules/@ui-sdk/react/docs/llms.txt`

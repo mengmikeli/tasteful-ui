@@ -1,0 +1,154 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "tasteful-ui",
+  "homepage": "https://tasteful-ui.vercel.app",
+  "items": [
+    {
+      "name": "craft",
+      "type": "registry:lib",
+      "title": "Craft helpers",
+      "description": "Shared helpers for origin measurement, swipe damping, and hover-card safe bridges.",
+      "files": [
+        {
+          "path": "lib/craft.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/tasteful/tasteful.css",
+          "type": "registry:file",
+          "target": "app/tasteful.css"
+        }
+      ]
+    },
+    {
+      "name": "origin-aware-popover",
+      "type": "registry:ui",
+      "title": "Origin-aware popover and menu",
+      "description": "Grow a menu from the trigger corner that actually landed after a flip.",
+      "dependencies": ["@ui-sdk/core", "@ui-sdk/react"],
+      "registryDependencies": ["dropdown-menu", "https://tasteful-ui.vercel.app/r/craft.json"],
+      "files": [
+        {
+          "path": "registry/tasteful/origin-aware-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stable-label-swap",
+      "type": "registry:ui",
+      "title": "Stable-width label swap",
+      "description": "Stack every button label in one grid cell so neighbouring controls never shift.",
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "registry/tasteful/stable-label-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-to-delete",
+      "type": "registry:ui",
+      "title": "Hold to delete",
+      "description": "A destructive button that fills while held and fires only on completion.",
+      "dependencies": ["@ui-sdk/core"],
+      "files": [
+        {
+          "path": "registry/tasteful/hold-to-delete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "exit-faster-than-enter",
+      "type": "registry:ui",
+      "title": "Exit faster than enter",
+      "description": "Dialog motion with a 250ms enter and a 150ms exit.",
+      "registryDependencies": [
+        "dialog",
+        "button",
+        "https://tasteful-ui.vercel.app/r/craft.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tasteful/asymmetric-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cmdk-highlight-nearest",
+      "type": "registry:ui",
+      "title": "Command highlight nearest",
+      "description": "Keyboard navigation moves the highlight and scrolls only at the list edge.",
+      "dependencies": ["@ui-sdk/core"],
+      "files": [
+        {
+          "path": "registry/tasteful/nearest-command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast-pause-friction",
+      "type": "registry:ui",
+      "title": "Toast pause and friction",
+      "description": "Pause auto-dismiss on hover or focus, and resist a swipe in the wrong direction.",
+      "dependencies": ["@ui-sdk/core"],
+      "registryDependencies": [
+        "button",
+        "https://tasteful-ui.vercel.app/r/craft.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tasteful/tasteful-toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "safe-hover-tooltip",
+      "type": "registry:ui",
+      "title": "Safe hover card and instant tooltip handoff",
+      "description": "Keep a hover card open across the diagonal gap, and delay only the first toolbar tooltip.",
+      "registryDependencies": [
+        "hover-card",
+        "tooltip",
+        "button",
+        "https://tasteful-ui.vercel.app/r/craft.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tasteful/safe-hover-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/tasteful/instant-tooltip-toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tasteful-all",
+      "type": "registry:block",
+      "title": "All tasteful-ui v1 upgrades",
+      "description": "Install every v1 interaction craft upgrade.",
+      "registryDependencies": [
+        "https://tasteful-ui.vercel.app/r/origin-aware-popover.json",
+        "https://tasteful-ui.vercel.app/r/stable-label-swap.json",
+        "https://tasteful-ui.vercel.app/r/hold-to-delete.json",
+        "https://tasteful-ui.vercel.app/r/exit-faster-than-enter.json",
+        "https://tasteful-ui.vercel.app/r/cmdk-highlight-nearest.json",
+        "https://tasteful-ui.vercel.app/r/toast-pause-friction.json",
+        "https://tasteful-ui.vercel.app/r/safe-hover-tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tasteful/tasteful-all.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}
