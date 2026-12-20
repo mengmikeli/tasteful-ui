@@ -120,7 +120,7 @@ function DocsSidebar() {
           <button
             type="button"
             aria-label="Close components menu"
-            className="absolute inset-0 bg-background/70"
+            className="absolute inset-0 bg-black/20 dark:bg-black/50"
             onClick={() => setMenuPath(null)}
           />
           <div
