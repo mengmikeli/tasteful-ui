@@ -7,7 +7,7 @@ import { ALL_INSTALL, SURFACES, componentsBySurface } from "@/lib/catalog"
 export const metadata: Metadata = {
   title: "Components · tasteful-ui",
   description:
-    "Seven Stock vs Tasteful interaction craft upgrades, grouped by overlays, buttons, navigation, and feedback.",
+    "Interaction craft upgrades and Phase 1 shell components, grouped by overlays, buttons, navigation, feedback, and surfaces.",
 }
 
 export default function ComponentsOverviewPage() {
@@ -15,7 +15,7 @@ export default function ComponentsOverviewPage() {
     <div className="pb-16">
       <p className="mb-2 text-sm text-muted-foreground">Components</p>
       <h1 className="font-heading text-3xl tracking-tight sm:text-4xl">
-        Seven upgrades, four surfaces
+        Craft upgrades and shell components
       </h1>
       <p className="mt-4 max-w-2xl text-muted-foreground">
         Each page is a playable Stock vs Tasteful workbench, with the craft

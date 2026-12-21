@@ -3,21 +3,19 @@
   "name": "safe-hover-tooltip",
   "title": "Safe hover card and instant tooltip handoff",
   "description": "Keep a hover card open across the diagonal gap, and delay only the first toolbar tooltip.",
-  "registryDependencies": [
-    "hover-card",
-    "tooltip",
-    "button",
-    "https://tasteful-ui.vercel.app/r/craft.json"
+  "dependencies": [
+    "@tasteful-ui/react",
+    "@ui-sdk/react"
   ],
   "files": [
     {
       "path": "registry/tasteful/safe-hover-card.tsx",
-      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from \"@/components/ui/hover-card\"\nimport { pointerInSafeBridge } from \"@/lib/craft\"\n\ntype SafeHoverCardProps = {\n  trigger: React.ReactNode\n  children: React.ReactNode\n  safeBridge?: boolean\n}\n\nfunction SafeHoverCard({\n  trigger,\n  children,\n  safeBridge = true,\n}: SafeHoverCardProps) {\n  const [open, setOpen] = React.useState(false)\n  const triggerRef = React.useRef<HTMLElement | null>(null)\n  const contentRef = React.useRef<HTMLDivElement | null>(null)\n  const lastPoint = React.useRef({ x: 0, y: 0 })\n  const closeTimer = React.useRef<number>(0)\n\n  React.useEffect(() => {\n    if (!safeBridge) return\n\n    function onMove(event: PointerEvent) {\n      lastPoint.current = { x: event.clientX, y: event.clientY }\n      if (!open) return\n      const card = contentRef.current?.getBoundingClientRect()\n      const triggerBox = triggerRef.current?.getBoundingClientRect()\n      if (!card || !triggerBox) return\n      const overCard =\n        event.clientX >= card.left &&\n        event.clientX <= card.right &&\n        event.clientY >= card.top &&\n        event.clientY <= card.bottom\n      const overTrigger =\n        event.clientX >= triggerBox.left &&\n        event.clientX <= triggerBox.right &&\n        event.clientY >= triggerBox.top &&\n        event.clientY <= triggerBox.bottom\n      if (overCard || overTrigger) {\n        window.clearTimeout(closeTimer.current)\n        return\n      }\n      const from = {\n        x: (triggerBox.left + triggerBox.right) / 2,\n        y: triggerBox.bottom,\n      }\n      if (pointerInSafeBridge(lastPoint.current, from, card)) {\n        window.clearTimeout(closeTimer.current)\n        return\n      }\n      window.clearTimeout(closeTimer.current)\n      closeTimer.current = window.setTimeout(() => setOpen(false), 80)\n    }\n\n    window.addEventListener(\"pointermove\", onMove)\n    return () => window.removeEventListener(\"pointermove\", onMove)\n  }, [open, safeBridge])\n\n  return (\n    <HoverCard\n      open={open}\n      onOpenChange={setOpen}\n      delay={200}\n      closeDelay={safeBridge ? 180 : 0}\n    >\n      <HoverCardTrigger\n        href=\"#preview\"\n        ref={triggerRef as never}\n        className=\"font-medium underline-offset-4 hover:underline\"\n      >\n        {trigger}\n      </HoverCardTrigger>\n      <HoverCardContent\n        ref={contentRef as never}\n        align=\"start\"\n        sideOffset={12}\n        className=\"w-72\"\n      >\n        {children}\n      </HoverCardContent>\n    </HoverCard>\n  )\n}\n\nexport { SafeHoverCard }\n",
+      "content": "\"use client\"\n\nexport { HoverCard, SafeHoverCard } from \"@tasteful-ui/react\"\n",
       "type": "registry:ui"
     },
     {
       "path": "registry/tasteful/instant-tooltip-toolbar.tsx",
-      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\nimport { Button } from \"@/components/ui/button\"\n\ntype ToolbarItem = {\n  label: string\n  icon: React.ReactNode\n}\n\ntype InstantTooltipToolbarProps = {\n  items: ToolbarItem[]\n}\n\nfunction InstantTooltipToolbar({ items }: InstantTooltipToolbarProps) {\n  return (\n    <div\n      role=\"toolbar\"\n      aria-label=\"Formatting\"\n      className=\"flex items-center gap-1 rounded-xl border bg-card p-1\"\n    >\n      {items.map((item) => (\n        <Tooltip key={item.label} delay={500}>\n          <TooltipTrigger\n            render={\n              <Button variant=\"ghost\" size=\"icon\" aria-label={item.label} />\n            }\n          >\n            {item.icon}\n          </TooltipTrigger>\n          <TooltipContent>{item.label}</TooltipContent>\n        </Tooltip>\n      ))}\n    </div>\n  )\n}\n\nexport { InstantTooltipToolbar }\n",
+      "content": "\"use client\"\n\nexport { Tooltip, TooltipProvider } from \"@tasteful-ui/react\"\n",
       "type": "registry:ui"
     }
   ],

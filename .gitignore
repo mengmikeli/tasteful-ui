@@ -1,5 +1,7 @@
 # dependencies
 /node_modules
+**/node_modules
+packages/react/dist
 /.pnp
 .pnp.*
 .yarn/*

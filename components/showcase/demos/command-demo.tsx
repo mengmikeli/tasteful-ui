@@ -2,12 +2,9 @@
 
 import { AgentInspector } from "@/components/showcase/agent-inspector"
 import { CompareGrid, Panel } from "@/components/showcase/demo-section"
-import {
-  NearestCommand,
-  type CommandEntry,
-} from "@/registry/tasteful/nearest-command"
+import { NearestCommand } from "@tasteful-ui/react"
 
-const COMMANDS: CommandEntry[] = [
+const COMMANDS = [
   {
     group: "Issues",
     items: [
@@ -43,30 +40,53 @@ const COMMANDS: CommandEntry[] = [
   },
 ]
 
+function CommandList({
+  mode,
+  label,
+}: {
+  mode: "nearest" | "start"
+  label: string
+}) {
+  return (
+    <NearestCommand mode={mode} label={label}>
+      <NearestCommand.Input />
+      <NearestCommand.List>
+        {COMMANDS.flatMap((group) =>
+          group.items.map((item) => (
+            <NearestCommand.Item key={`${group.group}-${item.name}`} value={item.name}>
+              <span>{item.name}</span>
+              {item.key ? (
+                <kbd className="ml-auto font-mono text-[11px] text-muted-foreground">
+                  {item.key}
+                </kbd>
+              ) : null}
+            </NearestCommand.Item>
+          ))
+        )}
+        <NearestCommand.Empty />
+      </NearestCommand.List>
+    </NearestCommand>
+  )
+}
+
 function CommandDemo() {
   return (
     <>
       <CompareGrid>
         <Panel label="Stock" hint="scrollIntoView() pins the row">
-          <NearestCommand
-            commands={COMMANDS}
-            mode="start"
-            label="Stock commands"
-          />
+          <CommandList mode="start" label="Stock commands" />
         </Panel>
         <Panel label="Tasteful" hint="highlight moves, list stays">
-          <NearestCommand
-            commands={COMMANDS}
-            mode="nearest"
-            label="Tasteful commands"
-          />
+          <CommandList mode="nearest" label="Tasteful commands" />
         </Panel>
       </CompareGrid>
       <p className="mt-3 text-xs text-muted-foreground">
         Focus a list, then use Arrow Up / Arrow Down. Tasteful scrolling uses
         createTypeahead from @ui-sdk/core.
       </p>
-      <AgentInspector craftState={{ scroll: { stock: "start", tasteful: "nearest" } }} />
+      <AgentInspector
+        craftState={{ scroll: { stock: "start", tasteful: "nearest" } }}
+      />
     </>
   )
 }

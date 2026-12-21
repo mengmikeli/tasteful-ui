@@ -5,7 +5,7 @@ import * as React from "react"
 import { AgentInspector } from "@/components/showcase/agent-inspector"
 import { CompareGrid, Panel } from "@/components/showcase/demo-section"
 import { Button } from "@/components/ui/button"
-import { HoldToDelete } from "@/registry/tasteful/hold-to-delete"
+import { HoldToDeleteButton } from "@tasteful-ui/react"
 
 function HoldDeleteDemo() {
   const [stockDeleted, setStockDeleted] = React.useState(false)
@@ -43,8 +43,10 @@ function HoldDeleteDemo() {
             <p className="text-sm text-muted-foreground">
               Hold until the fill completes. Release early and nothing happens.
             </p>
-            <HoldToDelete
+            <HoldToDeleteButton
               key={tastefulKey}
+              idleLabel="Hold to delete project"
+              doneLabel="Project deleted"
               onConfirm={() => setTastefulDeleted(true)}
             />
             <Button

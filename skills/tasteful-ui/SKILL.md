@@ -1,64 +1,62 @@
 ---
 name: tasteful-ui
-description: Install and apply tasteful-ui interaction craft upgrades on shadcn/ui projects that use the ui-sdk base (@ui-sdk/core, @ui-sdk/react). Use when adding origin-aware menus, stable button labels, hold-to-delete, asymmetric dialog motion, nearest command scrolling, pause-and-friction toasts, or hover-card/tooltip handoff.
+description: Install tasteful-ui as the @tasteful-ui/react package or from the shadcn registry. Use when adding origin-aware menus, stable labels, hold actions, liquid tabs, glass surfaces, heart toggles, or imperative toasts.
 ---
 
 # tasteful-ui
 
-Plug-and-play interaction craft for shadcn/ui + ui-sdk. Humans get the motion; agents get typed state through the ui-sdk agent bridge.
+Composable interaction craft. Humans get the motion; agents get typed React APIs.
 
-## When to use
+## Two install paths
 
-- The project is Next.js App Router + Tailwind + shadcn/ui.
-- Prefer the `ui-sdk` base (`npx shadcn init --base ui-sdk`). Keep `@layer ui-sdk;` as the first line of global CSS.
-- Read installed docs at `node_modules/@ui-sdk/react/docs/llms.txt` before changing a primitive.
+### Package
 
-## Install from the registry
+```bash
+npm install @tasteful-ui/react @ui-sdk/core @ui-sdk/react
+```
 
-Replace `<origin>` with the deployed showcase origin.
+```tsx
+import "@tasteful-ui/react/tokens.css"
+import "@tasteful-ui/react/styles.css"
+```
+
+Dark-first ink preset for Design Digest shells:
+
+```html
+<html data-tasteful-theme="ink">
+```
+
+The package CSS is precompiled. Do not require a Tailwind scanner in Vite consumers.
+
+### Registry
 
 ```bash
 npx shadcn add <origin>/r/tasteful-all.json
-npx shadcn add <origin>/r/origin-aware-popover.json
-npx shadcn add <origin>/r/stable-label-swap.json
-npx shadcn add <origin>/r/hold-to-delete.json
-npx shadcn add <origin>/r/exit-faster-than-enter.json
-npx shadcn add <origin>/r/cmdk-highlight-nearest.json
-npx shadcn add <origin>/r/toast-pause-friction.json
-npx shadcn add <origin>/r/safe-hover-tooltip.json
-```
-
-GitHub source registry:
-
-```bash
 npx shadcn add mengmikeli/tasteful-ui/tasteful-all
 ```
 
-After install, import `app/tasteful.css` (or the copied `tasteful.css`) from global CSS.
+Registry files re-export `@tasteful-ui/react`. Import the package CSS after install.
 
-## The 7 craft rules
+## Components
 
-1. **Origin-aware + flip-aware menus.** Scale from the trigger. After collision handling, read the landed box and set `transform-origin` to the corner nearest the trigger. Guide: `guides/origin-aware-popover.md`.
-2. **Stable label swap.** Put every label in one CSS grid cell (`grid-area: 1 / 1`). Guide: `guides/stable-label-swap.md`.
-3. **Hold to delete.** Use `bindHold` from `@ui-sdk/core`. Fill while held (~1s), drain on early release, fire only on completion. Guide: `guides/hold-to-delete.md`.
-4. **Exit faster than enter.** ~250ms enter, ~150ms exit. CSS transitions use the destination state's duration. Guide: `guides/exit-faster-than-enter.md`.
-5. **Highlight moves, not the list.** `scrollIntoView({ block: "nearest" })`. Never pin the active row to the top. Guide: `guides/cmdk-highlight-nearest.md`.
-6. **Toast pause + friction.** Pause the CSS timer on `:hover` and `:focus-within`. Wrong-way swipe uses rubber-band damping, not a hard lock. Guide: `guides/toast-pause-friction.md`.
-7. **Safe hover + instant tooltips.** Keep a hover card open across the diagonal gap. Delay only the first toolbar tooltip; ui-sdk already hands off after that. Guide: `guides/safe-hover-tooltip.md`.
+- OriginAwareMenu / Popover: `Root / Trigger / Content / Item`
+- StableLabel and StableLabelButton
+- HoldActionButton (tap + hold + Shift shortcut) and HoldToDeleteButton
+- AsymmetricDialog: `Root / Trigger / Content / Header / Title / Description / Footer / Close`
+- NearestCommand: `Root / Input / List / Item / Empty`
+- `toast()` + `<Toaster />`
+- HoverCard and TooltipProvider / Tooltip
+- LiquidTabs, LiquidFilterGroup
+- PressSpringButton, PressSpringLink
+- HeartToggle
+- Glass, SurfaceCard, Well, WellRow
+- SearchCapsule, StatWell, Chip, Badge
 
-## ui-sdk notes
+## Attribution
 
-Published packages: `@ui-sdk/core`, `@ui-sdk/react`. Agent APIs that actually ship:
-
-- `createAgent` from `@ui-sdk/react/agent`
-- `agentTools` from `@ui-sdk/core/agent`
-- Behaviors: `createPopup`, `createRovingFocus`, `createSelection`, `createTypeahead`, `bindHold`, `bindDrag`
-
-`defineAgentBehavior` is not exported by `@ui-sdk/core@0.1.0-beta.26`. Drive components through `createAgent().snapshot()` / `act()`, and give custom primitives an `agent` key.
-
-Compose missing pieces with core behaviors and shadcn tokens (`bg-background`, `text-muted-foreground`, `border-border`). Do not add manual `z-index` on overlays.
+Glass rim and liquid tab-pill inspiration: Liquid Glass UI by Bilal Abdullah Gürşen (MIT). Independent reimplementation; no code copied.
 
 ## Verify
 
-- `next build` with zero TypeScript and lint errors.
-- Play Stock vs Tasteful on the showcase before shipping a change.
+- Package: `npm run build --workspace=@tasteful-ui/react` and `npm test`
+- Showcase: `npm run typecheck`, `npm run lint`, `npm run build`

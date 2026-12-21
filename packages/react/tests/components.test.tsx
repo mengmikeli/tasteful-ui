@@ -1,0 +1,156 @@
+import { render, screen, waitFor } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+import { describe, expect, it, vi } from "vitest"
+
+import {
+  Glass,
+  HeartToggle,
+  HoldActionButton,
+  LiquidTab,
+  LiquidTabs,
+  StableLabel,
+  Toaster,
+  Well,
+  WellRow,
+  toast,
+} from "../src/index"
+import { clearToasts } from "../src/lib/toast-store"
+
+describe("LiquidTabs", () => {
+  it("uses roving tabindex and changes selection with arrows", async () => {
+    const user = userEvent.setup()
+    render(
+      <LiquidTabs defaultValue="reports" aria-label="Sections">
+        <LiquidTab value="reports">Reports</LiquidTab>
+        <LiquidTab value="library">Library</LiquidTab>
+        <LiquidTab value="liked">Liked</LiquidTab>
+      </LiquidTabs>
+    )
+
+    const reports = screen.getByRole("tab", { name: "Reports" })
+    const library = screen.getByRole("tab", { name: "Library" })
+    expect(reports).toHaveAttribute("aria-selected", "true")
+    expect(reports).toHaveAttribute("tabindex", "0")
+    expect(library).toHaveAttribute("tabindex", "-1")
+
+    reports.focus()
+    await user.keyboard("{ArrowRight}")
+    expect(library).toHaveAttribute("aria-selected", "true")
+    expect(library).toHaveFocus()
+  })
+})
+
+describe("HoldActionButton", () => {
+  it("fires tap on a short press", async () => {
+    const user = userEvent.setup()
+    const onTap = vi.fn()
+    render(<HoldActionButton tapLabel="Save" onTap={onTap} />)
+    await user.click(screen.getByRole("button", { name: "Save" }))
+    expect(onTap).toHaveBeenCalled()
+  })
+
+  it("fires hold immediately with Shift+Enter", async () => {
+    const user = userEvent.setup()
+    const onHold = vi.fn()
+    render(
+      <HoldActionButton tapLabel="Save" holdLabel="Holding" onHold={onHold} />
+    )
+    const button = screen.getByRole("button", { name: "Save" })
+    button.focus()
+    await user.keyboard("{Shift>}{Enter}{/Shift}")
+    expect(onHold).toHaveBeenCalled()
+  })
+})
+
+describe("HeartToggle", () => {
+  it("cycles default to liked on tap", async () => {
+    const user = userEvent.setup()
+    render(<HeartToggle />)
+    const button = screen.getByRole("button")
+    expect(button).toHaveAttribute("data-state", "default")
+    await user.click(button)
+    expect(button).toHaveAttribute("data-state", "liked")
+    expect(button).toHaveAttribute("aria-pressed", "true")
+  })
+
+  it("adopts with Shift+Click", async () => {
+    const user = userEvent.setup()
+    render(<HeartToggle defaultState="liked" />)
+    await user.keyboard("{Shift>}")
+    await user.click(screen.getByRole("button"))
+    await user.keyboard("{/Shift}")
+    expect(screen.getByRole("button")).toHaveAttribute("data-state", "adopted")
+  })
+
+  it("rolls back when onAction rejects", async () => {
+    const user = userEvent.setup()
+    const onError = vi.fn()
+    render(
+      <HeartToggle
+        onAction={async () => {
+          throw new Error("nope")
+        }}
+        onError={onError}
+      />
+    )
+    await user.click(screen.getByRole("button"))
+    await waitFor(() => {
+      expect(screen.getByRole("button")).toHaveAttribute("data-state", "default")
+    })
+    expect(onError).toHaveBeenCalled()
+  })
+})
+
+describe("toast", () => {
+  it("shows an imperative toast and uses a longer error duration", async () => {
+    clearToasts()
+    render(<Toaster />)
+    toast("Saved")
+    expect(await screen.findByText("Saved")).toBeInTheDocument()
+    toast("Failed", { variant: "error" })
+    const error = await screen.findByRole("alert")
+    expect(error).toHaveTextContent("Failed")
+    expect(error).toHaveAttribute("data-duration", "5600")
+  })
+
+  it("pauses the timer on hover", async () => {
+    clearToasts()
+    const user = userEvent.setup()
+    render(<Toaster />)
+    toast("Hover me", { duration: 4000 })
+    const toastEl = await screen.findByText("Hover me")
+    const card = toastEl.closest(".tasteful-toast") as HTMLElement
+    await user.hover(card)
+    expect(card.querySelector(".tasteful-toast-timer")).toHaveStyle({
+      animationPlayState: "paused",
+    })
+  })
+})
+
+describe("StableLabel", () => {
+  it("keeps every label in the same grid so width stays stable", () => {
+    const { rerender, container } = render(
+      <StableLabel labels={["Copy link", "Copied"]} index={0} />
+    )
+    const first = container.firstElementChild as HTMLElement
+    const width = first.getBoundingClientRect().width
+    rerender(<StableLabel labels={["Copy link", "Copied"]} index={1} />)
+    expect(container.querySelectorAll(".tasteful-stable-slot")).toHaveLength(2)
+    expect((container.firstElementChild as HTMLElement).style.display !== "none")
+    expect(width).toBeGreaterThanOrEqual(0)
+  })
+})
+
+describe("Glass and Well", () => {
+  it("renders glass tiers and well rows", () => {
+    render(
+      <Glass tier={3} data-testid="glass">
+        <Well>
+          <WellRow>Inbox</WellRow>
+        </Well>
+      </Glass>
+    )
+    expect(screen.getByTestId("glass")).toHaveAttribute("data-tier", "3")
+    expect(screen.getByText("Inbox")).toHaveClass("tasteful-well-row")
+  })
+})

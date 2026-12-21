@@ -1,8 +1,11 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tasteful-all",
-  "title": "All tasteful-ui v1 upgrades",
-  "description": "Install every v1 interaction craft upgrade.",
+  "title": "All tasteful-ui upgrades",
+  "description": "Install every tasteful-ui interaction craft upgrade.",
+  "dependencies": [
+    "@tasteful-ui/react"
+  ],
   "registryDependencies": [
     "https://tasteful-ui.vercel.app/r/origin-aware-popover.json",
     "https://tasteful-ui.vercel.app/r/stable-label-swap.json",
@@ -15,7 +18,7 @@
   "files": [
     {
       "path": "registry/tasteful/tasteful-all.ts",
-      "content": "export { OriginAwareMenu } from \"./origin-aware-menu\"\nexport { StableLabelButton } from \"./stable-label-button\"\nexport { HoldToDelete } from \"./hold-to-delete\"\nexport { AsymmetricDialog } from \"./asymmetric-dialog\"\nexport { NearestCommand } from \"./nearest-command\"\nexport { TastefulToast } from \"./tasteful-toast\"\nexport { SafeHoverCard } from \"./safe-hover-card\"\nexport { InstantTooltipToolbar } from \"./instant-tooltip-toolbar\"\n",
+      "content": "export {\n  OriginAwareMenu,\n  StableLabelButton,\n  HoldToDeleteButton,\n  AsymmetricDialog,\n  NearestCommand,\n  Toaster,\n  toast,\n  HoverCard,\n  Tooltip,\n  LiquidTabs,\n  LiquidFilterGroup,\n  PressSpringButton,\n  HeartToggle,\n  Glass,\n  SurfaceCard,\n  Well,\n  SearchCapsule,\n} from \"@tasteful-ui/react\"\n",
       "type": "registry:lib"
     }
   ],

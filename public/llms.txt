@@ -1,6 +1,6 @@
 # tasteful-ui
 
-> Experimental interaction craft for shadcn/ui on the ui-sdk base. Seven Stock vs Tasteful upgrades, a custom registry, and an agent skill.
+> Interaction craft for React. Install `@tasteful-ui/react`, or copy from the shadcn registry.
 
 Showcase: /
 Components: /components
@@ -8,12 +8,24 @@ Agent skill: /skills/SKILL.md
 Source skill: skills/tasteful-ui/SKILL.md
 Machine-readable index: /llms.txt
 
-## Stack
+## Consume
 
-- Next.js App Router
-- Tailwind CSS
-- shadcn/ui (`style: ui-sdk-nova`, `base: ui-sdk`)
-- `@ui-sdk/core` and `@ui-sdk/react`
+Package:
+
+```
+npm install @tasteful-ui/react
+import "@tasteful-ui/react/tokens.css"
+import "@tasteful-ui/react/styles.css"
+```
+
+Ink preset: `data-tasteful-theme="ink"` or `.tasteful-ink`.
+
+Registry:
+
+```
+npx shadcn add <origin>/r/tasteful-all.json
+npx shadcn add mengmikeli/tasteful-ui/tasteful-all
+```
 
 ## Pages
 
@@ -21,54 +33,20 @@ Machine-readable index: /llms.txt
 - Component library: /components
 - For agents: /#for-agents
 
-## The 7 v1 upgrades
+## Components
 
-1. Popover / DropdownMenu — origin-aware and flip-aware
-   - Page: /components/origin-aware-popover
-   - Guide: /guides/origin-aware-popover.md
-   - Registry: /r/origin-aware-popover.json
-2. Button — stable-width label swap
-   - Page: /components/stable-label-swap
-   - Guide: /guides/stable-label-swap.md
-   - Registry: /r/stable-label-swap.json
-3. Button — hold to delete
-   - Page: /components/hold-to-delete
-   - Guide: /guides/hold-to-delete.md
-   - Registry: /r/hold-to-delete.json
-4. Dialog — exit faster than enter
-   - Page: /components/exit-faster-than-enter
-   - Guide: /guides/exit-faster-than-enter.md
-   - Registry: /r/exit-faster-than-enter.json
-5. Command menu — highlight moves, not the list
-   - Page: /components/cmdk-highlight-nearest
-   - Guide: /guides/cmdk-highlight-nearest.md
-   - Registry: /r/cmdk-highlight-nearest.json
-6. Toast — pause on hover/focus and friction swipe-dismiss
-   - Page: /components/toast-pause-friction
-   - Guide: /guides/toast-pause-friction.md
-   - Registry: /r/toast-pause-friction.json
-7. HoverCard and Tooltip — safe bridge and instant toolbar handoff
-   - Page: /components/safe-hover-tooltip
-   - Guide: /guides/safe-hover-tooltip.md
-   - Registry: /r/safe-hover-tooltip.json
+1. Popover / DropdownMenu — /components/origin-aware-popover
+2. Dialog — /components/exit-faster-than-enter
+3. HoverCard and Tooltip — /components/safe-hover-tooltip
+4. Stable-width button — /components/stable-label-swap
+5. Hold-to-delete — /components/hold-to-delete
+6. Press spring — /components/press-spring
+7. Heart toggle — /components/heart-toggle
+8. Command menu — /components/cmdk-highlight-nearest
+9. Liquid tabs and filters — /components/liquid-tabs
+10. Toast — /components/toast-pause-friction
+11. Glass, cards, and wells — /components/glass-surfaces
+12. Search, stats, and chips — /components/chrome-primitives
 
 Bundle: /r/tasteful-all.json
-Shared helpers: /r/craft.json
 Registry index: /r/registry.json
-
-## Install
-
-```
-npx shadcn add <origin>/r/tasteful-all.json
-npx shadcn add mengmikeli/tasteful-ui/tasteful-all
-```
-
-## Agent layer
-
-Use `createAgent` from `@ui-sdk/react/agent` and `agentTools` from `@ui-sdk/core/agent`.
-The showcase Agent Inspector prints live `snapshot()` state and can `act()` on registered components.
-`defineAgentBehavior` is not in the published `@ui-sdk/core` beta; custom primitives join the bridge with an `agent` key.
-
-## ui-sdk docs in this repo
-
-After install: `node_modules/@ui-sdk/react/docs/llms.txt`

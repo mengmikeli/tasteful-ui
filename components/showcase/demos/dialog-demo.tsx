@@ -15,26 +15,15 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Switch } from "@/components/ui/switch"
+import { AsymmetricDialog } from "@tasteful-ui/react"
 
-function MotionDialog({
-  mode,
-  slow,
-}: {
-  mode: "stock" | "tasteful"
-  slow: boolean
-}) {
+function StockDialog({ slow }: { slow: boolean }) {
   return (
     <Dialog>
       <DialogTrigger render={<Button />}>Open dialog</DialogTrigger>
       <DialogContent
         className={
-          mode === "stock"
-            ? slow
-              ? "stock-dialog tasteful-motion-slow"
-              : "stock-dialog"
-            : slow
-              ? "tasteful-asymmetric-dialog tasteful-motion-slow"
-              : "tasteful-asymmetric-dialog"
+          slow ? "stock-dialog tasteful-motion-slow" : "stock-dialog"
         }
       >
         <DialogHeader>
@@ -48,6 +37,28 @@ function MotionDialog({
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  )
+}
+
+function TastefulDialog() {
+  return (
+    <AsymmetricDialog>
+      <AsymmetricDialog.Trigger className="tasteful-press">
+        Open dialog
+      </AsymmetricDialog.Trigger>
+      <AsymmetricDialog.Content>
+        <AsymmetricDialog.Header>
+          <AsymmetricDialog.Title>Invite a teammate</AsymmetricDialog.Title>
+          <AsymmetricDialog.Description>
+            They get an email with a link to join this workspace.
+          </AsymmetricDialog.Description>
+        </AsymmetricDialog.Header>
+        <AsymmetricDialog.Footer>
+          <AsymmetricDialog.Close>Cancel</AsymmetricDialog.Close>
+          <AsymmetricDialog.Close>Send invite</AsymmetricDialog.Close>
+        </AsymmetricDialog.Footer>
+      </AsymmetricDialog.Content>
+    </AsymmetricDialog>
   )
 }
 
@@ -67,12 +78,12 @@ function DialogDemo() {
       <CompareGrid>
         <Panel label="Stock" hint="250ms in and out">
           <div className="flex flex-1 items-center justify-center">
-            <MotionDialog mode="stock" slow={slow} />
+            <StockDialog slow={slow} />
           </div>
         </Panel>
         <Panel label="Tasteful" hint="250ms enter, 150ms exit">
           <div className="flex flex-1 items-center justify-center">
-            <MotionDialog mode="tasteful" slow={slow} />
+            <TastefulDialog />
           </div>
         </Panel>
       </CompareGrid>

@@ -24,7 +24,7 @@ function SiteHeader() {
           <span className="font-heading text-sm font-medium whitespace-nowrap">
             tasteful-ui
           </span>
-          <Badge variant="secondary">v1</Badge>
+          <Badge variant="secondary">v0.2</Badge>
         </Link>
         <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           <nav className="flex items-center gap-x-2.5 text-xs text-muted-foreground sm:gap-x-4 sm:text-sm">
