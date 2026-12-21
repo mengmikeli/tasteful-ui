@@ -138,6 +138,7 @@
   --tasteful-search-line-focus: rgba(20, 18, 16, 0.18);
   --tasteful-search-halo: rgba(20, 18, 16, 0.08);
   --tasteful-search-selection: rgba(20, 18, 16, 0.12);
+  --tasteful-sheen: rgba(255, 255, 255, 0.58);
   --tasteful-hairline: rgba(20, 18, 16, 0.08);
   --tasteful-elev:
     0 0 0 1px rgba(20, 18, 16, 0.07),
@@ -234,6 +235,7 @@
   --tasteful-search-line-focus: rgba(255, 255, 255, 0.2);
   --tasteful-search-halo: rgba(255, 255, 255, 0.1);
   --tasteful-search-selection: rgba(255, 255, 255, 0.16);
+  --tasteful-sheen: rgba(255, 255, 255, 0.28);
   --tasteful-hairline: rgba(255, 255, 255, 0.08);
   --tasteful-elev:
     0 0 0 1px rgba(255, 255, 255, 0.08),
@@ -348,6 +350,26 @@
   }
 }
 
+[data-tasteful-reduced-motion="true"],
+[data-tasteful-reduced-motion="true"] .tasteful-theme,
+[data-tasteful-reduced-motion="true"][data-tasteful-theme="studio"],
+[data-tasteful-reduced-motion="true"] .tasteful-studio,
+[data-tasteful-reduced-motion="true"][data-tasteful-theme="ink"],
+[data-tasteful-reduced-motion="true"] .tasteful-ink {
+  --tasteful-dur-fast: 1ms;
+  --tasteful-dur-base: 1ms;
+  --tasteful-dur-spring: 1ms;
+  --tasteful-dur-enter: 1ms;
+  --tasteful-dur-exit: 1ms;
+  --tasteful-dur-dialog-enter: 1ms;
+  --tasteful-dur-tab: 1ms;
+  --tasteful-dur-tab-press: 1ms;
+  --tasteful-glass-blur-1: 8px;
+  --tasteful-glass-blur-2: 10px;
+  --tasteful-glass-blur-3: 12px;
+  --tasteful-glass-saturate: 120%;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   :root,
   .tasteful-theme,
@@ -372,4 +394,27 @@
     --tasteful-search-bg: var(--tasteful-surface-raised);
     --tasteful-search-bg-focus: #1a1a1a;
   }
+}
+
+[data-tasteful-reduced-transparency="true"],
+[data-tasteful-reduced-transparency="true"][data-tasteful-theme="studio"],
+[data-tasteful-reduced-transparency="true"] .tasteful-studio {
+  --tasteful-glass-bg-1: var(--tasteful-card);
+  --tasteful-glass-bg-2: var(--tasteful-card);
+  --tasteful-glass-bg-3: var(--tasteful-card);
+  --tasteful-glass-bg-tint: var(--tasteful-card);
+  --tasteful-liquid-pill: #ffffff;
+  --tasteful-search-bg: var(--tasteful-surface-raised);
+  --tasteful-search-bg-focus: var(--tasteful-surface);
+}
+
+[data-tasteful-reduced-transparency="true"][data-tasteful-theme="ink"],
+[data-tasteful-reduced-transparency="true"] .tasteful-ink {
+  --tasteful-glass-bg-1: var(--tasteful-card);
+  --tasteful-glass-bg-2: var(--tasteful-card);
+  --tasteful-glass-bg-3: var(--tasteful-card);
+  --tasteful-glass-bg-tint: var(--tasteful-card);
+  --tasteful-liquid-pill: rgba(255, 255, 255, 0.14);
+  --tasteful-search-bg: var(--tasteful-surface-raised);
+  --tasteful-search-bg-focus: #1a1a1a;
 }

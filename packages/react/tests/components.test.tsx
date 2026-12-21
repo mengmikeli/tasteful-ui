@@ -4,8 +4,12 @@ import { describe, expect, it, vi } from "vitest"
 
 import {
   Glass,
+  GlassLensFilter,
+  GlassSurface,
   HeartToggle,
   HoldActionButton,
+  LiquidFilter,
+  LiquidFilters,
   LiquidTab,
   LiquidTabs,
   SearchCapsule,
@@ -15,7 +19,9 @@ import {
   WellRow,
   toast,
 } from "../src/index"
+import { GlassLensFilter as GlassLensFilterEntry } from "../src/glass-lens"
 import { clearToasts } from "../src/lib/toast-store"
+import { prefersReducedMotion } from "../src/lib/media"
 
 describe("LiquidTabs", () => {
   it("uses roving tabindex and changes selection with arrows", async () => {
@@ -166,5 +172,69 @@ describe("Glass and Well", () => {
     )
     expect(screen.getByTestId("glass")).toHaveAttribute("data-tier", "3")
     expect(screen.getByText("Inbox")).toHaveClass("tasteful-well-row")
+  })
+
+  it("keeps GlassSurface as an alias and accepts refraction", () => {
+    render(
+      <GlassSurface tier={2} refraction data-testid="surface">
+        Lens
+      </GlassSurface>
+    )
+    const surface = screen.getByTestId("surface")
+    expect(surface).toHaveClass("tasteful-glass")
+    expect(surface.getAttribute("data-refraction")).toMatch(/true|fallback/)
+    expect(surface.querySelector("filter")).not.toBeNull()
+  })
+})
+
+describe("reduced preference flags", () => {
+  it("honors data-tasteful-reduced-motion on an ancestor", () => {
+    const stage = document.createElement("div")
+    stage.setAttribute("data-tasteful-reduced-motion", "true")
+    const child = document.createElement("button")
+    stage.appendChild(child)
+    document.body.appendChild(stage)
+    expect(prefersReducedMotion(child)).toBe(true)
+    stage.remove()
+  })
+})
+
+describe("LiquidFilters and glass lens", () => {
+  it("exports LiquidFilters as the filter group", async () => {
+    const user = userEvent.setup()
+    render(
+      <LiquidFilters defaultValue="all" aria-label="Section">
+        <LiquidFilter value="all">All</LiquidFilter>
+        <LiquidFilter value="motion">Motion</LiquidFilter>
+      </LiquidFilters>
+    )
+    await user.click(screen.getByRole("button", { name: "Motion" }))
+    expect(screen.getByRole("button", { name: "Motion" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    )
+  })
+
+  it("renders a named SVG lens filter from both entries", () => {
+    const { rerender } = render(<GlassLensFilter id="tasteful-lens-test" />)
+    expect(document.getElementById("tasteful-lens-test")).not.toBeNull()
+    rerender(<GlassLensFilterEntry id="tasteful-lens-entry" scale={8} />)
+    expect(document.getElementById("tasteful-lens-entry")).not.toBeNull()
+  })
+
+  it("marks LiquidTabs refraction without dropping tab semantics", () => {
+    render(
+      <LiquidTabs defaultValue="reports" refraction aria-label="Sections">
+        <LiquidTab value="reports">Reports</LiquidTab>
+        <LiquidTab value="library">Library</LiquidTab>
+      </LiquidTabs>
+    )
+    expect(screen.getByRole("tablist").getAttribute("data-refraction")).toMatch(
+      /true|fallback/
+    )
+    expect(screen.getByRole("tab", { name: "Reports" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    )
   })
 })

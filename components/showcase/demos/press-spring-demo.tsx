@@ -2,9 +2,9 @@
 
 import { PressSpringButton, PressSpringLink } from "@tasteful-ui/react"
 
-import { DemoStages } from "@/components/showcase/demo-stage"
+import { Phase1Workbench } from "@/components/showcase/phase1-workbench"
 
-function PressSpringPlayground() {
+function TastefulPress() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <PressSpringButton>Press me</PressSpringButton>
@@ -13,8 +13,26 @@ function PressSpringPlayground() {
   )
 }
 
+function StockPress() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <button type="button" className="tasteful-stock-button">
+        Press me
+      </button>
+      <a href="#press" className="tasteful-stock-button">
+        Pill link
+      </a>
+    </div>
+  )
+}
+
 function PressSpringDemo() {
-  return <DemoStages render={() => <PressSpringPlayground />} />
+  return (
+    <Phase1Workbench
+      renderTasteful={() => <TastefulPress />}
+      renderStock={() => <StockPress />}
+    />
+  )
 }
 
 export { PressSpringDemo }

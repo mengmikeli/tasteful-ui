@@ -16,6 +16,10 @@
     },
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
+    "./glass-lens": {
+      "types": "./dist/glass-lens.d.ts",
+      "import": "./dist/glass-lens.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

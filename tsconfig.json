@@ -22,7 +22,8 @@
       "@/*": ["./*"],
       "@tasteful-ui/react": ["./packages/react/src/index.ts"],
       "@tasteful-ui/react/tokens.css": ["./packages/react/src/styles/tokens.css"],
-      "@tasteful-ui/react/styles.css": ["./packages/react/src/styles/styles.css"]
+      "@tasteful-ui/react/styles.css": ["./packages/react/src/styles/styles.css"],
+      "@tasteful-ui/react/glass-lens": ["./packages/react/src/glass-lens.ts"]
     }
   },
   "include": [

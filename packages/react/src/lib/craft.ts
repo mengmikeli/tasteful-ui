@@ -1,7 +1,16 @@
-export function prefersReducedMotion() {
-  if (typeof window === "undefined") return false
-  if (typeof window.matchMedia !== "function") return false
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+export function prefersReducedMotion(from?: Element | null) {
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true
+  }
+  if (typeof document === "undefined") return false
+  if (from?.closest('[data-tasteful-reduced-motion="true"]')) return true
+  if (document.documentElement.getAttribute("data-tasteful-reduced-motion") === "true") {
+    return true
+  }
+  if (document.body?.getAttribute("data-tasteful-reduced-motion") === "true") {
+    return true
+  }
+  return false
 }
 
 /** Rubber-band damping for a drag in the disallowed direction. */

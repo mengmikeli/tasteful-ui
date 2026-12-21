@@ -164,7 +164,7 @@ export const COMPONENTS: ComponentEntry[] = [
     guide: "/guides/liquid-tabs.md",
     craftNotes: [
       "Two independent edge springs, stretch capped near 1.55×, squash on arrival.",
-      "First paint jumps into place. Resize, font load, and visibility changes remeasure.",
+      "Pointer sheen rides the pill rim. Optional refraction falls back to crisp backdrop blur.",
     ],
     spotlight: true,
   },
@@ -193,8 +193,8 @@ export const COMPONENTS: ComponentEntry[] = [
     tags: ["surfaces"],
     guide: "/guides/glass-surfaces.md",
     craftNotes: [
-      "Glass tiers 1–3 add frost, a hairline specular rim, and ambient shadow. Reduced transparency falls back to a solid card.",
-      "Well rows use a hover plate. Do not draw divider lines between them.",
+      "Glass tiers 1–3 add frost, a hairline specular rim, pointer sheen, and ambient shadow. Reduced transparency falls back to a solid card.",
+      "Optional refraction uses an SVG lens on supported engines. Well rows use a hover plate, never divider lines.",
     ],
   },
   {
