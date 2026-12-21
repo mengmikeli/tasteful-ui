@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import {
   BoldIcon,
   ItalicIcon,
@@ -11,13 +10,8 @@ import {
 import { AgentInspector } from "@/components/showcase/agent-inspector"
 import { CompareGrid, Panel } from "@/components/showcase/demo-section"
 import { Button } from "@/components/ui/button"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
 import { StockTooltip } from "@/components/showcase/stock-tooltip"
-import { SafeHoverCard } from "@/registry/tasteful/safe-hover-card"
+import { HoverCard, Tooltip, TooltipProvider } from "@tasteful-ui/react"
 
 const TOOLS = [
   { label: "Bold", icon: <BoldIcon /> },
@@ -46,24 +40,26 @@ function StockToolbar() {
 
 function TastefulToolbar() {
   return (
-    <div
-      role="toolbar"
-      aria-label="Tasteful formatting"
-      className="flex items-center gap-1 rounded-xl border bg-card p-1"
-    >
-      {TOOLS.map((item) => (
-        <Tooltip key={item.label} delay={500}>
-          <TooltipTrigger
-            render={
-              <Button variant="ghost" size="icon" aria-label={item.label} />
-            }
-          >
-            {item.icon}
-          </TooltipTrigger>
-          <TooltipContent>{item.label}</TooltipContent>
-        </Tooltip>
-      ))}
-    </div>
+    <TooltipProvider>
+      <div
+        role="toolbar"
+        aria-label="Tasteful formatting"
+        className="flex items-center gap-1 rounded-xl border bg-card p-1"
+      >
+        {TOOLS.map((item) => (
+          <Tooltip key={item.label}>
+            <Tooltip.Trigger
+              render={
+                <Button variant="ghost" size="icon" aria-label={item.label} />
+              }
+            >
+              {item.icon}
+            </Tooltip.Trigger>
+            <Tooltip.Content>{item.label}</Tooltip.Content>
+          </Tooltip>
+        ))}
+      </div>
+    </TooltipProvider>
   )
 }
 
@@ -73,23 +69,29 @@ function HoverTooltipDemo() {
       <CompareGrid>
         <Panel label="Stock" hint="gap drops hover, every tip waits">
           <div className="flex flex-1 flex-col items-start justify-center gap-8">
-            <SafeHoverCard trigger="@hollis" safeBridge={false}>
-              <p className="font-medium">Hollis Grant</p>
-              <p className="text-muted-foreground">
-                Design engineer. Move toward this card across the gap.
-              </p>
-            </SafeHoverCard>
+            <HoverCard safeBridge={false}>
+              <HoverCard.Trigger href="#preview">@hollis</HoverCard.Trigger>
+              <HoverCard.Content>
+                <p className="font-medium">Hollis Grant</p>
+                <p className="text-muted-foreground">
+                  Design engineer. Move toward this card across the gap.
+                </p>
+              </HoverCard.Content>
+            </HoverCard>
             <StockToolbar />
           </div>
         </Panel>
         <Panel label="Tasteful" hint="safe bridge, first delay only">
           <div className="flex flex-1 flex-col items-start justify-center gap-8">
-            <SafeHoverCard trigger="@hollis" safeBridge>
-              <p className="font-medium">Hollis Grant</p>
-              <p className="text-muted-foreground">
-                Design engineer. The invisible bridge keeps the card open.
-              </p>
-            </SafeHoverCard>
+            <HoverCard safeBridge>
+              <HoverCard.Trigger href="#preview">@hollis</HoverCard.Trigger>
+              <HoverCard.Content>
+                <p className="font-medium">Hollis Grant</p>
+                <p className="text-muted-foreground">
+                  Design engineer. The invisible bridge keeps the card open.
+                </p>
+              </HoverCard.Content>
+            </HoverCard>
             <TastefulToolbar />
           </div>
         </Panel>

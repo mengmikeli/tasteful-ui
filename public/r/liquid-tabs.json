@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-tabs",
+  "title": "Liquid tabs and filters",
+  "description": "A two-edge spring pill that travels behind the active tab or filter.",
+  "dependencies": [
+    "@tasteful-ui/react"
+  ],
+  "files": [
+    {
+      "path": "registry/tasteful/tasteful-all.ts",
+      "content": "export {\n  OriginAwareMenu,\n  StableLabelButton,\n  HoldToDeleteButton,\n  AsymmetricDialog,\n  NearestCommand,\n  Toaster,\n  toast,\n  HoverCard,\n  Tooltip,\n  LiquidTabs,\n  LiquidFilterGroup,\n  PressSpringButton,\n  HeartToggle,\n  Glass,\n  SurfaceCard,\n  Well,\n  SearchCapsule,\n} from \"@tasteful-ui/react\"\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -19,10 +19,9 @@ export default function Page() {
             them feel inevitable.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-            Seven playable upgrades, grouped by surface. Each pair is identical
-            except for the motion, timing, or geometry. Built on Next.js,
-            Tailwind, shadcn/ui, and @ui-sdk/core so people can use them and
-            agents can drive them.
+            Interaction craft as a registry and as the @tasteful-ui/react
+            package. Play Stock vs Tasteful upgrades, then the Phase 1 shell
+            pieces: liquid tabs, glass surfaces, and the ink token preset.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button render={<Link href="/components" />}>
@@ -67,7 +66,7 @@ export default function Page() {
           <p className="mt-4 max-w-2xl text-muted-foreground">
             Agents can read the machine-readable index, follow the skill, and
             install from the registry. Live demos expose state through
-            `@ui-sdk/core` `createAgent` and `agentTools`.
+            @ui-sdk/core createAgent and agentTools.
           </p>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             <a

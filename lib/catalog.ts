@@ -1,6 +1,7 @@
 export const SITE_ORIGIN = "https://tasteful-ui.vercel.app"
 export const GITHUB_URL = "https://github.com/mengmikeli/tasteful-ui"
 export const ALL_INSTALL = `npx shadcn add ${SITE_ORIGIN}/r/tasteful-all.json`
+export const PACKAGE_INSTALL = "npm install @tasteful-ui/react"
 
 export const CRAFT_TAGS = [
   "origin",
@@ -8,6 +9,8 @@ export const CRAFT_TAGS = [
   "layout stability",
   "pointer",
   "gestures",
+  "surfaces",
+  "motion",
 ] as const
 
 export type CraftTag = (typeof CRAFT_TAGS)[number]
@@ -17,6 +20,7 @@ export const SURFACES = [
   { id: "buttons", title: "Buttons" },
   { id: "navigation", title: "Navigation" },
   { id: "feedback", title: "Feedback" },
+  { id: "surfaces", title: "Surfaces" },
 ] as const
 
 export type SurfaceId = (typeof SURFACES)[number]["id"]
@@ -102,10 +106,38 @@ export const COMPONENTS: ComponentEntry[] = [
     tags: ["pointer"],
     guide: "/guides/hold-to-delete.md",
     craftNotes: [
-      "Use `bindHold` from `@ui-sdk/core`. Fill while held (~1s), drain on early release, fire only on completion.",
-      "The hold takes the place of a second confirm click for irreversible actions.",
+      "Use `bindHold` from `@ui-sdk/core`. Fill while held, drain on early release, fire only on completion.",
+      "Shift+Click, Shift+Enter, and Shift+Space skip the wait for keyboard users.",
     ],
     spotlight: true,
+  },
+  {
+    slug: "press-spring",
+    name: "Press Spring",
+    navLabel: "Press Spring",
+    surface: "buttons",
+    takeaway:
+      "A press should squish the control, then spring back past rest so the tap feels physical.",
+    tags: ["motion"],
+    guide: "/guides/press-spring.md",
+    craftNotes: [
+      "Squish to about 96% × 90% on pointer or keyboard press, then spring back with a small overshoot.",
+      "Fine pointers get a gentle 3% hover swell. Reduced motion skips the spring.",
+    ],
+  },
+  {
+    slug: "heart-toggle",
+    name: "Heart Toggle",
+    navLabel: "Heart Toggle",
+    surface: "buttons",
+    takeaway:
+      "Tap to like, hold or Shift to adopt, and keep the label width stable while the glyph fills from the center.",
+    tags: ["pointer", "layout stability"],
+    guide: "/guides/heart-toggle.md",
+    craftNotes: [
+      "Three states: default, liked, adopted. Tap likes; hold ~600ms or Shift adopts.",
+      "Controlled async onAction rolls back on failure and can pair with toast().",
+    ],
   },
   {
     slug: "cmdk-highlight-nearest",
@@ -122,6 +154,21 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "liquid-tabs",
+    name: "Liquid Tabs & Filters",
+    navLabel: "Liquid Tabs & Filters",
+    surface: "navigation",
+    takeaway:
+      "One pill travels behind the active option. The leading edge is stiff, the trailing edge follows, and the pill stretches then squashes on arrival.",
+    tags: ["motion"],
+    guide: "/guides/liquid-tabs.md",
+    craftNotes: [
+      "Two independent edge springs, stretch capped near 1.55×, squash on arrival.",
+      "First paint jumps into place. Resize, font load, and visibility changes remeasure.",
+    ],
+    spotlight: true,
+  },
+  {
     slug: "toast-pause-friction",
     name: "Toast",
     navLabel: "Toast",
@@ -131,10 +178,38 @@ export const COMPONENTS: ComponentEntry[] = [
     tags: ["gestures"],
     guide: "/guides/toast-pause-friction.md",
     craftNotes: [
-      "Pause the CSS timer on `:hover` and `:focus-within`.",
-      "A wrong-way swipe uses rubber-band damping, not a hard lock. Dismiss in the allowed direction.",
+      "Call toast(message, { variant, duration, action }) and mount <Toaster />.",
+      "Pause on hover or focus. Error toasts last 1600ms longer. Exit is faster than enter.",
     ],
     spotlight: true,
+  },
+  {
+    slug: "glass-surfaces",
+    name: "Glass, Cards & Wells",
+    navLabel: "Glass, Cards & Wells",
+    surface: "surfaces",
+    takeaway:
+      "Glass is a material with fallbacks. Cards keep the look without blur. Wells group rows with tint and hover plates, never divider lines.",
+    tags: ["surfaces"],
+    guide: "/guides/glass-surfaces.md",
+    craftNotes: [
+      "Glass tiers 1–3 add frost, hairline rim, and shadow. Reduced transparency falls back to a solid card.",
+      "Well rows use a hover plate. Do not draw divider lines between them.",
+    ],
+  },
+  {
+    slug: "chrome-primitives",
+    name: "Search, Stats & Chips",
+    navLabel: "Search, Stats & Chips",
+    surface: "surfaces",
+    takeaway:
+      "Capsule search, tabular masthead stats, and compact chips share the same pill height and ink tokens.",
+    tags: ["surfaces"],
+    guide: "/guides/chrome-primitives.md",
+    craftNotes: [
+      "SearchCapsule has an accessible label and a clear button.",
+      "StatWell uses mono tabular figures. Badge tone=\"new\" marks a fresh item.",
+    ],
   },
 ]
 
@@ -142,7 +217,21 @@ export const SPOTLIGHT_SLUGS = COMPONENTS.filter((item) => item.spotlight).map(
   (item) => item.slug
 )
 
+const REGISTRY_SLUGS = new Set([
+  "origin-aware-popover",
+  "exit-faster-than-enter",
+  "safe-hover-tooltip",
+  "stable-label-swap",
+  "hold-to-delete",
+  "cmdk-highlight-nearest",
+  "toast-pause-friction",
+  "liquid-tabs",
+])
+
 export function installCommand(slug: string) {
+  if (!REGISTRY_SLUGS.has(slug)) {
+    return "npm install @tasteful-ui/react"
+  }
   return `npx shadcn add ${SITE_ORIGIN}/r/${slug}.json`
 }
 

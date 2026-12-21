@@ -1,18 +1,23 @@
 {
   "name": "tasteful-ui",
-  "version": "0.0.1",
+  "version": "0.2.0",
   "type": "module",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run build --workspace=@tasteful-ui/react && next dev",
+    "build": "npm run build --workspace=@tasteful-ui/react && next build",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && npm run typecheck --workspace=@tasteful-ui/react",
+    "test": "npm run test --workspace=@tasteful-ui/react",
     "registry:build": "shadcn build registry.json --output public/r"
   },
   "dependencies": {
+    "@tasteful-ui/react": "*",
     "@ui-sdk/core": "^0.1.0-beta.26",
     "@ui-sdk/react": "^0.1.0-beta.26",
     "class-variance-authority": "^0.7.1",

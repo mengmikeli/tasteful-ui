@@ -4,6 +4,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./tasteful.css";
+@import "@tasteful-ui/react/tokens.css";
+@import "@tasteful-ui/react/styles.css";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -4,17 +4,14 @@
   "title": "Origin-aware popover and menu",
   "description": "Grow a menu from the trigger corner that actually landed after a flip.",
   "dependencies": [
+    "@tasteful-ui/react",
     "@ui-sdk/core",
     "@ui-sdk/react"
-  ],
-  "registryDependencies": [
-    "dropdown-menu",
-    "https://tasteful-ui.vercel.app/r/craft.json"
   ],
   "files": [
     {
       "path": "registry/tasteful/origin-aware-menu.tsx",
-      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { originFromLandedBox, applyOrigin } from \"@/lib/craft\"\nimport { cn } from \"@/lib/utils\"\n\ntype OriginAwareMenuProps = {\n  trigger: React.ReactElement\n  items?: { label: string; destructive?: boolean }[]\n  onOrigin?: (label: string) => void\n  align?: \"start\" | \"end\"\n}\n\nconst DEFAULT_ITEMS = [\n  { label: \"Rename\" },\n  { label: \"Duplicate\" },\n  { label: \"Move to…\" },\n  { label: \"Delete\", destructive: true },\n]\n\nfunction OriginAwareMenu({\n  trigger,\n  items = DEFAULT_ITEMS,\n  onOrigin,\n  align = \"end\",\n}: OriginAwareMenuProps) {\n  const triggerRef = React.useRef<HTMLElement | null>(null)\n  const contentRef = React.useRef<HTMLDivElement | null>(null)\n\n  const syncOrigin = React.useCallback(() => {\n    const triggerEl = triggerRef.current\n    const contentEl = contentRef.current\n    if (!triggerEl || !contentEl) return\n    const origin = originFromLandedBox(\n      triggerEl.getBoundingClientRect(),\n      contentEl.getBoundingClientRect()\n    )\n    applyOrigin(contentEl, origin)\n    onOrigin?.(origin.label)\n  }, [onOrigin])\n\n  return (\n    <DropdownMenu\n      onOpenChange={(open) => {\n        if (!open) return\n        syncOrigin()\n        requestAnimationFrame(syncOrigin)\n      }}\n    >\n      <DropdownMenuTrigger\n        render={React.cloneElement(trigger, {\n          ref: (node: HTMLElement | null) => {\n            triggerRef.current = node\n          },\n        } as never)}\n      />\n      <DropdownMenuContent\n        ref={contentRef as never}\n        align={align}\n        className={cn(\n          \"tasteful-origin-menu min-w-40 origin-[var(--ox,100%)_var(--oy,0%)]\"\n        )}\n      >\n        <DropdownMenuGroup>\n          {items.map((item) => (\n            <DropdownMenuItem\n              key={item.label}\n              variant={item.destructive ? \"destructive\" : \"default\"}\n            >\n              {item.label}\n            </DropdownMenuItem>\n          ))}\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n\nexport { OriginAwareMenu }\n",
+      "content": "\"use client\"\n\nexport {\n  OriginAwareMenu,\n  OriginAwareMenuRoot,\n  OriginAwareMenuTrigger,\n  OriginAwareMenuContent,\n  OriginAwareMenuItem,\n  OriginAwarePopover,\n} from \"@tasteful-ui/react\"\n",
       "type": "registry:ui"
     }
   ],

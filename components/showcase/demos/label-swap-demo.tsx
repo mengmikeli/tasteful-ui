@@ -5,7 +5,7 @@ import * as React from "react"
 import { AgentInspector } from "@/components/showcase/agent-inspector"
 import { CompareGrid, Panel } from "@/components/showcase/demo-section"
 import { Button } from "@/components/ui/button"
-import { StableLabelButton } from "@/registry/tasteful/stable-label-button"
+import { StableLabelButton } from "@tasteful-ui/react"
 
 const LABELS = ["Copy link", "Copied", "Add to cart", "Added"] as const
 

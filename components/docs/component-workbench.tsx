@@ -1,11 +1,16 @@
 "use client"
 
+import { ChromeDemo } from "@/components/showcase/demos/chrome-demo"
 import { CommandDemo } from "@/components/showcase/demos/command-demo"
 import { DialogDemo } from "@/components/showcase/demos/dialog-demo"
+import { GlassSurfacesDemo } from "@/components/showcase/demos/glass-surfaces-demo"
+import { HeartToggleDemo } from "@/components/showcase/demos/heart-toggle-demo"
 import { HoldDeleteDemo } from "@/components/showcase/demos/hold-delete-demo"
 import { HoverTooltipDemo } from "@/components/showcase/demos/hover-tooltip-demo"
 import { LabelSwapDemo } from "@/components/showcase/demos/label-swap-demo"
+import { LiquidTabsDemo } from "@/components/showcase/demos/liquid-tabs-demo"
 import { PopoverDemo } from "@/components/showcase/demos/popover-demo"
+import { PressSpringDemo } from "@/components/showcase/demos/press-spring-demo"
 import { ToastDemo } from "@/components/showcase/demos/toast-demo"
 
 const DEMOS = {
@@ -14,8 +19,13 @@ const DEMOS = {
   "safe-hover-tooltip": HoverTooltipDemo,
   "stable-label-swap": LabelSwapDemo,
   "hold-to-delete": HoldDeleteDemo,
+  "press-spring": PressSpringDemo,
+  "heart-toggle": HeartToggleDemo,
   "cmdk-highlight-nearest": CommandDemo,
+  "liquid-tabs": LiquidTabsDemo,
   "toast-pause-friction": ToastDemo,
+  "glass-surfaces": GlassSurfacesDemo,
+  "chrome-primitives": ChromeDemo,
 } as const
 
 function ComponentWorkbench({ slug }: { slug: string }) {
