@@ -72,6 +72,7 @@ function StockGlass() {
 function GlassSurfacesDemo() {
   return (
     <Phase1Workbench
+      backdrop="editorial"
       refractionToggle
       renderTasteful={({ refraction }) => (
         <TastefulGlass refraction={refraction} />

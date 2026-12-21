@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils"
 
+type DemoBackdrop = "clean" | "editorial"
+
 function EditorialCanvas() {
   return (
     <div className="tasteful-demo-stage-canvas" aria-hidden="true">
@@ -43,18 +45,21 @@ function DemoStage({
   theme,
   children,
   className,
+  backdrop = "clean",
   reducedMotion,
   reducedTransparency,
 }: {
   theme: "ink" | "studio"
   children: React.ReactNode
   className?: string
+  backdrop?: DemoBackdrop
   reducedMotion?: boolean
   reducedTransparency?: boolean
 }) {
   return (
     <div
       data-tasteful-theme={theme}
+      data-backdrop={backdrop}
       data-tasteful-reduced-motion={reducedMotion ? "true" : undefined}
       data-tasteful-reduced-transparency={
         reducedTransparency ? "true" : undefined
@@ -68,7 +73,7 @@ function DemoStage({
       <p className="tasteful-demo-stage-label">
         {theme === "ink" ? "Ink" : "Studio"}
       </p>
-      <EditorialCanvas />
+      {backdrop === "editorial" ? <EditorialCanvas /> : null}
       <div className="tasteful-demo-stage-body">{children}</div>
     </div>
   )
@@ -77,11 +82,13 @@ function DemoStage({
 function DemoStages({
   render,
   className,
+  backdrop = "clean",
   reducedMotion,
   reducedTransparency,
 }: {
   render: () => React.ReactNode
   className?: string
+  backdrop?: DemoBackdrop
   reducedMotion?: boolean
   reducedTransparency?: boolean
 }) {
@@ -89,6 +96,7 @@ function DemoStages({
     <div className={cn("grid gap-4", className)}>
       <DemoStage
         theme="ink"
+        backdrop={backdrop}
         reducedMotion={reducedMotion}
         reducedTransparency={reducedTransparency}
       >
@@ -96,6 +104,7 @@ function DemoStages({
       </DemoStage>
       <DemoStage
         theme="studio"
+        backdrop={backdrop}
         reducedMotion={reducedMotion}
         reducedTransparency={reducedTransparency}
       >
@@ -106,3 +115,4 @@ function DemoStages({
 }
 
 export { DemoStage, DemoStages }
+export type { DemoBackdrop }

@@ -2,16 +2,21 @@
 
 import * as React from "react"
 
-import { DemoStages } from "@/components/showcase/demo-stage"
+import {
+  DemoStages,
+  type DemoBackdrop,
+} from "@/components/showcase/demo-stage"
 
 function Phase1Workbench({
   renderTasteful,
   renderStock,
   refractionToggle = false,
+  backdrop = "clean",
 }: {
   renderTasteful: (opts: { refraction: boolean }) => React.ReactNode
   renderStock: () => React.ReactNode
   refractionToggle?: boolean
+  backdrop?: DemoBackdrop
 }) {
   const [mode, setMode] = React.useState<"tasteful" | "stock">("tasteful")
   const [reducedMotion, setReducedMotion] = React.useState(false)
@@ -71,6 +76,7 @@ function Phase1Workbench({
         </div>
       </div>
       <DemoStages
+        backdrop={backdrop}
         reducedMotion={reducedMotion}
         reducedTransparency={reducedTransparency}
         render={() =>
