@@ -1,3 +1,104 @@
+.tasteful-demo-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  padding: 28px 24px 24px;
+  color: var(--tasteful-text);
+  background-color: var(--tasteful-bg);
+  background-image:
+    radial-gradient(
+      90% 70% at 8% -10%,
+      color-mix(in srgb, var(--tasteful-text) 12%, transparent),
+      transparent 52%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, #8aa4ff 10%, transparent),
+      transparent 42%
+    );
+  box-shadow: inset 0 0 0 1px var(--tasteful-hairline);
+}
+
+.tasteful-demo-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--tasteful-text) 9%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--tasteful-text) 9%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at 50% 40%, #000 28%, transparent 82%);
+}
+
+.tasteful-demo-stage-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tasteful-demo-stage-orbs span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+}
+
+.tasteful-demo-stage-orbs span:nth-child(1) {
+  width: 220px;
+  height: 220px;
+  top: -48px;
+  left: -36px;
+  background: color-mix(in srgb, #7aa2ff 42%, transparent);
+}
+
+.tasteful-demo-stage-orbs span:nth-child(2) {
+  width: 260px;
+  height: 260px;
+  right: -70px;
+  bottom: -80px;
+  background: color-mix(in srgb, #f0b27a 38%, transparent);
+}
+
+.tasteful-demo-stage-orbs span:nth-child(3) {
+  width: 160px;
+  height: 160px;
+  top: 38%;
+  left: 46%;
+  background: color-mix(in srgb, #d8a0c8 28%, transparent);
+}
+
+.tasteful-demo-stage[data-tasteful-theme="ink"] .tasteful-demo-stage-orbs span:nth-child(1) {
+  background: color-mix(in srgb, #6d8dff 34%, transparent);
+}
+
+.tasteful-demo-stage[data-tasteful-theme="ink"] .tasteful-demo-stage-orbs span:nth-child(2) {
+  background: color-mix(in srgb, #e8a36a 28%, transparent);
+}
+
+.tasteful-demo-stage > *:not(.tasteful-demo-stage-orbs) {
+  position: relative;
+  z-index: 1;
+}
+
+.tasteful-demo-stage-label {
+  margin: 0 0 16px;
+  color: var(--tasteful-text-dim);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .tasteful-toast {
   user-select: none;
 }

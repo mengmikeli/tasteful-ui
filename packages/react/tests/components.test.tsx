@@ -8,6 +8,7 @@ import {
   HoldActionButton,
   LiquidTab,
   LiquidTabs,
+  SearchCapsule,
   StableLabel,
   Toaster,
   Well,
@@ -138,6 +139,19 @@ describe("StableLabel", () => {
     expect(container.querySelectorAll(".tasteful-stable-slot")).toHaveLength(2)
     expect((container.firstElementChild as HTMLElement).style.display !== "none")
     expect(width).toBeGreaterThanOrEqual(0)
+  })
+})
+
+describe("SearchCapsule", () => {
+  it("shows a shortcut badge until the field has a value", async () => {
+    const user = userEvent.setup()
+    render(<SearchCapsule shortcut="⌘K" />)
+    expect(screen.getByText("⌘K")).toBeInTheDocument()
+    await user.type(screen.getByRole("searchbox"), "glass")
+    expect(screen.queryByText("⌘K")).not.toBeInTheDocument()
+    expect(
+      screen.getByRole("button", { name: "Clear search" })
+    ).toBeInTheDocument()
   })
 })
 

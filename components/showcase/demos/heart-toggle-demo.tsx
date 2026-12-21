@@ -4,22 +4,26 @@ import * as React from "react"
 
 import { HeartToggle, Toaster, toast } from "@tasteful-ui/react"
 
-function HeartToggleDemo() {
+import { DemoStages } from "@/components/showcase/demo-stage"
+
+function HeartTogglePlayground() {
   const [failNext, setFailNext] = React.useState(false)
 
   return (
-    <div
-      data-tasteful-theme="ink"
-      className="tasteful-ink flex flex-col items-start gap-4 rounded-2xl p-6"
-      style={{ background: "var(--tasteful-bg)" }}
-    >
+    <div className="flex flex-col items-start gap-4">
       <HeartToggle
         onAction={async (next) => {
           if (failNext) {
             setFailNext(false)
             throw new Error("Could not save")
           }
-          toast(next === "adopted" ? "Adopted" : next === "liked" ? "Liked" : "Cleared")
+          toast(
+            next === "adopted"
+              ? "Adopted"
+              : next === "liked"
+                ? "Liked"
+                : "Cleared"
+          )
         }}
         onError={() => toast("Could not save", { variant: "error" })}
       />
@@ -34,8 +38,16 @@ function HeartToggleDemo() {
       <p className="text-sm" style={{ color: "var(--tasteful-text-dim)" }}>
         Tap to like. Hold or Shift+Click to adopt.
       </p>
-      <Toaster />
     </div>
+  )
+}
+
+function HeartToggleDemo() {
+  return (
+    <>
+      <DemoStages render={() => <HeartTogglePlayground />} />
+      <Toaster />
+    </>
   )
 }
 

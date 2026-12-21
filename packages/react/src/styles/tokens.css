@@ -1,7 +1,8 @@
 /*
  * tasteful-ui design tokens.
- * Neutral default theme, plus a dark-first `ink` preset matching Design Digest
- * (https://x.tasteful.work). Apply with [data-tasteful-theme="ink"] or .tasteful-ink.
+ * Neutral default / studio theme, plus a dark-first `ink` preset.
+ * Apply with [data-tasteful-theme="ink"] or .tasteful-ink.
+ * Light studio: [data-tasteful-theme="studio"] or .tasteful-studio.
  *
  * Glass rim and liquid tab-pill inspiration: Liquid Glass UI by Bilal Abdullah
  * Gürşen (https://github.com/bilalgursen/liquid-glass, MIT). Independent
@@ -9,29 +10,35 @@
  */
 
 :root,
-.tasteful-theme {
-  --tasteful-bg: #fafafa;
+.tasteful-theme,
+[data-tasteful-theme="studio"],
+.tasteful-studio {
+  --tasteful-bg: #f6f5f2;
   --tasteful-surface: #ffffff;
-  --tasteful-surface-raised: #f4f4f5;
-  --tasteful-card: rgba(255, 255, 255, 0.86);
-  --tasteful-text: #0a0a0a;
+  --tasteful-surface-raised: #f3f2ee;
+  --tasteful-card: rgba(255, 255, 255, 0.92);
+  --tasteful-text: #141414;
   --tasteful-text-muted: #52525b;
-  --tasteful-text-dim: #71717a;
-  --tasteful-border: rgba(0, 0, 0, 0.1);
-  --tasteful-border-hover: rgba(0, 0, 0, 0.18);
-  --tasteful-well-bg: rgba(0, 0, 0, 0.04);
-  --tasteful-well-hover: rgba(0, 0, 0, 0.07);
-  --tasteful-well-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
-  --tasteful-accent: #0a0a0a;
-  --tasteful-accent-soft: rgba(0, 0, 0, 0.06);
-  --tasteful-heart: #f43f5e;
-  --tasteful-adopt: #f59e0b;
+  --tasteful-text-dim: #6f6f78;
+  --tasteful-border: rgba(20, 18, 16, 0.1);
+  --tasteful-border-hover: rgba(20, 18, 16, 0.16);
+  --tasteful-well-bg: rgba(20, 18, 16, 0.045);
+  --tasteful-well-hover: rgba(20, 18, 16, 0.07);
+  --tasteful-well-shadow:
+    inset 0 1px 1px rgba(20, 18, 16, 0.05),
+    inset 0 0 0 1px rgba(20, 18, 16, 0.04);
+  --tasteful-accent: #141414;
+  --tasteful-accent-soft: rgba(20, 18, 16, 0.06);
+  --tasteful-heart: #e11d48;
+  --tasteful-adopt: #d97706;
   --tasteful-adopt-text: #b45309;
-  --tasteful-focus: rgba(10, 10, 10, 0.35);
-  --tasteful-focus-ring: rgba(10, 10, 10, 0.72);
-  --tasteful-button-bg: #0a0a0a;
-  --tasteful-button-fg: #ffffff;
-  --tasteful-hold-fill: rgba(244, 63, 94, 0.28);
+  --tasteful-focus: rgba(20, 18, 16, 0.1);
+  --tasteful-focus-ring: rgba(20, 18, 16, 0.28);
+  --tasteful-focus-halo: rgba(20, 18, 16, 0.08);
+  --tasteful-button-bg: #171717;
+  --tasteful-button-fg: #fafafa;
+  --tasteful-button-hover: #242424;
+  --tasteful-hold-fill: rgba(225, 29, 72, 0.22);
   --tasteful-danger: #e11d48;
 
   --tasteful-space-1: 4px;
@@ -68,94 +75,177 @@
   --tasteful-font: inherit;
   --tasteful-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --tasteful-glass-saturate: 140%;
-  --tasteful-glass-border: rgba(0, 0, 0, 0.08);
-  --tasteful-glass-line: rgba(255, 255, 255, 0.55);
+  --tasteful-glass-saturate: 165%;
+  --tasteful-glass-border: rgba(20, 18, 16, 0.08);
+  --tasteful-glass-line: rgba(255, 255, 255, 0.72);
   --tasteful-glass-line-far: rgba(255, 255, 255, 0.28);
-  --tasteful-glass-outline: rgba(0, 0, 0, 0.08);
-  --tasteful-glass-highlight: rgba(255, 255, 255, 0.7);
-  --tasteful-glass-highlight-soft: rgba(255, 255, 255, 0.4);
-  --tasteful-glass-light: 160deg;
+  --tasteful-glass-outline: rgba(20, 18, 16, 0.08);
+  --tasteful-glass-highlight: rgba(255, 255, 255, 0.78);
+  --tasteful-glass-highlight-soft: rgba(255, 255, 255, 0.46);
+  --tasteful-glass-shade: rgba(20, 18, 16, 0.06);
+  --tasteful-glass-light: 168deg;
   --tasteful-glass-specular: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.12) 34%,
-    transparent 62%
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    transparent 58%
   );
-  --tasteful-glass-blur-1: 8px;
-  --tasteful-glass-bg-1: rgba(255, 255, 255, 0.62);
-  --tasteful-glass-shadow-1: 0 1px 0 rgba(255, 255, 255, 0.6);
-  --tasteful-glass-blur-2: 8px;
-  --tasteful-glass-bg-2: rgba(255, 255, 255, 0.72);
-  --tasteful-glass-bg-tint: rgba(255, 255, 255, 0.88);
+  --tasteful-glass-blur-1: 14px;
+  --tasteful-glass-bg-1: rgba(255, 255, 255, 0.36);
+  --tasteful-glass-shadow-1:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(20, 18, 16, 0.04),
+    0 0 0 1px rgba(20, 18, 16, 0.06),
+    0 1px 2px rgba(20, 18, 16, 0.04),
+    0 8px 20px rgba(20, 18, 16, 0.05);
+  --tasteful-glass-blur-2: 20px;
+  --tasteful-glass-bg-2: rgba(255, 255, 255, 0.42);
+  --tasteful-glass-bg-tint: rgba(255, 255, 255, 0.86);
   --tasteful-glass-shadow-2:
-    0 0 0 1px var(--tasteful-glass-outline),
-    0 16px 36px rgba(0, 0, 0, 0.08),
-    0 26px 56px rgba(0, 0, 0, 0.05);
-  --tasteful-glass-blur-3: 10px;
-  --tasteful-glass-bg-3: rgba(255, 255, 255, 0.7);
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 1px rgba(20, 18, 16, 0.05),
+    0 0 0 1px rgba(20, 18, 16, 0.07),
+    0 1px 2px rgba(20, 18, 16, 0.04),
+    0 10px 28px rgba(20, 18, 16, 0.07),
+    0 24px 48px rgba(20, 18, 16, 0.05);
+  --tasteful-glass-blur-3: 28px;
+  --tasteful-glass-bg-3: rgba(255, 255, 255, 0.5);
   --tasteful-glass-shadow-3:
-    0 0 0 1px var(--tasteful-glass-outline),
-    0 12px 32px rgba(0, 0, 0, 0.1),
-    0 24px 56px rgba(0, 0, 0, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 1px rgba(20, 18, 16, 0.06),
+    0 0 0 1px rgba(20, 18, 16, 0.08),
+    0 2px 4px rgba(20, 18, 16, 0.05),
+    0 14px 32px rgba(20, 18, 16, 0.08),
+    0 28px 56px rgba(20, 18, 16, 0.06);
+
+  --tasteful-liquid-track: rgba(20, 18, 16, 0.055);
+  --tasteful-liquid-track-line: rgba(20, 18, 16, 0.06);
+  --tasteful-liquid-track-shade: rgba(20, 18, 16, 0.08);
+  --tasteful-liquid-track-lip: rgba(255, 255, 255, 0.55);
+  --tasteful-liquid-pill: rgba(255, 255, 255, 0.86);
+  --tasteful-liquid-pill-line: rgba(20, 18, 16, 0.08);
+  --tasteful-liquid-pill-shade: rgba(20, 18, 16, 0.08);
+  --tasteful-liquid-pill-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(20, 18, 16, 0.05),
+    0 0 0 1px rgba(20, 18, 16, 0.06),
+    0 1px 1px rgba(20, 18, 16, 0.04),
+    0 4px 10px rgba(20, 18, 16, 0.08);
+
+  --tasteful-search-bg: rgba(20, 18, 16, 0.04);
+  --tasteful-search-bg-focus: rgba(255, 255, 255, 0.92);
+  --tasteful-search-line: rgba(20, 18, 16, 0.1);
+  --tasteful-search-line-focus: rgba(20, 18, 16, 0.18);
+  --tasteful-search-halo: rgba(20, 18, 16, 0.08);
+  --tasteful-search-selection: rgba(20, 18, 16, 0.12);
+  --tasteful-hairline: rgba(20, 18, 16, 0.08);
+  --tasteful-elev:
+    0 0 0 1px rgba(20, 18, 16, 0.07),
+    0 1px 2px rgba(20, 18, 16, 0.04),
+    0 10px 28px rgba(20, 18, 16, 0.08);
 }
 
 [data-tasteful-theme="ink"],
 .tasteful-ink {
   --tasteful-bg: #0a0a0a;
-  --tasteful-surface: #0e0e0e;
-  --tasteful-surface-raised: #141414;
-  --tasteful-card: rgba(14, 14, 14, 0.82);
-  --tasteful-text: #fff;
+  --tasteful-surface: #111111;
+  --tasteful-surface-raised: #171717;
+  --tasteful-card: rgba(18, 18, 18, 0.9);
+  --tasteful-text: #f5f5f5;
   --tasteful-text-muted: #a1a1aa;
-  --tasteful-text-dim: #8b8b94;
+  --tasteful-text-dim: #8d8d96;
   --tasteful-border: rgba(255, 255, 255, 0.1);
-  --tasteful-border-hover: rgba(255, 255, 255, 0.18);
-  --tasteful-well-bg: rgba(255, 255, 255, 0.045);
-  --tasteful-well-hover: rgba(255, 255, 255, 0.08);
-  --tasteful-well-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
-  --tasteful-accent: #fff;
-  --tasteful-accent-soft: rgba(255, 255, 255, 0.1);
-  --tasteful-heart: #f43f5e;
+  --tasteful-border-hover: rgba(255, 255, 255, 0.16);
+  --tasteful-well-bg: rgba(255, 255, 255, 0.04);
+  --tasteful-well-hover: rgba(255, 255, 255, 0.07);
+  --tasteful-well-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --tasteful-accent: #f5f5f5;
+  --tasteful-accent-soft: rgba(255, 255, 255, 0.08);
+  --tasteful-heart: #fb7185;
   --tasteful-adopt: #f59e0b;
   --tasteful-adopt-text: #fcd34d;
-  --tasteful-focus: rgba(255, 255, 255, 0.35);
-  --tasteful-focus-ring: rgba(255, 255, 255, 0.78);
-  --tasteful-button-bg: #fff;
-  --tasteful-button-fg: #0a0a0a;
-  --tasteful-hold-fill: rgba(244, 63, 94, 0.42);
-  --tasteful-danger: #f43f5e;
+  --tasteful-focus: rgba(255, 255, 255, 0.12);
+  --tasteful-focus-ring: rgba(255, 255, 255, 0.34);
+  --tasteful-focus-halo: rgba(255, 255, 255, 0.12);
+  --tasteful-button-bg: #f4f4f5;
+  --tasteful-button-fg: #111111;
+  --tasteful-button-hover: #ffffff;
+  --tasteful-hold-fill: rgba(251, 113, 133, 0.34);
+  --tasteful-danger: #fb7185;
 
-  --tasteful-glass-border: rgba(255, 255, 255, 0.12);
-  --tasteful-glass-line: rgba(255, 255, 255, 0.42);
-  --tasteful-glass-line-far: rgba(255, 255, 255, 0.24);
-  --tasteful-glass-outline: rgba(0, 0, 0, 0.45);
-  --tasteful-glass-highlight: rgba(255, 255, 255, 0.2);
+  --tasteful-glass-saturate: 155%;
+  --tasteful-glass-border: rgba(255, 255, 255, 0.1);
+  --tasteful-glass-line: rgba(255, 255, 255, 0.28);
+  --tasteful-glass-line-far: rgba(255, 255, 255, 0.1);
+  --tasteful-glass-outline: rgba(0, 0, 0, 0.4);
+  --tasteful-glass-highlight: rgba(255, 255, 255, 0.16);
   --tasteful-glass-highlight-soft: rgba(255, 255, 255, 0.08);
+  --tasteful-glass-shade: rgba(0, 0, 0, 0.28);
   --tasteful-glass-specular: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(255, 255, 255, 0.015) 34%,
-    transparent 62%
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 30%,
+    transparent 58%
   );
-  --tasteful-glass-bg-1: rgba(14, 14, 14, 0.62);
-  --tasteful-glass-shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04);
-  --tasteful-glass-bg-2: rgba(20, 20, 22, 0.68);
-  --tasteful-glass-bg-tint: rgba(18, 18, 20, 0.8);
+  --tasteful-glass-bg-1: rgba(18, 18, 20, 0.34);
+  --tasteful-glass-shadow-1:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.24),
+    0 10px 24px rgba(0, 0, 0, 0.22);
+  --tasteful-glass-bg-2: rgba(20, 20, 22, 0.4);
+  --tasteful-glass-bg-tint: rgba(18, 18, 20, 0.82);
   --tasteful-glass-shadow-2:
-    0 0 0 1px var(--tasteful-glass-outline),
-    0 16px 36px rgba(0, 0, 0, 0.3),
-    0 26px 56px rgba(0, 0, 0, 0.22);
-  --tasteful-glass-bg-3: rgba(18, 18, 20, 0.62);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 12px 28px rgba(0, 0, 0, 0.28),
+    0 28px 52px rgba(0, 0, 0, 0.22);
+  --tasteful-glass-bg-3: rgba(22, 22, 24, 0.46);
   --tasteful-glass-shadow-3:
-    0 0 0 1px var(--tasteful-glass-outline),
-    0 12px 32px rgba(0, 0, 0, 0.36),
-    0 24px 56px rgba(0, 0, 0, 0.24);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 16px 36px rgba(0, 0, 0, 0.32),
+    0 32px 60px rgba(0, 0, 0, 0.24);
+
+  --tasteful-liquid-track: rgba(0, 0, 0, 0.34);
+  --tasteful-liquid-track-line: rgba(255, 255, 255, 0.06);
+  --tasteful-liquid-track-shade: rgba(0, 0, 0, 0.45);
+  --tasteful-liquid-track-lip: rgba(255, 255, 255, 0.05);
+  --tasteful-liquid-pill: rgba(255, 255, 255, 0.16);
+  --tasteful-liquid-pill-line: rgba(255, 255, 255, 0.12);
+  --tasteful-liquid-pill-shade: rgba(0, 0, 0, 0.28);
+  --tasteful-liquid-pill-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 6px 14px rgba(0, 0, 0, 0.28);
+
+  --tasteful-search-bg: rgba(255, 255, 255, 0.045);
+  --tasteful-search-bg-focus: rgba(255, 255, 255, 0.08);
+  --tasteful-search-line: rgba(255, 255, 255, 0.1);
+  --tasteful-search-line-focus: rgba(255, 255, 255, 0.2);
+  --tasteful-search-halo: rgba(255, 255, 255, 0.1);
+  --tasteful-search-selection: rgba(255, 255, 255, 0.16);
+  --tasteful-hairline: rgba(255, 255, 255, 0.08);
+  --tasteful-elev:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 12px 32px rgba(0, 0, 0, 0.32);
 }
 
 @supports (corner-shape: superellipse(1.8)) {
   :root,
   .tasteful-theme,
+  [data-tasteful-theme="studio"],
+  .tasteful-studio,
   [data-tasteful-theme="ink"],
   .tasteful-ink {
     --tasteful-radius-xs: 10px;
@@ -169,6 +259,8 @@
 @supports (transition-timing-function: linear(0, 1)) {
   :root,
   .tasteful-theme,
+  [data-tasteful-theme="studio"],
+  .tasteful-studio,
   [data-tasteful-theme="ink"],
   .tasteful-ink {
     --tasteful-ease-spring: linear(
@@ -216,25 +308,29 @@
 @media (pointer: coarse) {
   :root,
   .tasteful-theme,
+  [data-tasteful-theme="studio"],
+  .tasteful-studio,
   [data-tasteful-theme="ink"],
   .tasteful-ink {
     --tasteful-pill-h: 44px;
-    --tasteful-glass-blur-1: 6px;
-    --tasteful-glass-blur-2: 8px;
-    --tasteful-glass-blur-3: 10px;
+    --tasteful-glass-blur-1: 10px;
+    --tasteful-glass-blur-2: 14px;
+    --tasteful-glass-blur-3: 18px;
   }
 
   [data-tasteful-theme="ink"],
   .tasteful-ink {
-    --tasteful-glass-bg-1: rgba(14, 14, 14, 0.72);
-    --tasteful-glass-bg-2: rgba(20, 20, 22, 0.72);
-    --tasteful-glass-bg-3: rgba(18, 18, 20, 0.66);
+    --tasteful-glass-bg-1: rgba(18, 18, 20, 0.62);
+    --tasteful-glass-bg-2: rgba(20, 20, 22, 0.66);
+    --tasteful-glass-bg-3: rgba(22, 22, 24, 0.7);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root,
   .tasteful-theme,
+  [data-tasteful-theme="studio"],
+  .tasteful-studio,
   [data-tasteful-theme="ink"],
   .tasteful-ink {
     --tasteful-dur-fast: 1ms;
@@ -245,19 +341,35 @@
     --tasteful-dur-dialog-enter: 1ms;
     --tasteful-dur-tab: 1ms;
     --tasteful-dur-tab-press: 1ms;
-    --tasteful-glass-blur-1: 6px;
-    --tasteful-glass-blur-2: 8px;
-    --tasteful-glass-blur-3: 8px;
+    --tasteful-glass-blur-1: 8px;
+    --tasteful-glass-blur-2: 10px;
+    --tasteful-glass-blur-3: 12px;
     --tasteful-glass-saturate: 120%;
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   :root,
-  .tasteful-theme {
+  .tasteful-theme,
+  [data-tasteful-theme="studio"],
+  .tasteful-studio {
     --tasteful-glass-bg-1: var(--tasteful-card);
     --tasteful-glass-bg-2: var(--tasteful-card);
     --tasteful-glass-bg-3: var(--tasteful-card);
     --tasteful-glass-bg-tint: var(--tasteful-card);
+    --tasteful-liquid-pill: #ffffff;
+    --tasteful-search-bg: var(--tasteful-surface-raised);
+    --tasteful-search-bg-focus: var(--tasteful-surface);
+  }
+
+  [data-tasteful-theme="ink"],
+  .tasteful-ink {
+    --tasteful-glass-bg-1: var(--tasteful-card);
+    --tasteful-glass-bg-2: var(--tasteful-card);
+    --tasteful-glass-bg-3: var(--tasteful-card);
+    --tasteful-glass-bg-tint: var(--tasteful-card);
+    --tasteful-liquid-pill: rgba(255, 255, 255, 0.14);
+    --tasteful-search-bg: var(--tasteful-surface-raised);
+    --tasteful-search-bg-focus: #1a1a1a;
   }
 }

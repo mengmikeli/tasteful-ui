@@ -2,24 +2,37 @@
 
 import { Glass, StatWell, SurfaceCard, Well, WellRow } from "@tasteful-ui/react"
 
-function GlassSurfacesDemo() {
+import { DemoStages } from "@/components/showcase/demo-stage"
+
+function GlassSurfacesPlayground() {
   return (
-    <div
-      data-tasteful-theme="ink"
-      className="tasteful-ink grid gap-4 rounded-2xl p-6 md:grid-cols-2"
-      style={{
-        background:
-          "radial-gradient(circle at 20% 20%, #3f3f46, transparent 40%), var(--tasteful-bg)",
-      }}
-    >
+    <div className="grid gap-4 md:grid-cols-2">
       <Glass tier={1} className="p-4">
-        Tier 1 frost
+        <p className="text-sm font-medium">Tier 1 frost</p>
+        <p
+          className="mt-1 text-sm"
+          style={{ color: "var(--tasteful-text-muted)" }}
+        >
+          Soft blur over the stage wash.
+        </p>
       </Glass>
       <Glass tier={2} className="p-4">
-        Tier 2 rim
+        <p className="text-sm font-medium">Tier 2 rim</p>
+        <p
+          className="mt-1 text-sm"
+          style={{ color: "var(--tasteful-text-muted)" }}
+        >
+          Hairline specular and ambient lift.
+        </p>
       </Glass>
       <Glass tier={3} className="p-4">
-        Tier 3 chrome
+        <p className="text-sm font-medium">Tier 3 chrome</p>
+        <p
+          className="mt-1 text-sm"
+          style={{ color: "var(--tasteful-text-muted)" }}
+        >
+          Deeper frost for floating chrome.
+        </p>
       </Glass>
       <SurfaceCard>
         <p className="mb-3 text-sm">Surface card, no blur</p>
@@ -36,6 +49,10 @@ function GlassSurfacesDemo() {
       />
     </div>
   )
+}
+
+function GlassSurfacesDemo() {
+  return <DemoStages render={() => <GlassSurfacesPlayground />} />
 }
 
 export { GlassSurfacesDemo }

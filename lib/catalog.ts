@@ -193,7 +193,7 @@ export const COMPONENTS: ComponentEntry[] = [
     tags: ["surfaces"],
     guide: "/guides/glass-surfaces.md",
     craftNotes: [
-      "Glass tiers 1–3 add frost, hairline rim, and shadow. Reduced transparency falls back to a solid card.",
+      "Glass tiers 1–3 add frost, a hairline specular rim, and ambient shadow. Reduced transparency falls back to a solid card.",
       "Well rows use a hover plate. Do not draw divider lines between them.",
     ],
   },
@@ -207,7 +207,7 @@ export const COMPONENTS: ComponentEntry[] = [
     tags: ["surfaces"],
     guide: "/guides/chrome-primitives.md",
     craftNotes: [
-      "SearchCapsule has an accessible label and a clear button.",
+      "SearchCapsule has an accessible label, a clear button, and an optional shortcut badge. Focus uses a soft halo, not a hard ring.",
       "StatWell uses mono tabular figures. Badge tone=\"new\" marks a fresh item.",
     ],
   },
