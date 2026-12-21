@@ -4,9 +4,9 @@ import * as React from "react"
 
 import { Badge, Chip, SearchCapsule, StatWell } from "@tasteful-ui/react"
 
-import { DemoStages } from "@/components/showcase/demo-stage"
+import { Phase1Workbench } from "@/components/showcase/phase1-workbench"
 
-function ChromePlayground() {
+function TastefulChrome() {
   const [query, setQuery] = React.useState("")
   return (
     <div className="flex flex-col gap-4">
@@ -32,8 +32,43 @@ function ChromePlayground() {
   )
 }
 
+function StockChrome() {
+  const [query, setQuery] = React.useState("")
+  return (
+    <div className="flex flex-col gap-4">
+      <input
+        className="tasteful-stock-search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Search"
+        aria-label="Search"
+      />
+      <div className="flex flex-wrap gap-2 text-xs">
+        <span className="rounded border px-2 py-1">Motion</span>
+        <span className="rounded border px-2 py-1">Glass</span>
+        <span className="rounded border px-2 py-1">New</span>
+      </div>
+      <div className="flex gap-6 text-sm">
+        <div>
+          <div className="font-semibold">128</div>
+          <div className="opacity-70">Pieces</div>
+        </div>
+        <div>
+          <div className="font-semibold">12</div>
+          <div className="opacity-70">Updated</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function ChromeDemo() {
-  return <DemoStages render={() => <ChromePlayground />} />
+  return (
+    <Phase1Workbench
+      renderTasteful={() => <TastefulChrome />}
+      renderStock={() => <StockChrome />}
+    />
+  )
 }
 
 export { ChromeDemo }

@@ -10,6 +10,7 @@ npm install @tasteful-ui/react @ui-sdk/core @ui-sdk/react
 import "@tasteful-ui/react/tokens.css"
 import "@tasteful-ui/react/styles.css"
 import { LiquidTabs, HeartToggle, Toaster } from "@tasteful-ui/react"
+import { GlassLensFilter } from "@tasteful-ui/react/glass-lens"
 ```
 
 Dark-first ink preset (matches Design Digest):

@@ -53,12 +53,12 @@ function usePressSpring(
       },
     }
     const press = (on: number) => {
-      if (prefersReducedMotion()) return
+      if (prefersReducedMotion(el)) return
       pt = on
       wakeSpring(runner)
     }
     const hover = (on: number) => {
-      if (prefersReducedMotion() || !prefersFinePointer()) return
+      if (prefersReducedMotion(el) || !prefersFinePointer()) return
       ht = on
       wakeSpring(runner)
     }

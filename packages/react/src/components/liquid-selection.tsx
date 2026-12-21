@@ -11,6 +11,7 @@ import * as React from "react"
 
 import { cn } from "../lib/cn"
 import { observeResize, prefersReducedMotion } from "../lib/media"
+import { bindPointerSheen } from "../lib/sheen"
 import {
   liquidEngineState,
   sleepSpring,
@@ -19,6 +20,7 @@ import {
   wakeSpring,
   type SpringState,
 } from "../lib/spring"
+import { GlassLensFilter, useGlassLens } from "./glass-lens"
 
 const LEAD_ZETA = 0.64
 const TRAIL_ZETA = 0.82
@@ -52,6 +54,8 @@ export type LiquidSelectionGroupProps = React.HTMLAttributes<HTMLDivElement> & {
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
+  refraction?: boolean
+  sheen?: boolean
 }
 
 const LiquidSelectionGroup = React.forwardRef<
@@ -64,6 +68,8 @@ const LiquidSelectionGroup = React.forwardRef<
     value,
     defaultValue = "",
     onValueChange,
+    refraction = false,
+    sheen = true,
     className,
     children,
     ...props
@@ -72,6 +78,13 @@ const LiquidSelectionGroup = React.forwardRef<
 ) {
   const boxRef = React.useRef<HTMLDivElement>(null)
   const pillRef = React.useRef<HTMLSpanElement>(null)
+  const lens = useGlassLens(
+    refraction,
+    pillRef,
+    variant === "frosted" ? "8px" : "10px",
+    variant === "frosted" ? "140%" : "var(--tasteful-glass-saturate)",
+    9
+  )
   const items = React.useRef(new Map<string, HTMLElement>())
   const [itemCount, setItemCount] = React.useState(0)
   const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
@@ -232,7 +245,7 @@ const LiquidSelectionGroup = React.forwardRef<
       if (
         jump ||
         !placed.current ||
-        prefersReducedMotion() ||
+        prefersReducedMotion(boxRef.current) ||
         (typeof document !== "undefined" &&
           document.visibilityState === "hidden")
       ) {
@@ -258,6 +271,12 @@ const LiquidSelectionGroup = React.forwardRef<
   React.useLayoutEffect(() => {
     moveToCurrent(!placed.current)
   }, [current, itemCount, moveToCurrent])
+
+  React.useEffect(() => {
+    const box = boxRef.current
+    if (!box || !sheen) return
+    return bindPointerSheen(box)
+  }, [sheen])
 
   React.useEffect(() => {
     const box = boxRef.current
@@ -317,19 +336,26 @@ const LiquidSelectionGroup = React.forwardRef<
         }}
         role={role}
         data-variant={variant}
+        data-sheen={sheen ? "true" : "false"}
+        data-refraction={
+          refraction ? (lens.active ? "true" : "fallback") : undefined
+        }
         data-liquid-engine={liquidEngineState().running ? "running" : "idle"}
         className={cn("tasteful-liquid", className)}
         onKeyDown={onKeyDown}
         onPointerDown={() => {
           springs.current.press = 1
-          if (!prefersReducedMotion()) wakeSpring(runner)
+          if (!prefersReducedMotion(boxRef.current)) wakeSpring(runner)
         }}
         onPointerUp={() => {
           springs.current.press = 0
-          if (!prefersReducedMotion()) wakeSpring(runner)
+          if (!prefersReducedMotion(boxRef.current)) wakeSpring(runner)
         }}
         {...props}
       >
+        {lens.requested ? (
+          <GlassLensFilter id={lens.filterId} scale={lens.scale} />
+        ) : null}
         <span
           ref={pillRef}
           className="tasteful-liquid-pill"
@@ -452,10 +478,13 @@ function LiquidFilterGroup({
   )
 }
 
+const LiquidFilters = LiquidFilterGroup
+
 export {
   LiquidSelectionGroup,
   LiquidTabs,
   LiquidFilterGroup,
+  LiquidFilters,
   LiquidTab,
   LiquidLink,
   LiquidFilter,

@@ -20,6 +20,14 @@ import { LiquidTabs, HeartToggle, Toaster, toast } from "@tasteful-ui/react"
 
 The CSS is precompiled. Vite and other apps do not need a Tailwind scanner.
 
+Optional optical lens:
+
+```tsx
+import { GlassLensFilter } from "@tasteful-ui/react/glass-lens"
+```
+
+Pass `refraction` to `Glass` / `GlassSurface` or `LiquidTabs` to opt in. Unsupported engines keep the regular `backdrop-filter` glass.
+
 Dark-first **ink** preset (Design Digest):
 
 ```html

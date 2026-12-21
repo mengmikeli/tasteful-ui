@@ -6,12 +6,15 @@ import {
   Badge,
   Chip,
   Glass,
+  GlassLensFilter,
+  GlassSurface,
   HeartToggle,
   HoldActionButton,
   HoldToDeleteButton,
   HoverCard,
   LiquidFilter,
   LiquidFilterGroup,
+  LiquidFilters,
   LiquidTab,
   LiquidTabs,
   NearestCommand,
@@ -60,17 +63,24 @@ describe("SSR smoke", () => {
             <Tooltip.Trigger>Hint</Tooltip.Trigger>
           </Tooltip>
         </TooltipProvider>
-        <LiquidTabs defaultValue="reports">
+        <LiquidTabs defaultValue="reports" refraction>
           <LiquidTab value="reports">Reports</LiquidTab>
           <LiquidTab value="library">Library</LiquidTab>
         </LiquidTabs>
         <LiquidFilterGroup defaultValue="all">
           <LiquidFilter value="all">All</LiquidFilter>
         </LiquidFilterGroup>
+        <LiquidFilters defaultValue="all">
+          <LiquidFilter value="all">All</LiquidFilter>
+        </LiquidFilters>
         <PressSpringButton>Press</PressSpringButton>
         <PressSpringLink href="#go">Go</PressSpringLink>
         <HeartToggle />
-        <Glass tier={2}>Glass</Glass>
+        <Glass tier={2} refraction>
+          Glass
+        </Glass>
+        <GlassSurface tier={1}>Surface</GlassSurface>
+        <GlassLensFilter id="ssr-lens" />
         <SurfaceCard>Card</SurfaceCard>
         <Well>
           <WellRow>Row</WellRow>
@@ -84,6 +94,7 @@ describe("SSR smoke", () => {
 
     expect(html).toContain("Reports")
     expect(html).toContain("tasteful-glass")
+    expect(html).toContain("ssr-lens")
     expect(html).toContain("tasteful-well")
     expect(html).toContain("Hold to delete")
   })

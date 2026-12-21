@@ -71,9 +71,15 @@ export {
   LiquidSelectionGroup,
   LiquidTabs,
   LiquidFilterGroup,
+  LiquidFilters,
   LiquidTab,
   LiquidLink,
   LiquidFilter,
+} from "./components/liquid-selection"
+export type {
+  LiquidSelectionGroupProps,
+  LiquidTabsProps,
+  LiquidItemProps,
 } from "./components/liquid-selection"
 
 export {
@@ -84,8 +90,21 @@ export {
 export { HeartToggle } from "./components/heart-toggle"
 export type { HeartToggleProps, HeartState } from "./components/heart-toggle"
 
-export { Glass, SurfaceCard, Well, WellRow } from "./components/surfaces"
+export {
+  Glass,
+  GlassSurface,
+  SurfaceCard,
+  Well,
+  WellRow,
+} from "./components/surfaces"
 export type { GlassProps } from "./components/surfaces"
+
+export { GlassLensFilter, useGlassLens } from "./components/glass-lens"
+export type { GlassLensFilterProps } from "./components/glass-lens"
+export {
+  glassLensDisplacementMap,
+  supportsBackdropSvgFilter,
+} from "./lib/lens"
 
 export {
   SearchCapsule,

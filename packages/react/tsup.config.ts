@@ -1,7 +1,10 @@
 import { defineConfig } from "tsup"
 
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: {
+    index: "src/index.ts",
+    "glass-lens": "src/glass-lens.ts",
+  },
   format: ["esm"],
   dts: false,
   sourcemap: true,

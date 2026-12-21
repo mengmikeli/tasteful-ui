@@ -4,9 +4,9 @@ import * as React from "react"
 
 import { HeartToggle, Toaster, toast } from "@tasteful-ui/react"
 
-import { DemoStages } from "@/components/showcase/demo-stage"
+import { Phase1Workbench } from "@/components/showcase/phase1-workbench"
 
-function HeartTogglePlayground() {
+function TastefulHeart() {
   const [failNext, setFailNext] = React.useState(false)
 
   return (
@@ -42,10 +42,32 @@ function HeartTogglePlayground() {
   )
 }
 
+function StockHeart() {
+  const [liked, setLiked] = React.useState(false)
+  return (
+    <div className="flex flex-col items-start gap-4">
+      <button
+        type="button"
+        className="tasteful-stock-heart"
+        aria-pressed={liked}
+        onClick={() => setLiked((value) => !value)}
+      >
+        {liked ? "Liked" : "Like"}
+      </button>
+      <p className="text-sm" style={{ color: "var(--tasteful-text-dim)" }}>
+        Instant two-state toggle. No hold-to-adopt, no rollback.
+      </p>
+    </div>
+  )
+}
+
 function HeartToggleDemo() {
   return (
     <>
-      <DemoStages render={() => <HeartTogglePlayground />} />
+      <Phase1Workbench
+        renderTasteful={() => <TastefulHeart />}
+        renderStock={() => <StockHeart />}
+      />
       <Toaster />
     </>
   )

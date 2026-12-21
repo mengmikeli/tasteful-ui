@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "registry/tasteful/tasteful-all.ts",
-      "content": "export {\n  OriginAwareMenu,\n  StableLabelButton,\n  HoldToDeleteButton,\n  AsymmetricDialog,\n  NearestCommand,\n  Toaster,\n  toast,\n  HoverCard,\n  Tooltip,\n  LiquidTabs,\n  LiquidFilterGroup,\n  PressSpringButton,\n  HeartToggle,\n  Glass,\n  SurfaceCard,\n  Well,\n  SearchCapsule,\n} from \"@tasteful-ui/react\"\n",
+      "content": "export {\n  OriginAwareMenu,\n  StableLabelButton,\n  HoldToDeleteButton,\n  AsymmetricDialog,\n  NearestCommand,\n  Toaster,\n  toast,\n  HoverCard,\n  Tooltip,\n  LiquidTabs,\n  LiquidFilterGroup,\n  LiquidFilters,\n  PressSpringButton,\n  HeartToggle,\n  Glass,\n  GlassSurface,\n  GlassLensFilter,\n  SurfaceCard,\n  Well,\n  SearchCapsule,\n} from \"@tasteful-ui/react\"\n",
       "type": "registry:lib"
     }
   ],
