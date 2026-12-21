@@ -10,6 +10,23 @@ export type SearchCapsuleProps = Omit<
 > & {
   label?: string
   onClear?: () => void
+  shortcut?: string
+}
+
+function SearchGlyph() {
+  return (
+    <span className="tasteful-search-icon" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none">
+        <circle cx="7" cy="7" r="4.25" stroke="currentColor" strokeWidth="1.4" />
+        <path
+          d="M10.2 10.2 13.2 13.2"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
+  )
 }
 
 const SearchCapsule = React.forwardRef<HTMLInputElement, SearchCapsuleProps>(
@@ -21,6 +38,7 @@ const SearchCapsule = React.forwardRef<HTMLInputElement, SearchCapsuleProps>(
       defaultValue,
       onChange,
       onClear,
+      shortcut,
       id,
       ...props
     },
@@ -32,12 +50,17 @@ const SearchCapsule = React.forwardRef<HTMLInputElement, SearchCapsuleProps>(
       String(defaultValue ?? "")
     )
     const current = value !== undefined ? String(value) : uncontrolled
+    const showShortcut = Boolean(shortcut) && !current
 
     return (
-      <div className={cn("tasteful-search", className)}>
+      <div
+        className={cn("tasteful-search", className)}
+        data-shortcut={showShortcut ? "true" : undefined}
+      >
         <label className="tasteful-sr-only" htmlFor={inputId}>
           {label}
         </label>
+        <SearchGlyph />
         <input
           ref={ref}
           id={inputId}
@@ -60,8 +83,17 @@ const SearchCapsule = React.forwardRef<HTMLInputElement, SearchCapsuleProps>(
               onClear?.()
             }}
           >
-            ×
+            <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+              <path
+                d="M3 3l6 6M9 3 3 9"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+            </svg>
           </button>
+        ) : showShortcut ? (
+          <kbd className="tasteful-search-kbd">{shortcut}</kbd>
         ) : null}
       </div>
     )

@@ -29,15 +29,18 @@ const DEFAULT_LABELS = {
 function HeartGlyph() {
   return (
     <span className="tasteful-heart-glyph" aria-hidden="true">
+      <span className="tasteful-heart-burst" />
       <svg viewBox="0 0 24 24" fill="none">
         <path
-          d="M12 20s-7-4.4-7-9.2C5 8 6.8 6.2 9 6.2c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.2 0 4 1.8 4 4.6C19 15.6 12 20 12 20z"
+          d="M12.02 20.2S5.2 15.86 5.2 11.05c0-2.42 1.78-4.2 4.02-4.2 1.28 0 2.38.62 2.8 1.58.42-.96 1.52-1.58 2.8-1.58 2.24 0 4.02 1.78 4.02 4.2 0 4.81-6.82 9.15-6.82 9.15z"
           stroke="currentColor"
-          strokeWidth="1.75"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+          strokeLinecap="round"
         />
         <path
           className="tasteful-heart-fill-path"
-          d="M12 20s-7-4.4-7-9.2C5 8 6.8 6.2 9 6.2c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.2 0 4 1.8 4 4.6C19 15.6 12 20 12 20z"
+          d="M12.02 20.2S5.2 15.86 5.2 11.05c0-2.42 1.78-4.2 4.02-4.2 1.28 0 2.38.62 2.8 1.58.42-.96 1.52-1.58 2.8-1.58 2.24 0 4.02 1.78 4.02 4.2 0 4.81-6.82 9.15-6.82 9.15z"
         />
       </svg>
     </span>
