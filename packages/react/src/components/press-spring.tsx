@@ -74,19 +74,23 @@ function usePressSpring(
     const keyUp = (event: KeyboardEvent) => {
       if (event.key === "Enter" || event.key === " ") press(0)
     }
+    const enter = () => hover(1)
+    const leave = () => hover(0)
     el.addEventListener("pointerdown", down)
     window.addEventListener("pointerup", up)
     window.addEventListener("pointercancel", up)
     el.addEventListener("keydown", keyDown)
     el.addEventListener("keyup", keyUp)
-    el.addEventListener("pointerenter", () => hover(1))
-    el.addEventListener("pointerleave", () => hover(0))
+    el.addEventListener("pointerenter", enter)
+    el.addEventListener("pointerleave", leave)
     return () => {
       el.removeEventListener("pointerdown", down)
       window.removeEventListener("pointerup", up)
       window.removeEventListener("pointercancel", up)
       el.removeEventListener("keydown", keyDown)
       el.removeEventListener("keyup", keyUp)
+      el.removeEventListener("pointerenter", enter)
+      el.removeEventListener("pointerleave", leave)
       sleepSpring(runner)
     }
   }, [enabled, ref])
@@ -160,42 +164,43 @@ const PressSpringButton = React.forwardRef<
 export type PressSpringLinkProps =
   React.AnchorHTMLAttributes<HTMLAnchorElement> & AsChildProps
 
-const PressSpringLink = React.forwardRef<HTMLAnchorElement, PressSpringLinkProps>(
-  function PressSpringLink(
-    { asChild, className, children, ...props },
-    forwardedRef
-  ) {
-    const innerRef = React.useRef<HTMLElement | null>(null)
-    usePressSpring(innerRef)
-    const setRef = React.useCallback(
-      (node: HTMLElement | null) => {
-        innerRef.current = node
-        if (typeof forwardedRef === "function") {
-          forwardedRef(node as HTMLAnchorElement)
-        } else if (forwardedRef) {
-          forwardedRef.current = node as HTMLAnchorElement
-        }
-      },
-      [forwardedRef]
-    )
-    if (asChild && React.isValidElement(children)) {
-      return mergePressProps(
-        children as React.ReactElement<{ className?: string }>,
-        className,
-        // eslint-disable-next-line react-hooks/refs -- asChild attaches the press ref
-        setRef
-      )
-    }
-    return (
-      <a
-        ref={setRef as React.Ref<HTMLAnchorElement>}
-        className={cn("tasteful-press tasteful-focusable", className)}
-        {...props}
-      >
-        {children}
-      </a>
+const PressSpringLink = React.forwardRef<
+  HTMLAnchorElement,
+  PressSpringLinkProps
+>(function PressSpringLink(
+  { asChild, className, children, ...props },
+  forwardedRef
+) {
+  const innerRef = React.useRef<HTMLElement | null>(null)
+  usePressSpring(innerRef)
+  const setRef = React.useCallback(
+    (node: HTMLElement | null) => {
+      innerRef.current = node
+      if (typeof forwardedRef === "function") {
+        forwardedRef(node as HTMLAnchorElement)
+      } else if (forwardedRef) {
+        forwardedRef.current = node as HTMLAnchorElement
+      }
+    },
+    [forwardedRef]
+  )
+  if (asChild && React.isValidElement(children)) {
+    return mergePressProps(
+      children as React.ReactElement<{ className?: string }>,
+      className,
+      // eslint-disable-next-line react-hooks/refs -- asChild attaches the press ref
+      setRef
     )
   }
-)
+  return (
+    <a
+      ref={setRef as React.Ref<HTMLAnchorElement>}
+      className={cn("tasteful-press tasteful-focusable", className)}
+      {...props}
+    >
+      {children}
+    </a>
+  )
+})
 
 export { PressSpringButton, PressSpringLink }

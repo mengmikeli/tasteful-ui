@@ -13,6 +13,7 @@ function ThemeToggle() {
       type="button"
       variant="outline"
       size="icon"
+      shape="pill"
       aria-label="Toggle color theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >

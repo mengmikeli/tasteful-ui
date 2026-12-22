@@ -9,12 +9,15 @@ function CopyCommand({ command }: { command: string }) {
   const [copied, setCopied] = React.useState(false)
 
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-lg border bg-muted/40 px-2 py-1.5">
-      <code className="min-w-0 flex-1 truncate font-mono text-xs">{command}</code>
+    <div className="flex h-8 min-w-0 items-center gap-2 rounded-full border bg-muted/40 py-0 pr-1 pl-3">
+      <code className="min-w-0 flex-1 truncate font-mono text-xs">
+        {command}
+      </code>
       <Button
         type="button"
         variant="ghost"
         size="icon-xs"
+        shape="pill"
         aria-label={copied ? "Copied" : "Copy install command"}
         onClick={async () => {
           await navigator.clipboard.writeText(command)

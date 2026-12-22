@@ -11,15 +11,23 @@ const LABELS = ["Copy link", "Copied", "Add to cart", "Added"] as const
 
 function Toolbar({
   children,
+  shape = "default",
 }: {
   children: React.ReactNode
+  shape?: "default" | "pill"
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button variant="outline">Ask AI</Button>
+      <Button variant="outline" shape={shape}>
+        Ask AI
+      </Button>
       {children}
-      <Button variant="outline">Save</Button>
-      <Button variant="outline">Cancel</Button>
+      <Button variant="outline" shape={shape}>
+        Save
+      </Button>
+      <Button variant="outline" shape={shape}>
+        Cancel
+      </Button>
     </div>
   )
 }
@@ -41,7 +49,7 @@ function LabelSwapDemo() {
           </Toolbar>
         </Panel>
         <Panel label="Tasteful" hint="all labels share one grid cell">
-          <Toolbar>
+          <Toolbar shape="pill">
             <StableLabelButton
               labels={LABELS}
               index={tasteful}
@@ -50,7 +58,9 @@ function LabelSwapDemo() {
           </Toolbar>
         </Panel>
       </CompareGrid>
-      <AgentInspector craftState={{ stock: LABELS[stock], tasteful: LABELS[tasteful] }} />
+      <AgentInspector
+        craftState={{ stock: LABELS[stock], tasteful: LABELS[tasteful] }}
+      />
     </>
   )
 }

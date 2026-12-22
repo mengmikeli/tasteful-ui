@@ -38,6 +38,8 @@ function AgentInspector({
         type="button"
         variant="ghost"
         size="sm"
+        shape="pill"
+        className="h-8"
         onClick={() => setOpen((value) => !value)}
       >
         {open ? "Hide Agent Inspector" : "Agent Inspector"}
@@ -59,7 +61,13 @@ function AgentInspector({
               <p className="font-medium text-muted-foreground">
                 ui-sdk snapshot
               </p>
-              <Button type="button" variant="outline" size="xs" onClick={refresh}>
+              <Button
+                type="button"
+                variant="outline"
+                size="xs"
+                shape="pill"
+                onClick={refresh}
+              >
                 Refresh
               </Button>
             </div>
@@ -77,6 +85,7 @@ function AgentInspector({
                   type="button"
                   variant="outline"
                   size="xs"
+                  shape="pill"
                   className={cn("max-w-full")}
                   onClick={async () => {
                     const action = item.actions[0]

@@ -107,6 +107,8 @@ function DocsSidebar() {
           type="button"
           variant="outline"
           size="sm"
+          shape="pill"
+          className="h-8"
           aria-expanded={open}
           aria-controls="docs-sidebar"
           onClick={() => setMenuPath(open ? null : pathname)}
@@ -133,6 +135,7 @@ function DocsSidebar() {
                 type="button"
                 variant="ghost"
                 size="icon-sm"
+                shape="pill"
                 aria-label="Close components menu"
                 onClick={() => setMenuPath(null)}
               >

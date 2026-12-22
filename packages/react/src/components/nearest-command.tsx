@@ -51,7 +51,9 @@ const NearestCommandRoot = React.forwardRef<
 
   const register = React.useCallback((id: string, itemLabel: string) => {
     setItems((current) => {
-      if (current.some((item) => item.id === id)) {
+      const existing = current.find((item) => item.id === id)
+      if (existing) {
+        if (existing.label === itemLabel) return current
         return current.map((item) =>
           item.id === id ? { ...item, label: itemLabel } : item
         )
@@ -235,10 +237,12 @@ const NearestCommandItem = React.forwardRef<
     ctx.query.trim() !== "" &&
     !label.toLowerCase().includes(ctx.query.trim().toLowerCase())
 
+  const { register, unregister } = ctx
+
   React.useEffect(() => {
-    ctx.register(id, label)
-    return () => ctx.unregister(id)
-  }, [ctx, id, label])
+    register(id, label)
+    return () => unregister(id)
+  }, [register, unregister, id, label])
 
   if (hidden) return null
 

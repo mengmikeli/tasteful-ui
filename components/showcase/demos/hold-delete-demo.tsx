@@ -52,6 +52,8 @@ function HoldDeleteDemo() {
             <Button
               variant="outline"
               size="sm"
+              shape="pill"
+              className="h-8 w-full"
               onClick={() => {
                 setTastefulDeleted(false)
                 setTastefulKey((value) => value + 1)
@@ -62,9 +64,7 @@ function HoldDeleteDemo() {
           </div>
         </Panel>
       </CompareGrid>
-      <AgentInspector
-        craftState={{ stockDeleted, tastefulDeleted }}
-      />
+      <AgentInspector craftState={{ stockDeleted, tastefulDeleted }} />
     </>
   )
 }

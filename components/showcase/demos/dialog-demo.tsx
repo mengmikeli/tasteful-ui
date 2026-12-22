@@ -22,9 +22,7 @@ function StockDialog({ slow }: { slow: boolean }) {
     <Dialog>
       <DialogTrigger render={<Button />}>Open dialog</DialogTrigger>
       <DialogContent
-        className={
-          slow ? "stock-dialog tasteful-motion-slow" : "stock-dialog"
-        }
+        className={slow ? "stock-dialog tasteful-motion-slow" : "stock-dialog"}
       >
         <DialogHeader>
           <DialogTitle>Invite a teammate</DialogTitle>
@@ -54,7 +52,9 @@ function TastefulDialog() {
           </AsymmetricDialog.Description>
         </AsymmetricDialog.Header>
         <AsymmetricDialog.Footer>
-          <AsymmetricDialog.Close>Cancel</AsymmetricDialog.Close>
+          <AsymmetricDialog.Close variant="secondary">
+            Cancel
+          </AsymmetricDialog.Close>
           <AsymmetricDialog.Close>Send invite</AsymmetricDialog.Close>
         </AsymmetricDialog.Footer>
       </AsymmetricDialog.Content>

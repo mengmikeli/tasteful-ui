@@ -66,13 +66,46 @@ function StockLiquid() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="tasteful-stock-tabs" role="tablist" aria-label="Digest">
+      <div
+        className="tasteful-stock-tabs"
+        role="tablist"
+        aria-label="Digest"
+        onKeyDown={(event) => {
+          if (
+            event.key !== "ArrowRight" &&
+            event.key !== "ArrowLeft" &&
+            event.key !== "Home" &&
+            event.key !== "End"
+          ) {
+            return
+          }
+          const index = TABS.findIndex((item) => item.value === tab)
+          if (index < 0) return
+          event.preventDefault()
+          const next =
+            event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? TABS.length - 1
+                : (index +
+                    (event.key === "ArrowRight" ? 1 : -1) +
+                    TABS.length) %
+                  TABS.length
+          setTab(TABS[next].value)
+          const buttons =
+            event.currentTarget.querySelectorAll<HTMLButtonElement>(
+              "[role=tab]"
+            )
+          buttons[next]?.focus()
+        }}
+      >
         {TABS.map((item) => (
           <button
             key={item.value}
             type="button"
             role="tab"
             aria-selected={tab === item.value}
+            tabIndex={tab === item.value ? 0 : -1}
             onClick={() => setTab(item.value)}
           >
             {item.label}

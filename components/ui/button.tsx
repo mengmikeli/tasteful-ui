@@ -32,10 +32,22 @@ const buttonVariants = cva(
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
       },
+      shape: {
+        default: "",
+        pill: "rounded-full",
+      },
     },
+    compoundVariants: [
+      {
+        shape: "pill",
+        size: ["xs", "sm", "icon-xs", "icon-sm"],
+        class: "rounded-full",
+      },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",
+      shape: "default",
     },
   }
 )
@@ -44,12 +56,13 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  shape = "default",
   ...props
 }: React.ComponentProps<typeof ButtonPrimitive> &
   VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, shape }), className)}
       {...props}
     />
   )
