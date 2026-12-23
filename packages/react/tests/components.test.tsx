@@ -160,6 +160,8 @@ describe("StableLabel", () => {
     expect(getComputedStyle(slot).color).toBe(getComputedStyle(button).color)
     expect(getComputedStyle(slot).color).not.toBe("var(--tasteful-text)")
     expect(getComputedStyle(button).boxShadow).not.toBe("none")
+    expect(getComputedStyle(button).fontSize).toBe("14px")
+    expect(getComputedStyle(button).fontWeight).toBe("500")
   })
 
   it("keeps every label in the same grid so width stays stable", () => {

@@ -42,6 +42,7 @@ function TastefulGlass({ refraction }: { refraction: boolean }) {
         </Well>
       </SurfaceCard>
       <StatWell
+        className="md:col-span-2"
         stats={[
           { label: "Reports", value: 24 },
           { label: "Liked", value: 8 },
@@ -64,10 +65,14 @@ function StockGlass() {
       ))}
       <div className="tasteful-stock-card">
         <p className="text-sm">Plain card with divider lines</p>
-        <p className="mt-3 border-t pt-2 text-sm">First row</p>
-        <p className="mt-2 border-t pt-2 text-sm">Second row</p>
+        <p className="mt-3 border-t border-current/15 pt-2 text-sm">
+          First row
+        </p>
+        <p className="mt-2 border-t border-current/15 pt-2 text-sm">
+          Second row
+        </p>
       </div>
-      <div className="tasteful-stock-card">
+      <div className="tasteful-stock-card md:col-span-2">
         <div className="flex gap-6 text-sm">
           <div>
             <div className="font-semibold">24</div>
