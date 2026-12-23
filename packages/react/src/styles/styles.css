@@ -631,9 +631,8 @@ a.tasteful-press,
   }
 }
 
-/* Docs dark mode keeps studio tokens, so near-black primary fills vanish on
-   dark panels. Invert those page-level primaries, then restore themed stages
-   and the light dialog surface. */
+/* Page-level primaries invert on dark docs so they stay visible. Themed
+   stages restore their own button tokens. */
 .dark .tasteful-stable-btn,
 .dark .tasteful-press:not(.tasteful-press-secondary):not(a) {
   background: #f4f4f5;
@@ -1079,8 +1078,8 @@ a.tasteful-press,
 .tasteful-stat-well {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
-  padding: 12px 16px;
+  gap: 22px;
+  padding: 14px 18px 13px;
   border-radius: var(--tasteful-radius-sm);
   background: var(--tasteful-well-bg);
   box-shadow: var(--tasteful-well-shadow);
@@ -1089,20 +1088,25 @@ a.tasteful-press,
   display: flex;
   flex-direction: column;
   gap: 3px;
-  min-width: 3.5rem;
+  min-width: 3.75rem;
 }
 .tasteful-stat-value {
-  font-family: var(--tasteful-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 17px;
+  font-family: var(--tasteful-font);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-size: 20px;
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--tasteful-text);
 }
 .tasteful-stat-label {
-  color: var(--tasteful-text-dim);
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  color: var(--tasteful-text-muted);
+  font-family: var(--tasteful-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  line-height: 1.2;
 }
 
 .tasteful-chip,

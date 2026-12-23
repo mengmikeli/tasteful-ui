@@ -1,7 +1,17 @@
 "use client"
 
+import * as React from "react"
+
 import { AgentInspector } from "@/components/showcase/agent-inspector"
 import { CompareGrid, Panel } from "@/components/showcase/demo-section"
+import {
+  Command,
+  CommandEmpty,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandShortcut,
+} from "@/components/ui/command"
 import { NearestCommand } from "@tasteful-ui/react"
 
 const COMMANDS = [
@@ -40,29 +50,59 @@ const COMMANDS = [
   },
 ]
 
-function CommandList({
-  mode,
-  label,
-}: {
-  mode: "nearest" | "start"
-  label: string
-}) {
+const COMMAND_ITEMS = COMMANDS.flatMap((group) => group.items)
+
+function StockCommandList() {
+  const rootRef = React.useRef<HTMLDivElement>(null)
+
+  const pinHighlightedRow = React.useCallback(() => {
+    requestAnimationFrame(() => {
+      rootRef.current
+        ?.querySelector<HTMLElement>("[data-highlighted], [aria-selected=true]")
+        ?.scrollIntoView()
+    })
+  }, [])
+
   return (
-    <NearestCommand mode={mode} label={label}>
+    <div ref={rootRef} className="overflow-hidden rounded-xl border">
+      <Command
+        aria-label="Stock commands"
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            pinHighlightedRow()
+          }
+        }}
+      >
+        <CommandInput placeholder="Type a command or search..." />
+        <CommandList className="max-h-64">
+          {COMMAND_ITEMS.map((item) => (
+            <CommandItem key={item.name} value={item.name}>
+              <span>{item.name}</span>
+              {item.key ? <CommandShortcut>{item.key}</CommandShortcut> : null}
+            </CommandItem>
+          ))}
+          <CommandEmpty>No matching commands.</CommandEmpty>
+        </CommandList>
+      </Command>
+    </div>
+  )
+}
+
+function TastefulCommandList() {
+  return (
+    <NearestCommand mode="nearest" label="Tasteful commands">
       <NearestCommand.Input />
       <NearestCommand.List>
-        {COMMANDS.flatMap((group) =>
-          group.items.map((item) => (
-            <NearestCommand.Item key={`${group.group}-${item.name}`} value={item.name}>
-              <span>{item.name}</span>
-              {item.key ? (
-                <kbd className="ml-auto font-mono text-[11px] text-muted-foreground">
-                  {item.key}
-                </kbd>
-              ) : null}
-            </NearestCommand.Item>
-          ))
-        )}
+        {COMMAND_ITEMS.map((item) => (
+          <NearestCommand.Item key={item.name} value={item.name}>
+            <span>{item.name}</span>
+            {item.key ? (
+              <kbd className="ml-auto font-mono text-[11px] text-muted-foreground">
+                {item.key}
+              </kbd>
+            ) : null}
+          </NearestCommand.Item>
+        ))}
         <NearestCommand.Empty />
       </NearestCommand.List>
     </NearestCommand>
@@ -74,10 +114,10 @@ function CommandDemo() {
     <>
       <CompareGrid>
         <Panel label="Stock" hint="scrollIntoView() pins the row">
-          <CommandList mode="start" label="Stock commands" />
+          <StockCommandList />
         </Panel>
         <Panel label="Tasteful" hint="highlight moves, list stays">
-          <CommandList mode="nearest" label="Tasteful commands" />
+          <TastefulCommandList />
         </Panel>
       </CompareGrid>
       <p className="mt-3 text-xs text-muted-foreground">

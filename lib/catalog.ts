@@ -203,12 +203,12 @@ export const COMPONENTS: ComponentEntry[] = [
     navLabel: "Search, Stats & Chips",
     surface: "surfaces",
     takeaway:
-      "Capsule search, tabular masthead stats, and compact chips share the same pill height and ink tokens.",
+      "Capsule search, tabular sans stats, and compact chips share the same pill height and ink tokens.",
     tags: ["surfaces"],
     guide: "/guides/chrome-primitives.md",
     craftNotes: [
       "SearchCapsule has an accessible label, a clear button, and an optional shortcut badge. Focus uses a soft halo, not a hard ring.",
-      "StatWell uses mono tabular figures. Badge tone=\"new\" marks a fresh item.",
+      "StatWell uses tabular sans figures in the same family as the surrounding UI. Badge tone=\"new\" marks a fresh item.",
     ],
   },
 ]
