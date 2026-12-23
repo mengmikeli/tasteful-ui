@@ -44,7 +44,8 @@ const LiquidContext = React.createContext<LiquidContextValue | null>(null)
 
 function useLiquid() {
   const ctx = React.useContext(LiquidContext)
-  if (!ctx) throw new Error("Liquid parts must be used within a selection group")
+  if (!ctx)
+    throw new Error("Liquid parts must be used within a selection group")
   return ctx
 }
 
@@ -89,7 +90,27 @@ const LiquidSelectionGroup = React.forwardRef<
   const [itemCount, setItemCount] = React.useState(0)
   const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
   const current = value ?? uncontrolled
+  const currentRef = React.useRef(current)
+  const moveToCurrentRef = React.useRef<(jump: boolean) => void>(() => {})
+  const measureRef = React.useRef<(node: HTMLElement) => void>(() => {})
+  const readGeometryRef = React.useRef<
+    () => {
+      value: string
+      boxW: number
+      boxH: number
+      itemW: number
+      itemH: number
+    } | null
+  >(() => null)
+  const selectionInFlightRef = React.useRef<() => boolean>(() => false)
   const placed = React.useRef(false)
+  const geometry = React.useRef({
+    value: "",
+    boxW: 0,
+    boxH: 0,
+    itemW: 0,
+    itemH: 0,
+  })
   const springs = React.useRef({
     L: { x: 0, v: 0 } as SpringState,
     R: { x: 0, v: 0 } as SpringState,
@@ -188,7 +209,13 @@ const LiquidSelectionGroup = React.forwardRef<
         const prevSide = Math.sign(lead.x - lg)
         for (let i = 0; i < steps; i++) {
           stepSpring(lead, lg, wl, s.arrived ? 1 : LEAD_ZETA, h)
-          stepSpring(trail, tg, s.arrived ? wl : wt, s.arrived ? 1 : TRAIL_ZETA, h)
+          stepSpring(
+            trail,
+            tg,
+            s.arrived ? wl : wt,
+            s.arrived ? 1 : TRAIL_ZETA,
+            h
+          )
           stepSpring(s.Y, s.goal.top, wl, 0.8, h)
           stepSpring(s.Q, 0, 22, 0.5, h)
           stepSpring(s.P, s.press, 4.6 / (0.7 * 0.16), 0.7, h)
@@ -203,7 +230,7 @@ const LiquidSelectionGroup = React.forwardRef<
         const side = Math.sign(lead.x - lg)
         if (!s.arrived && prevSide !== 0 && side !== prevSide) {
           s.arrived = true
-          s.Q.v += Math.min(60, Math.abs(lead.v) / Math.max(1, s.baseW) * 10)
+          s.Q.v += Math.min(60, (Math.abs(lead.v) / Math.max(1, s.baseW)) * 10)
         }
         paint()
         const rest =
@@ -232,6 +259,35 @@ const LiquidSelectionGroup = React.forwardRef<
     [paint]
   )
 
+  const readGeometry = React.useCallback(() => {
+    const box = boxRef.current
+    const node = items.current.get(currentRef.current)
+    if (!box || !node) return null
+    return {
+      value: currentRef.current,
+      boxW: box.clientWidth,
+      boxH: box.clientHeight,
+      itemW: node.offsetWidth,
+      itemH: node.offsetHeight,
+    }
+  }, [])
+
+  const rememberGeometry = React.useCallback(() => {
+    const next = readGeometry()
+    if (next) geometry.current = next
+  }, [readGeometry])
+
+  const selectionInFlight = React.useCallback(() => {
+    const s = springs.current
+    return (
+      !s.arrived ||
+      Math.abs(s.L.x - s.goal.l) >= REST_PX ||
+      Math.abs(s.R.x - s.goal.r) >= REST_PX ||
+      Math.abs(s.L.v) >= REST_V ||
+      Math.abs(s.R.v) >= REST_V
+    )
+  }, [])
+
   const moveToCurrent = React.useCallback(
     (jump: boolean) => {
       const node = items.current.get(current)
@@ -241,6 +297,7 @@ const LiquidSelectionGroup = React.forwardRef<
         return
       }
       measure(node)
+      rememberGeometry()
       const s = springs.current
       if (
         jump ||
@@ -265,12 +322,24 @@ const LiquidSelectionGroup = React.forwardRef<
       placed.current = true
       wakeSpring(runner)
     },
-    [current, measure, paint, runner, snap]
+    [current, measure, paint, rememberGeometry, runner, snap]
   )
 
   React.useLayoutEffect(() => {
+    currentRef.current = current
+    moveToCurrentRef.current = moveToCurrent
+    measureRef.current = measure
+    readGeometryRef.current = readGeometry
+    selectionInFlightRef.current = selectionInFlight
     moveToCurrent(!placed.current)
-  }, [current, itemCount, moveToCurrent])
+  }, [
+    current,
+    itemCount,
+    measure,
+    moveToCurrent,
+    readGeometry,
+    selectionInFlight,
+  ])
 
   React.useEffect(() => {
     const box = boxRef.current
@@ -281,7 +350,26 @@ const LiquidSelectionGroup = React.forwardRef<
   React.useEffect(() => {
     const box = boxRef.current
     if (!box) return
-    const remeasure = () => moveToCurrent(true)
+    const remeasure = () => {
+      const next = readGeometryRef.current()
+      if (!next) return
+      const prev = geometry.current
+      const boxChanged =
+        Math.abs(next.boxW - prev.boxW) > 0.5 ||
+        Math.abs(next.boxH - prev.boxH) > 0.5
+      const sameItemResized =
+        next.value === prev.value &&
+        (Math.abs(next.itemW - prev.itemW) > 0.5 ||
+          Math.abs(next.itemH - prev.itemH) > 0.5)
+      geometry.current = next
+      if (!boxChanged && !sameItemResized) return
+      if (selectionInFlightRef.current()) {
+        const node = items.current.get(currentRef.current)
+        if (node) measureRef.current(node)
+        return
+      }
+      moveToCurrentRef.current(true)
+    }
     const stop = observeResize(box, remeasure)
     const onFonts = () => remeasure()
     const onVis = () => {
@@ -296,7 +384,7 @@ const LiquidSelectionGroup = React.forwardRef<
       window.removeEventListener("resize", remeasure)
       sleepSpring(runner)
     }
-  }, [moveToCurrent, runner])
+  }, [runner])
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (kind !== "tabs") return

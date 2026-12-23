@@ -60,6 +60,8 @@ function Spotlight() {
             type="button"
             variant="outline"
             size="icon-sm"
+            shape="pill"
+            className="size-8"
             aria-label="Previous spotlight demo"
             onClick={() => select(index - 1)}
           >
@@ -69,6 +71,8 @@ function Spotlight() {
             type="button"
             variant="outline"
             size="icon-sm"
+            shape="pill"
+            className="size-8"
             aria-label="Next spotlight demo"
             onClick={() => select(index + 1)}
           >
@@ -78,6 +82,8 @@ function Spotlight() {
             type="button"
             variant="ghost"
             size="sm"
+            shape="pill"
+            className="h-8"
             onClick={() => {
               if (rotating) {
                 setAutoRotate(false)
@@ -109,13 +115,40 @@ function Spotlight() {
               type="button"
               role="tab"
               aria-selected={selected}
+              tabIndex={selected ? 0 : -1}
               className={cn(
-                "rounded-full border px-3 py-1.5 text-sm transition-colors",
+                "h-8 rounded-full border px-3 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 selected
                   ? "border-foreground bg-foreground text-background"
                   : "border-border text-muted-foreground hover:text-foreground"
               )}
               onClick={() => select(flagshipIndex)}
+              onKeyDown={(event) => {
+                if (
+                  event.key !== "ArrowRight" &&
+                  event.key !== "ArrowLeft" &&
+                  event.key !== "Home" &&
+                  event.key !== "End"
+                ) {
+                  return
+                }
+                event.preventDefault()
+                const next =
+                  event.key === "Home"
+                    ? 0
+                    : event.key === "End"
+                      ? SPOTLIGHT_SLUGS.length - 1
+                      : (flagshipIndex +
+                          (event.key === "ArrowRight" ? 1 : -1) +
+                          SPOTLIGHT_SLUGS.length) %
+                        SPOTLIGHT_SLUGS.length
+                select(next)
+                const tabs =
+                  event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                    "[role=tab]"
+                  )
+                tabs?.[next]?.focus()
+              }}
             >
               {flagshipItem.name}
             </button>

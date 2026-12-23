@@ -3,7 +3,7 @@
 import { AgentInspector } from "@/components/showcase/agent-inspector"
 import { CompareGrid, Panel } from "@/components/showcase/demo-section"
 import { Button } from "@/components/ui/button"
-import { Toaster, toast } from "@tasteful-ui/react"
+import { PressSpringButton, Toaster, toast } from "@tasteful-ui/react"
 
 function ToastDemo() {
   return (
@@ -18,7 +18,7 @@ function ToastDemo() {
         </Panel>
         <Panel label="Tasteful" hint="pause on hover, rubber-band swipe">
           <div className="flex min-h-44 flex-1 flex-col items-center justify-center gap-4">
-            <Button
+            <PressSpringButton
               onClick={() =>
                 toast("Link copied", {
                   action: { label: "Undo", onClick: () => toast("Undo") },
@@ -26,13 +26,13 @@ function ToastDemo() {
               }
             >
               Show toast
-            </Button>
-            <Button
-              variant="outline"
+            </PressSpringButton>
+            <PressSpringButton
+              className="tasteful-press-secondary"
               onClick={() => toast("Could not save", { variant: "error" })}
             >
               Error toast
-            </Button>
+            </PressSpringButton>
           </div>
         </Panel>
       </CompareGrid>

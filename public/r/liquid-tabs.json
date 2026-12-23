@@ -8,9 +8,9 @@
   ],
   "files": [
     {
-      "path": "registry/tasteful/tasteful-all.ts",
-      "content": "export {\n  OriginAwareMenu,\n  StableLabelButton,\n  HoldToDeleteButton,\n  AsymmetricDialog,\n  NearestCommand,\n  Toaster,\n  toast,\n  HoverCard,\n  Tooltip,\n  LiquidTabs,\n  LiquidFilterGroup,\n  LiquidFilters,\n  PressSpringButton,\n  HeartToggle,\n  Glass,\n  GlassSurface,\n  GlassLensFilter,\n  SurfaceCard,\n  Well,\n  SearchCapsule,\n} from \"@tasteful-ui/react\"\n",
-      "type": "registry:lib"
+      "path": "registry/tasteful/liquid-tabs.tsx",
+      "content": "\"use client\"\n\nexport {\n  LiquidTabs,\n  LiquidTab,\n  LiquidLink,\n  LiquidFilterGroup,\n  LiquidFilters,\n  LiquidFilter,\n} from \"@tasteful-ui/react\"\n",
+      "type": "registry:ui"
     }
   ],
   "type": "registry:ui"

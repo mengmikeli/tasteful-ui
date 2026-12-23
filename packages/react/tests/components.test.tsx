@@ -12,8 +12,10 @@ import {
   LiquidFilters,
   LiquidTab,
   LiquidTabs,
+  NearestCommand,
   SearchCapsule,
   StableLabel,
+  StableLabelButton,
   Toaster,
   Well,
   WellRow,
@@ -80,6 +82,17 @@ describe("HeartToggle", () => {
     expect(button).toHaveAttribute("aria-pressed", "true")
   })
 
+  it("likes with keyboard Enter and Space", async () => {
+    const user = userEvent.setup()
+    render(<HeartToggle />)
+    const button = screen.getByRole("button")
+    button.focus()
+    await user.keyboard("{Enter}")
+    expect(button).toHaveAttribute("data-state", "liked")
+    await user.keyboard(" ")
+    expect(button).toHaveAttribute("data-state", "default")
+  })
+
   it("adopts with Shift+Click", async () => {
     const user = userEvent.setup()
     render(<HeartToggle defaultState="liked" />)
@@ -102,7 +115,10 @@ describe("HeartToggle", () => {
     )
     await user.click(screen.getByRole("button"))
     await waitFor(() => {
-      expect(screen.getByRole("button")).toHaveAttribute("data-state", "default")
+      expect(screen.getByRole("button")).toHaveAttribute(
+        "data-state",
+        "default"
+      )
     })
     expect(onError).toHaveBeenCalled()
   })
@@ -135,6 +151,19 @@ describe("toast", () => {
 })
 
 describe("StableLabel", () => {
+  it("lets the button foreground color reach the visible label", () => {
+    render(<StableLabelButton labels={["Copy link", "Copied"]} />)
+    const button = screen.getByRole("button", { name: "Copy link" })
+    const slot = button.querySelector(
+      '.tasteful-stable-slot[data-on="true"]'
+    ) as HTMLElement
+    expect(getComputedStyle(slot).color).toBe(getComputedStyle(button).color)
+    expect(getComputedStyle(slot).color).not.toBe("var(--tasteful-text)")
+    expect(getComputedStyle(button).boxShadow).not.toBe("none")
+    expect(getComputedStyle(button).fontSize).toBe("14px")
+    expect(getComputedStyle(button).fontWeight).toBe("500")
+  })
+
   it("keeps every label in the same grid so width stays stable", () => {
     const { rerender, container } = render(
       <StableLabel labels={["Copy link", "Copied"]} index={0} />
@@ -143,7 +172,9 @@ describe("StableLabel", () => {
     const width = first.getBoundingClientRect().width
     rerender(<StableLabel labels={["Copy link", "Copied"]} index={1} />)
     expect(container.querySelectorAll(".tasteful-stable-slot")).toHaveLength(2)
-    expect((container.firstElementChild as HTMLElement).style.display !== "none")
+    expect(
+      (container.firstElementChild as HTMLElement).style.display !== "none"
+    )
     expect(width).toBeGreaterThanOrEqual(0)
   })
 })
@@ -196,6 +227,27 @@ describe("reduced preference flags", () => {
     document.body.appendChild(stage)
     expect(prefersReducedMotion(child)).toBe(true)
     stage.remove()
+  })
+})
+
+describe("NearestCommand", () => {
+  it("registers items without an update loop", async () => {
+    render(
+      <NearestCommand label="Commands">
+        <NearestCommand.Input />
+        <NearestCommand.List>
+          <NearestCommand.Item value="New issue">New issue</NearestCommand.Item>
+          <NearestCommand.Item value="Assign to me">
+            Assign to me
+          </NearestCommand.Item>
+        </NearestCommand.List>
+      </NearestCommand>
+    )
+    expect(await screen.findByText("New issue")).toBeInTheDocument()
+    expect(screen.getByRole("option", { name: "New issue" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    )
   })
 })
 

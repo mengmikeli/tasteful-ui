@@ -73,7 +73,8 @@
 
   --tasteful-pill-h: 32px;
   --tasteful-font: inherit;
-  --tasteful-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --tasteful-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --tasteful-glass-saturate: 165%;
   --tasteful-glass-border: rgba(20, 18, 16, 0.08);
@@ -90,32 +91,26 @@
     rgba(255, 255, 255, 0.08) 28%,
     transparent 58%
   );
-  --tasteful-glass-blur-1: 14px;
-  --tasteful-glass-bg-1: rgba(255, 255, 255, 0.36);
+  --tasteful-glass-blur-1: 8px;
+  --tasteful-glass-bg-1: rgba(255, 255, 255, 0.2);
   --tasteful-glass-shadow-1:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -1px 0 rgba(20, 18, 16, 0.04),
-    0 0 0 1px rgba(20, 18, 16, 0.06),
-    0 1px 2px rgba(20, 18, 16, 0.04),
-    0 8px 20px rgba(20, 18, 16, 0.05);
-  --tasteful-glass-blur-2: 20px;
-  --tasteful-glass-bg-2: rgba(255, 255, 255, 0.42);
+    inset 0 -1px 0 rgba(20, 18, 16, 0.04), 0 0 0 1px rgba(20, 18, 16, 0.06),
+    0 1px 2px rgba(20, 18, 16, 0.04), 0 8px 20px rgba(20, 18, 16, 0.05);
+  --tasteful-glass-blur-2: 18px;
+  --tasteful-glass-bg-2: rgba(255, 255, 255, 0.5);
   --tasteful-glass-bg-tint: rgba(255, 255, 255, 0.86);
   --tasteful-glass-shadow-2:
     inset 0 1px 0 rgba(255, 255, 255, 0.78),
-    inset 0 -1px 1px rgba(20, 18, 16, 0.05),
-    0 0 0 1px rgba(20, 18, 16, 0.07),
-    0 1px 2px rgba(20, 18, 16, 0.04),
-    0 10px 28px rgba(20, 18, 16, 0.07),
+    inset 0 -1px 1px rgba(20, 18, 16, 0.05), 0 0 0 1px rgba(20, 18, 16, 0.07),
+    0 1px 2px rgba(20, 18, 16, 0.04), 0 10px 28px rgba(20, 18, 16, 0.07),
     0 24px 48px rgba(20, 18, 16, 0.05);
   --tasteful-glass-blur-3: 28px;
-  --tasteful-glass-bg-3: rgba(255, 255, 255, 0.5);
+  --tasteful-glass-bg-3: rgba(255, 255, 255, 0.64);
   --tasteful-glass-shadow-3:
     inset 0 1px 0 rgba(255, 255, 255, 0.82),
-    inset 0 -1px 1px rgba(20, 18, 16, 0.06),
-    0 0 0 1px rgba(20, 18, 16, 0.08),
-    0 2px 4px rgba(20, 18, 16, 0.05),
-    0 14px 32px rgba(20, 18, 16, 0.08),
+    inset 0 -1px 1px rgba(20, 18, 16, 0.06), 0 0 0 1px rgba(20, 18, 16, 0.08),
+    0 2px 4px rgba(20, 18, 16, 0.05), 0 14px 32px rgba(20, 18, 16, 0.08),
     0 28px 56px rgba(20, 18, 16, 0.06);
 
   --tasteful-liquid-track: rgba(20, 18, 16, 0.055);
@@ -127,10 +122,8 @@
   --tasteful-liquid-pill-shade: rgba(20, 18, 16, 0.08);
   --tasteful-liquid-pill-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1px 0 rgba(20, 18, 16, 0.05),
-    0 0 0 1px rgba(20, 18, 16, 0.06),
-    0 1px 1px rgba(20, 18, 16, 0.04),
-    0 4px 10px rgba(20, 18, 16, 0.08);
+    inset 0 -1px 0 rgba(20, 18, 16, 0.05), 0 0 0 1px rgba(20, 18, 16, 0.06),
+    0 1px 1px rgba(20, 18, 16, 0.04), 0 4px 10px rgba(20, 18, 16, 0.08);
 
   --tasteful-search-bg: rgba(20, 18, 16, 0.04);
   --tasteful-search-bg-focus: rgba(255, 255, 255, 0.92);
@@ -141,8 +134,7 @@
   --tasteful-sheen: rgba(255, 255, 255, 0.58);
   --tasteful-hairline: rgba(20, 18, 16, 0.08);
   --tasteful-elev:
-    0 0 0 1px rgba(20, 18, 16, 0.07),
-    0 1px 2px rgba(20, 18, 16, 0.04),
+    0 0 0 1px rgba(20, 18, 16, 0.07), 0 1px 2px rgba(20, 18, 16, 0.04),
     0 10px 28px rgba(20, 18, 16, 0.08);
 }
 
@@ -190,29 +182,23 @@
     rgba(255, 255, 255, 0.02) 30%,
     transparent 58%
   );
-  --tasteful-glass-bg-1: rgba(18, 18, 20, 0.34);
+  --tasteful-glass-bg-1: rgba(18, 18, 20, 0.2);
   --tasteful-glass-shadow-1:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.24),
     0 10px 24px rgba(0, 0, 0, 0.22);
-  --tasteful-glass-bg-2: rgba(20, 20, 22, 0.4);
+  --tasteful-glass-bg-2: rgba(20, 20, 22, 0.48);
   --tasteful-glass-bg-tint: rgba(18, 18, 20, 0.82);
   --tasteful-glass-shadow-2:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(255, 255, 255, 0.09),
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 12px 28px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.28),
     0 28px 52px rgba(0, 0, 0, 0.22);
-  --tasteful-glass-bg-3: rgba(22, 22, 24, 0.46);
+  --tasteful-glass-bg-3: rgba(22, 22, 24, 0.62);
   --tasteful-glass-shadow-3:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.36),
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.3),
-    0 16px 36px rgba(0, 0, 0, 0.32),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.3), 0 16px 36px rgba(0, 0, 0, 0.32),
     0 32px 60px rgba(0, 0, 0, 0.24);
 
   --tasteful-liquid-track: rgba(0, 0, 0, 0.34);
@@ -223,10 +209,8 @@
   --tasteful-liquid-pill-line: rgba(255, 255, 255, 0.12);
   --tasteful-liquid-pill-shade: rgba(0, 0, 0, 0.28);
   --tasteful-liquid-pill-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.28),
     0 6px 14px rgba(0, 0, 0, 0.28);
 
   --tasteful-search-bg: rgba(255, 255, 255, 0.045);
@@ -238,8 +222,7 @@
   --tasteful-sheen: rgba(255, 255, 255, 0.28);
   --tasteful-hairline: rgba(255, 255, 255, 0.08);
   --tasteful-elev:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.28),
     0 12px 32px rgba(0, 0, 0, 0.32);
 }
 

@@ -27,8 +27,32 @@
 .tasteful-hold,
 .tasteful-stable {
   font-family: var(--tasteful-font);
-  color: var(--tasteful-text);
   box-sizing: border-box;
+}
+
+.tasteful-root,
+.tasteful-menu,
+.tasteful-dialog,
+.tasteful-toast,
+.tasteful-hover-card,
+.tasteful-tooltip,
+.tasteful-command,
+.tasteful-liquid,
+.tasteful-press,
+.tasteful-heart,
+.tasteful-glass,
+.tasteful-card,
+.tasteful-well,
+.tasteful-search,
+.tasteful-stat-well,
+.tasteful-chip,
+.tasteful-badge,
+.tasteful-hold {
+  color: var(--tasteful-text);
+}
+
+.tasteful-stable {
+  color: inherit;
 }
 
 .tasteful-root *,
@@ -67,7 +91,10 @@
   .tasteful-badge,
   .tasteful-search-input,
   .tasteful-search-clear,
-  .tasteful-search-kbd {
+  .tasteful-search-kbd,
+  .tasteful-hold,
+  .tasteful-stable-btn,
+  .tasteful-toast-action {
     corner-shape: round;
   }
 }
@@ -94,7 +121,8 @@
     0 0 0 4px var(--tasteful-focus-halo);
 }
 
-a.tasteful-press:focus-visible {
+a.tasteful-press:focus-visible,
+.tasteful-press-secondary:focus-visible {
   box-shadow:
     inset 0 1px 0 var(--tasteful-glass-highlight-soft),
     0 0 0 1px var(--tasteful-focus-ring),
@@ -134,8 +162,18 @@ a.tasteful-press:focus-visible {
   border-radius: var(--tasteful-radius-pill);
   background: var(--tasteful-button-bg);
   color: var(--tasteful-button-fg);
-  font: 500 13px/1.2 var(--tasteful-font);
+  font-family: var(--tasteful-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
   cursor: pointer;
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--tasteful-button-fg) 14%, transparent);
+}
+
+.tasteful-stable-btn .tasteful-stable,
+.tasteful-stable-btn .tasteful-stable-slot {
+  color: inherit;
 }
 
 /* Hold action */
@@ -150,10 +188,13 @@ a.tasteful-press:focus-visible {
   width: 100%;
   padding: 0 14px;
   border: 0;
-  border-radius: var(--tasteful-radius-sm);
+  border-radius: var(--tasteful-radius-pill);
   background: var(--tasteful-surface-raised);
   color: var(--tasteful-text);
-  font: 500 13px/1.2 var(--tasteful-font);
+  font-family: var(--tasteful-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
   cursor: pointer;
   user-select: none;
   touch-action: none;
@@ -201,7 +242,10 @@ a.tasteful-press:focus-visible {
   border-radius: var(--tasteful-radius-xs);
   background: transparent;
   color: inherit;
-  font: 400 13px/1.3 var(--tasteful-font);
+  font-family: var(--tasteful-font);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
   text-align: left;
   cursor: pointer;
 }
@@ -293,7 +337,10 @@ a.tasteful-press:focus-visible {
   border-bottom: 1px solid var(--tasteful-hairline);
   background: transparent;
   color: inherit;
-  font: 400 13px/1.3 var(--tasteful-font);
+  font-family: var(--tasteful-font);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
   outline: none;
 }
 .tasteful-command-list {
@@ -366,11 +413,14 @@ a.tasteful-press:focus-visible {
 }
 .tasteful-toast-action {
   border: 0;
-  border-radius: var(--tasteful-radius-xs);
+  border-radius: var(--tasteful-radius-pill);
   background: transparent;
   color: var(--tasteful-text-muted);
-  font: 500 12px/1 var(--tasteful-font);
-  padding: 4px 6px;
+  font-family: var(--tasteful-font);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 6px 8px;
   cursor: pointer;
   transition: color var(--tasteful-dur-base) var(--tasteful-ease-out);
 }
@@ -482,9 +532,7 @@ a.tasteful-press:focus-visible {
   visibility: visible;
 }
 .tasteful-liquid[data-variant="glass"] .tasteful-liquid-pill {
-  background:
-    var(--tasteful-glass-specular),
-    var(--tasteful-liquid-pill);
+  background: var(--tasteful-glass-specular), var(--tasteful-liquid-pill);
   box-shadow: var(--tasteful-liquid-pill-shadow);
   -webkit-backdrop-filter: blur(10px) saturate(var(--tasteful-glass-saturate));
   backdrop-filter: blur(10px) saturate(var(--tasteful-glass-saturate));
@@ -507,7 +555,10 @@ a.tasteful-press:focus-visible {
   border-radius: var(--tasteful-radius-pill);
   background: transparent;
   color: var(--tasteful-text-muted);
-  font: 500 13px/1 var(--tasteful-font);
+  font-family: var(--tasteful-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
   letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
@@ -536,7 +587,10 @@ a.tasteful-press:focus-visible {
   border-radius: var(--tasteful-radius-pill);
   background: var(--tasteful-button-bg);
   color: var(--tasteful-button-fg);
-  font: 500 13px/1.2 var(--tasteful-font);
+  font-family: var(--tasteful-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
   letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
@@ -550,28 +604,82 @@ a.tasteful-press:focus-visible {
     box-shadow var(--tasteful-dur-base) var(--tasteful-ease-out),
     color var(--tasteful-dur-base) var(--tasteful-ease-out);
 }
-a.tasteful-press {
+a.tasteful-press,
+.tasteful-press-secondary {
   background: var(--tasteful-surface);
   color: var(--tasteful-text);
   box-shadow:
     inset 0 1px 0 var(--tasteful-glass-highlight-soft),
-    0 0 0 1px var(--tasteful-hairline),
+    0 0 0 1px var(--tasteful-border),
     0 1px 2px rgba(0, 0, 0, 0.04);
 }
 @media (hover: hover) and (pointer: fine) {
-  .tasteful-press:hover {
+  .tasteful-press:hover:not(.tasteful-press-secondary) {
     background: var(--tasteful-button-hover);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
       0 2px 4px rgba(0, 0, 0, 0.12),
       0 8px 18px rgba(0, 0, 0, 0.1);
   }
-  a.tasteful-press:hover {
+  a.tasteful-press:hover,
+  .tasteful-press-secondary:hover {
     background: var(--tasteful-surface-raised);
     box-shadow:
       inset 0 1px 0 var(--tasteful-glass-highlight-soft),
       0 0 0 1px var(--tasteful-border-hover),
       0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Docs dark mode keeps studio tokens, so near-black primary fills vanish on
+   dark panels. Invert those page-level primaries, then restore themed stages
+   and the light dialog surface. */
+.dark .tasteful-stable-btn,
+.dark .tasteful-press:not(.tasteful-press-secondary):not(a) {
+  background: #f4f4f5;
+  color: #111111;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.dark .tasteful-stable-btn .tasteful-stable,
+.dark .tasteful-stable-btn .tasteful-stable-slot {
+  color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dark .tasteful-stable-btn:hover,
+  .dark .tasteful-press:hover:not(.tasteful-press-secondary):not(a) {
+    background: #ffffff;
+    color: #111111;
+  }
+}
+
+.dark
+  [data-tasteful-theme]
+  .tasteful-press:not(.tasteful-press-secondary):not(a),
+.dark
+  .tasteful-dialog-content
+  .tasteful-press:not(.tasteful-press-secondary):not(a) {
+  background: var(--tasteful-button-bg);
+  color: var(--tasteful-button-fg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 1px rgba(0, 0, 0, 0.12),
+    0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dark
+    [data-tasteful-theme]
+    .tasteful-press:hover:not(.tasteful-press-secondary):not(a),
+  .dark
+    .tasteful-dialog-content
+    .tasteful-press:hover:not(.tasteful-press-secondary):not(a) {
+    background: var(--tasteful-button-hover);
+    color: var(--tasteful-button-fg);
   }
 }
 
@@ -591,7 +699,10 @@ a.tasteful-press {
   border-radius: var(--tasteful-radius-pill);
   background: transparent;
   color: var(--tasteful-text-dim);
-  font: 500 13px/1.2 var(--tasteful-font);
+  font-family: var(--tasteful-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
@@ -610,12 +721,14 @@ a.tasteful-press {
 .tasteful-heart[data-state="liked"] {
   color: var(--tasteful-heart);
   background: color-mix(in srgb, var(--tasteful-heart) 8%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tasteful-heart) 28%, transparent);
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--tasteful-heart) 28%, transparent);
 }
 .tasteful-heart[data-state="adopted"] {
   color: var(--tasteful-adopt-text);
   background: color-mix(in srgb, var(--tasteful-adopt) 12%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tasteful-adopt) 32%, transparent);
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--tasteful-adopt) 32%, transparent);
 }
 .tasteful-heart-fill {
   position: absolute;
@@ -776,7 +889,10 @@ a.tasteful-press {
   opacity: 0.9;
 }
 .tasteful-glass[data-tier="1"]::after {
-  opacity: 0.55;
+  opacity: 0.32;
+}
+.tasteful-glass[data-tier="2"]::after {
+  opacity: 0.92;
 }
 
 .tasteful-card {
@@ -786,9 +902,7 @@ a.tasteful-press {
   padding: 16px 16px 18px;
   border: 0;
   border-radius: var(--tasteful-radius-card);
-  background:
-    var(--tasteful-glass-specular),
-    var(--tasteful-glass-bg-tint);
+  background: var(--tasteful-glass-specular), var(--tasteful-glass-bg-tint);
   color: var(--tasteful-text);
   box-shadow:
     inset 0 1px 0 var(--tasteful-glass-highlight-soft),
@@ -842,7 +956,7 @@ a.tasteful-press {
   display: inline-flex;
   align-items: center;
   width: min(100%, 280px);
-  min-width: 180px;
+  min-width: min(180px, 100%);
 }
 .tasteful-search-icon {
   position: absolute;
@@ -866,7 +980,10 @@ a.tasteful-press {
   border-radius: var(--tasteful-radius-pill);
   background: var(--tasteful-search-bg);
   color: var(--tasteful-text);
-  font: 400 13px/1.2 var(--tasteful-font);
+  font-family: var(--tasteful-font);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
   outline: none;
   appearance: none;
   transition:
@@ -939,7 +1056,10 @@ a.tasteful-press {
   border-radius: 6px;
   background: var(--tasteful-well-bg);
   color: var(--tasteful-text-dim);
-  font: 500 10px/1 var(--tasteful-font);
+  font-family: var(--tasteful-font);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
   letter-spacing: 0.02em;
   box-shadow: inset 0 0 0 1px var(--tasteful-hairline);
   pointer-events: none;
@@ -994,7 +1114,10 @@ a.tasteful-press {
   border-radius: var(--tasteful-radius-pill);
   background: var(--tasteful-accent-soft);
   color: var(--tasteful-text-muted);
-  font: 500 11px/1 var(--tasteful-font);
+  font-family: var(--tasteful-font);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
   letter-spacing: 0.01em;
   box-shadow: inset 0 0 0 1px var(--tasteful-hairline);
 }

@@ -67,6 +67,8 @@ const HeartToggle = React.forwardRef<HTMLButtonElement, HeartToggleProps>(
     const current = state ?? uncontrolled
     const holdTimer = React.useRef(0)
     const holding = React.useRef(false)
+    const pointerGesture = React.useRef(false)
+    const skipTap = React.useRef(false)
     const [progress, setProgress] = React.useState(0)
     const raf = React.useRef(0)
     const started = React.useRef(0)
@@ -139,8 +141,10 @@ const HeartToggle = React.forwardRef<HTMLButtonElement, HeartToggleProps>(
         disabled={disabled}
         className={cn("tasteful-heart tasteful-focusable", className)}
         onPointerDown={(event) => {
+          pointerGesture.current = true
           if (event.shiftKey) {
             event.preventDefault()
+            skipTap.current = true
             adopt()
             return
           }
@@ -149,18 +153,32 @@ const HeartToggle = React.forwardRef<HTMLButtonElement, HeartToggleProps>(
         onClick={(event) => {
           if (event.shiftKey) {
             event.preventDefault()
-            adopt()
+            if (!pointerGesture.current) adopt()
+            pointerGesture.current = false
+            return
           }
+          if (!pointerGesture.current) tap()
+          pointerGesture.current = false
         }}
-        onPointerUp={() => endHold(true)}
+        onPointerUp={() => {
+          if (skipTap.current) {
+            skipTap.current = false
+          } else {
+            endHold(true)
+          }
+          window.setTimeout(() => {
+            pointerGesture.current = false
+          }, 0)
+        }}
         onPointerLeave={() => {
           if (holding.current) endHold(false)
         }}
+        onPointerCancel={() => {
+          if (holding.current) endHold(false)
+          pointerGesture.current = false
+        }}
         onKeyDown={(event) => {
-          if (
-            event.shiftKey &&
-            (event.key === "Enter" || event.key === " ")
-          ) {
+          if (event.shiftKey && (event.key === "Enter" || event.key === " ")) {
             event.preventDefault()
             adopt()
           }

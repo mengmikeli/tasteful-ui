@@ -24,10 +24,10 @@ export default function Page() {
             pieces: liquid tabs, glass surfaces, and the ink token preset.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button render={<Link href="/components" />}>
+            <Button shape="pill" render={<Link href="/components" />}>
               Browse components
             </Button>
-            <div className="min-w-0 flex-1 sm:max-w-xl">
+            <div className="min-w-0 flex-1">
               <CopyCommand command={ALL_INSTALL} />
             </div>
           </div>

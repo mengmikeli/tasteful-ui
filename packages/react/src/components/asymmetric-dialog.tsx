@@ -55,9 +55,7 @@ function AsymmetricDialogHeader({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div className={cn("tasteful-dialog-header", className)} {...props} />
-  )
+  return <div className={cn("tasteful-dialog-header", className)} {...props} />
 }
 
 const AsymmetricDialogTitle: React.ForwardRefExoticComponent<
@@ -96,22 +94,30 @@ function AsymmetricDialogFooter({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div className={cn("tasteful-dialog-footer", className)} {...props} />
-  )
+  return <div className={cn("tasteful-dialog-footer", className)} {...props} />
 }
 
 const AsymmetricDialogClose: React.ForwardRefExoticComponent<
-  React.ComponentPropsWithoutRef<typeof DialogClose> &
-    React.RefAttributes<HTMLButtonElement>
+  React.ComponentPropsWithoutRef<typeof DialogClose> & {
+    variant?: "primary" | "secondary"
+  } & React.RefAttributes<HTMLButtonElement>
 > = React.forwardRef<
   HTMLButtonElement,
-  React.ComponentProps<typeof DialogClose>
->(function AsymmetricDialogClose({ className, ...props }, ref) {
+  React.ComponentProps<typeof DialogClose> & {
+    variant?: "primary" | "secondary"
+  }
+>(function AsymmetricDialogClose(
+  { className, variant = "primary", ...props },
+  ref
+) {
   return (
     <DialogClose
       ref={ref}
-      className={cn("tasteful-press tasteful-focusable", className)}
+      className={cn(
+        "tasteful-press tasteful-focusable",
+        variant === "secondary" && "tasteful-press-secondary",
+        className
+      )}
       {...props}
     />
   )

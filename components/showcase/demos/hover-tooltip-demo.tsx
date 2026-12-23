@@ -44,13 +44,18 @@ function TastefulToolbar() {
       <div
         role="toolbar"
         aria-label="Tasteful formatting"
-        className="flex items-center gap-1 rounded-xl border bg-card p-1"
+        className="flex items-center gap-1 rounded-full border bg-card p-1"
       >
         {TOOLS.map((item) => (
           <Tooltip key={item.label}>
             <Tooltip.Trigger
               render={
-                <Button variant="ghost" size="icon" aria-label={item.label} />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  shape="pill"
+                  aria-label={item.label}
+                />
               }
             >
               {item.icon}

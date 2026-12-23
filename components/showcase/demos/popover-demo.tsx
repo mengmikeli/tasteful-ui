@@ -69,6 +69,7 @@ function RowMenu({
             ref={triggerRef}
             variant="ghost"
             size="icon-sm"
+            shape={mode === "tasteful" ? "pill" : "default"}
             aria-label={`Actions for ${name}`}
           />
         }
@@ -80,7 +81,7 @@ function RowMenu({
         align="end"
         className={
           mode === "stock"
-            ? "origin-top-right min-w-40"
+            ? "min-w-40 origin-top-right"
             : "min-w-40 origin-[var(--ox,100%)_var(--oy,0%)]"
         }
       >

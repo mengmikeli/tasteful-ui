@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { ComponentWorkbench } from "@/components/docs/component-workbench"
+import { CraftNotes } from "@/components/docs/craft-notes"
 import { MarkdownActions } from "@/components/docs/markdown-actions"
 import { CopyCommand } from "@/components/showcase/copy-command"
 import { Badge } from "@/components/ui/badge"
@@ -75,7 +76,7 @@ export default async function ComponentPage({
         ))}
       </div>
 
-      <div className="mt-6 max-w-xl">
+      <div className="mt-6 w-full max-w-full">
         <CopyCommand command={installCommand(item.slug)} />
       </div>
 
@@ -85,11 +86,7 @@ export default async function ComponentPage({
 
       <section className="mt-12 border-t pt-10">
         <h2 className="font-heading text-xl tracking-tight">Craft Notes</h2>
-        <ul className="mt-4 max-w-2xl list-disc space-y-2 pl-5 text-muted-foreground">
-          {item.craftNotes.map((note) => (
-            <li key={note}>{note}</li>
-          ))}
-        </ul>
+        <CraftNotes notes={item.craftNotes} />
         <a
           href={item.guide}
           className="mt-4 inline-block text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"

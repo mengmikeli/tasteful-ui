@@ -13,30 +13,9 @@ function EditorialCanvas() {
       <p className="tasteful-demo-stage-kicker">Specimen 18 / 24</p>
       <p className="tasteful-demo-stage-display">Quiet surfaces, earned.</p>
       <p className="tasteful-demo-stage-copy">
-        Hairline rims and frost should sample real type, rules, and plates —
-        not a wash of colored blur.
+        Hairline rims and frost should sample real type and rules — not a
+        wash of colored blur.
       </p>
-      <div className="tasteful-demo-stage-plates">
-        <div className="tasteful-demo-stage-plate tasteful-demo-stage-plate-arch">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="tasteful-demo-stage-plate tasteful-demo-stage-plate-app">
-          <div className="tasteful-demo-stage-app-row">
-            <b />
-            <i />
-          </div>
-          <div className="tasteful-demo-stage-app-row">
-            <b />
-            <i />
-          </div>
-          <div className="tasteful-demo-stage-app-row">
-            <b />
-            <i />
-          </div>
-        </div>
-      </div>
     </div>
   )
 }

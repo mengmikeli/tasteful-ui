@@ -36,17 +36,17 @@ npx shadcn add mengmikeli/tasteful-ui/tasteful-all
 ## Components
 
 1. Popover / DropdownMenu — /components/origin-aware-popover
-2. Dialog — /components/exit-faster-than-enter
-3. HoverCard and Tooltip — /components/safe-hover-tooltip
-4. Stable-width button — /components/stable-label-swap
-5. Hold-to-delete — /components/hold-to-delete
-6. Press spring — /components/press-spring
-7. Heart toggle — /components/heart-toggle
-8. Command menu — /components/cmdk-highlight-nearest
-9. Liquid tabs and filters — /components/liquid-tabs
+2. Dialog / Drawer — /components/exit-faster-than-enter
+3. HoverCard & Tooltips — /components/safe-hover-tooltip
+4. Stable-Width Button — /components/stable-label-swap
+5. Hold-to-Delete — /components/hold-to-delete
+6. Press Spring — /components/press-spring
+7. Heart Toggle — /components/heart-toggle
+8. Command Menu — /components/cmdk-highlight-nearest
+9. Liquid Tabs & Filters — /components/liquid-tabs
 10. Toast — /components/toast-pause-friction
-11. Glass, cards, and wells — /components/glass-surfaces
-12. Search, stats, and chips — /components/chrome-primitives
+11. Glass, Cards & Wells — /components/glass-surfaces
+12. Search, Stats & Chips — /components/chrome-primitives
 
 Bundle: /r/tasteful-all.json
 Registry index: /r/registry.json

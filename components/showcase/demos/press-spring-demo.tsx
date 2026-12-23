@@ -20,7 +20,7 @@ function StockPress() {
         Press me
       </button>
       <a href="#press" className="tasteful-stock-button">
-        Pill link
+        Stock link
       </a>
     </div>
   )

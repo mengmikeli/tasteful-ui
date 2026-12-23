@@ -42,6 +42,7 @@ function TastefulGlass({ refraction }: { refraction: boolean }) {
         </Well>
       </SurfaceCard>
       <StatWell
+        className="md:col-span-2"
         stats={[
           { label: "Reports", value: 24 },
           { label: "Liked", value: 8 },
@@ -57,13 +58,31 @@ function StockGlass() {
       {["Tier 1 frost", "Tier 2 rim", "Tier 3 chrome"].map((title) => (
         <div key={title} className="tasteful-stock-card">
           <p className="text-sm font-medium">{title}</p>
-          <p className="mt-1 text-sm opacity-70">Flat 1px gray card, no blur.</p>
+          <p className="mt-1 text-sm opacity-70">
+            Flat 1px gray card, no blur.
+          </p>
         </div>
       ))}
       <div className="tasteful-stock-card">
         <p className="text-sm">Plain card with divider lines</p>
-        <p className="mt-3 border-t pt-2 text-sm">First row</p>
-        <p className="mt-2 border-t pt-2 text-sm">Second row</p>
+        <p className="mt-3 border-t border-current/15 pt-2 text-sm">
+          First row
+        </p>
+        <p className="mt-2 border-t border-current/15 pt-2 text-sm">
+          Second row
+        </p>
+      </div>
+      <div className="tasteful-stock-card md:col-span-2">
+        <div className="flex gap-6 text-sm">
+          <div>
+            <div className="font-semibold">24</div>
+            <div className="opacity-70">Reports</div>
+          </div>
+          <div>
+            <div className="font-semibold">8</div>
+            <div className="opacity-70">Liked</div>
+          </div>
+        </div>
       </div>
     </div>
   )
