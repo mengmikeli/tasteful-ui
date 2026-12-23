@@ -19,7 +19,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
 
   return (
-    <nav className="flex flex-col gap-6 text-sm">
+    <nav className="flex flex-col gap-4 text-sm">
       <div>
         <Link
           href="/components"
@@ -35,7 +35,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       </div>
       {SURFACES.map((surface) => (
         <div key={surface.id}>
-          <p className="mb-1.5 px-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <p className="mb-1 px-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {surface.title}
           </p>
           <ul className="flex flex-col gap-0.5">
@@ -61,8 +61,8 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           </ul>
         </div>
       ))}
-      <div className="border-t pt-4">
-        <p className="mb-1.5 px-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+      <div className="border-t pt-3">
+        <p className="mb-1 px-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
           Agent & Docs
         </p>
         <ul className="flex flex-col gap-0.5">
@@ -146,7 +146,7 @@ function DocsSidebar() {
           </div>
         </div>
       ) : null}
-      <aside className="sticky top-20 hidden h-[calc(100svh-6rem)] w-56 shrink-0 overflow-y-auto pr-4 lg:block">
+      <aside className="sticky top-20 hidden max-h-[calc(100svh-5.5rem)] w-56 shrink-0 overflow-y-auto overscroll-contain pr-4 pb-6 lg:block">
         <SidebarNav />
       </aside>
     </>

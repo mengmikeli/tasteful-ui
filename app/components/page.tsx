@@ -21,7 +21,7 @@ export default function ComponentsOverviewPage() {
         Each page is a playable Stock vs Tasteful workbench, with the craft
         rule, install command, markdown guide, and a live Agent Inspector.
       </p>
-      <div className="mt-6 max-w-xl">
+      <div className="mt-6 w-full max-w-full">
         <CopyCommand command={ALL_INSTALL} />
       </div>
 

@@ -15,6 +15,7 @@ import {
   NearestCommand,
   SearchCapsule,
   StableLabel,
+  StableLabelButton,
   Toaster,
   Well,
   WellRow,
@@ -150,6 +151,16 @@ describe("toast", () => {
 })
 
 describe("StableLabel", () => {
+  it("lets the button foreground color reach the visible label", () => {
+    render(<StableLabelButton labels={["Copy link", "Copied"]} />)
+    const button = screen.getByRole("button", { name: "Copy link" })
+    const slot = button.querySelector(
+      '.tasteful-stable-slot[data-on="true"]'
+    ) as HTMLElement
+    expect(getComputedStyle(slot).color).toBe(getComputedStyle(button).color)
+    expect(getComputedStyle(slot).color).not.toBe("var(--tasteful-text)")
+  })
+
   it("keeps every label in the same grid so width stays stable", () => {
     const { rerender, container } = render(
       <StableLabel labels={["Copy link", "Copied"]} index={0} />

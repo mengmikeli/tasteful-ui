@@ -27,8 +27,32 @@
 .tasteful-hold,
 .tasteful-stable {
   font-family: var(--tasteful-font);
-  color: var(--tasteful-text);
   box-sizing: border-box;
+}
+
+.tasteful-root,
+.tasteful-menu,
+.tasteful-dialog,
+.tasteful-toast,
+.tasteful-hover-card,
+.tasteful-tooltip,
+.tasteful-command,
+.tasteful-liquid,
+.tasteful-press,
+.tasteful-heart,
+.tasteful-glass,
+.tasteful-card,
+.tasteful-well,
+.tasteful-search,
+.tasteful-stat-well,
+.tasteful-chip,
+.tasteful-badge,
+.tasteful-hold {
+  color: var(--tasteful-text);
+}
+
+.tasteful-stable {
+  color: inherit;
 }
 
 .tasteful-root *,
@@ -140,6 +164,11 @@ a.tasteful-press:focus-visible,
   color: var(--tasteful-button-fg);
   font: 500 13px/1.2 var(--tasteful-font);
   cursor: pointer;
+}
+
+.tasteful-stable-btn .tasteful-stable,
+.tasteful-stable-btn .tasteful-stable-slot {
+  color: inherit;
 }
 
 /* Hold action */
@@ -486,9 +515,7 @@ a.tasteful-press:focus-visible,
   visibility: visible;
 }
 .tasteful-liquid[data-variant="glass"] .tasteful-liquid-pill {
-  background:
-    var(--tasteful-glass-specular),
-    var(--tasteful-liquid-pill);
+  background: var(--tasteful-glass-specular), var(--tasteful-liquid-pill);
   box-shadow: var(--tasteful-liquid-pill-shadow);
   -webkit-backdrop-filter: blur(10px) saturate(var(--tasteful-glass-saturate));
   backdrop-filter: blur(10px) saturate(var(--tasteful-glass-saturate));
@@ -616,12 +643,14 @@ a.tasteful-press,
 .tasteful-heart[data-state="liked"] {
   color: var(--tasteful-heart);
   background: color-mix(in srgb, var(--tasteful-heart) 8%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tasteful-heart) 28%, transparent);
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--tasteful-heart) 28%, transparent);
 }
 .tasteful-heart[data-state="adopted"] {
   color: var(--tasteful-adopt-text);
   background: color-mix(in srgb, var(--tasteful-adopt) 12%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tasteful-adopt) 32%, transparent);
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--tasteful-adopt) 32%, transparent);
 }
 .tasteful-heart-fill {
   position: absolute;
@@ -792,9 +821,7 @@ a.tasteful-press,
   padding: 16px 16px 18px;
   border: 0;
   border-radius: var(--tasteful-radius-card);
-  background:
-    var(--tasteful-glass-specular),
-    var(--tasteful-glass-bg-tint);
+  background: var(--tasteful-glass-specular), var(--tasteful-glass-bg-tint);
   color: var(--tasteful-text);
   box-shadow:
     inset 0 1px 0 var(--tasteful-glass-highlight-soft),
