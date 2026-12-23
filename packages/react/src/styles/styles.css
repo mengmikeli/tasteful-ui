@@ -164,6 +164,8 @@ a.tasteful-press:focus-visible,
   color: var(--tasteful-button-fg);
   font: 500 13px/1.2 var(--tasteful-font);
   cursor: pointer;
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--tasteful-button-fg) 14%, transparent);
 }
 
 .tasteful-stable-btn .tasteful-stable,
@@ -605,6 +607,58 @@ a.tasteful-press,
       inset 0 1px 0 var(--tasteful-glass-highlight-soft),
       0 0 0 1px var(--tasteful-border-hover),
       0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Docs dark mode keeps studio tokens, so near-black primary fills vanish on
+   dark panels. Invert those page-level primaries, then restore themed stages
+   and the light dialog surface. */
+.dark .tasteful-stable-btn,
+.dark .tasteful-press:not(.tasteful-press-secondary):not(a) {
+  background: #f4f4f5;
+  color: #111111;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.dark .tasteful-stable-btn .tasteful-stable,
+.dark .tasteful-stable-btn .tasteful-stable-slot {
+  color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dark .tasteful-stable-btn:hover,
+  .dark .tasteful-press:hover:not(.tasteful-press-secondary):not(a) {
+    background: #ffffff;
+    color: #111111;
+  }
+}
+
+.dark
+  [data-tasteful-theme]
+  .tasteful-press:not(.tasteful-press-secondary):not(a),
+.dark
+  .tasteful-dialog-content
+  .tasteful-press:not(.tasteful-press-secondary):not(a) {
+  background: var(--tasteful-button-bg);
+  color: var(--tasteful-button-fg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 1px rgba(0, 0, 0, 0.12),
+    0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dark
+    [data-tasteful-theme]
+    .tasteful-press:hover:not(.tasteful-press-secondary):not(a),
+  .dark
+    .tasteful-dialog-content
+    .tasteful-press:hover:not(.tasteful-press-secondary):not(a) {
+    background: var(--tasteful-button-hover);
+    color: var(--tasteful-button-fg);
   }
 }
 
