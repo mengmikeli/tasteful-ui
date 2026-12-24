@@ -65,6 +65,23 @@
   line-height: 1.05;
 }
 
+.tasteful-demo-stage[data-tasteful-theme="ink"] .tasteful-demo-stage-display,
+.tasteful-demo-stage.tasteful-ink .tasteful-demo-stage-display {
+  color: color-mix(in srgb, var(--tasteful-text) 86%, transparent);
+}
+
+.tasteful-demo-stage[data-tasteful-theme="ink"] .tasteful-demo-stage-copy,
+.tasteful-demo-stage.tasteful-ink .tasteful-demo-stage-copy {
+  color: color-mix(in srgb, var(--tasteful-text) 62%, transparent);
+}
+
+.tasteful-demo-stage[data-tasteful-theme="ink"] .tasteful-demo-stage-kicker,
+.tasteful-demo-stage.tasteful-ink .tasteful-demo-stage-kicker,
+.tasteful-demo-stage[data-tasteful-theme="ink"] .tasteful-demo-stage-mast,
+.tasteful-demo-stage.tasteful-ink .tasteful-demo-stage-mast {
+  color: color-mix(in srgb, var(--tasteful-text) 52%, transparent);
+}
+
 .tasteful-demo-stage-copy {
   margin: 10px 0 0;
   max-width: 42ch;

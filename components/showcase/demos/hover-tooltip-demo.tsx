@@ -10,6 +10,11 @@ import {
 import { AgentInspector } from "@/components/showcase/agent-inspector"
 import { CompareGrid, Panel } from "@/components/showcase/demo-section"
 import { Button } from "@/components/ui/button"
+import {
+  HoverCard as StockHoverCard,
+  HoverCardContent as StockHoverCardContent,
+  HoverCardTrigger as StockHoverCardTrigger,
+} from "@/components/ui/hover-card"
 import { StockTooltip } from "@/components/showcase/stock-tooltip"
 import { HoverCard, Tooltip, TooltipProvider } from "@tasteful-ui/react"
 
@@ -74,15 +79,17 @@ function HoverTooltipDemo() {
       <CompareGrid>
         <Panel label="Stock" hint="gap drops hover, every tip waits">
           <div className="flex flex-1 flex-col items-start justify-center gap-8">
-            <HoverCard safeBridge={false}>
-              <HoverCard.Trigger href="#preview">@hollis</HoverCard.Trigger>
-              <HoverCard.Content>
+            <StockHoverCard>
+              <StockHoverCardTrigger href="#preview">
+                @hollis
+              </StockHoverCardTrigger>
+              <StockHoverCardContent>
                 <p className="font-medium">Hollis Grant</p>
                 <p className="text-muted-foreground">
                   Design engineer. Move toward this card across the gap.
                 </p>
-              </HoverCard.Content>
-            </HoverCard>
+              </StockHoverCardContent>
+            </StockHoverCard>
             <StockToolbar />
           </div>
         </Panel>
