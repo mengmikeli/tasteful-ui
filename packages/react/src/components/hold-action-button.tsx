@@ -212,6 +212,7 @@ const HoldToDeleteButton = React.forwardRef<
     holdDelay = 0,
     holdDuration = 1000,
     onConfirm,
+    className,
     ...props
   },
   ref
@@ -225,6 +226,7 @@ const HoldToDeleteButton = React.forwardRef<
       holdLabel="Keep holding to delete"
       doneLabel={doneLabel}
       onHold={onConfirm}
+      className={cn("tasteful-hold-danger", className)}
       {...props}
     />
   )
