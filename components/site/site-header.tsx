@@ -19,15 +19,17 @@ function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2">
           <span className="font-heading text-sm font-medium whitespace-nowrap">
             tasteful-ui
           </span>
-          <Badge variant="secondary">v0.2</Badge>
+          <Badge variant="secondary" className="max-sm:hidden">
+            v0.2
+          </Badge>
         </Link>
-        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-          <nav className="flex items-center gap-x-2.5 text-xs text-muted-foreground sm:gap-x-4 sm:text-sm">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-4">
+          <nav className="flex items-center gap-x-2 text-xs text-muted-foreground sm:gap-x-4 sm:text-sm">
             {NAV.map((item) => {
               const active =
                 !("external" in item) &&

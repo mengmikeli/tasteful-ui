@@ -3,6 +3,9 @@
  * Neutral default / studio theme, plus a dark-first `ink` preset.
  * Apply with [data-tasteful-theme="ink"] or .tasteful-ink.
  * Light studio: [data-tasteful-theme="studio"] or .tasteful-studio.
+ * Shared spacing, radius, and motion tokens stay on :root. When the host
+ * document uses `.dark` and no Tasteful theme is set, ink colors apply so
+ * dialogs, menus, toasts, and command palettes stay dark.
  *
  * Glass rim and liquid tab-pill inspiration: Liquid Glass UI by Bilal Abdullah
  * Gürşen (https://github.com/bilalgursen/liquid-glass, MIT). Independent
@@ -138,6 +141,7 @@
     0 10px 28px rgba(20, 18, 16, 0.08);
 }
 
+.dark,
 [data-tasteful-theme="ink"],
 .tasteful-ink {
   --tasteful-bg: #0a0a0a;
@@ -303,6 +307,7 @@
     --tasteful-glass-blur-3: 18px;
   }
 
+  .dark,
   [data-tasteful-theme="ink"],
   .tasteful-ink {
     --tasteful-glass-bg-1: rgba(18, 18, 20, 0.62);
@@ -367,6 +372,7 @@
     --tasteful-search-bg-focus: var(--tasteful-surface);
   }
 
+  .dark,
   [data-tasteful-theme="ink"],
   .tasteful-ink {
     --tasteful-glass-bg-1: var(--tasteful-card);

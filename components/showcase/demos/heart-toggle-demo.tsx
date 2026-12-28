@@ -2,7 +2,12 @@
 
 import * as React from "react"
 
-import { HeartToggle, Toaster, toast } from "@tasteful-ui/react"
+import {
+  HeartToggle,
+  PressSpringButton,
+  Toaster,
+  toast,
+} from "@tasteful-ui/react"
 
 import { Phase1Workbench } from "@/components/showcase/phase1-workbench"
 
@@ -27,14 +32,12 @@ function TastefulHeart() {
         }}
         onError={() => toast("Could not save", { variant: "error" })}
       />
-      <button
-        type="button"
-        className="self-start text-sm underline"
-        style={{ color: "var(--tasteful-text-muted)" }}
+      <PressSpringButton
+        className="tasteful-press-secondary self-start"
         onClick={() => setFailNext(true)}
       >
         Fail the next action
-      </button>
+      </PressSpringButton>
       <p className="text-sm" style={{ color: "var(--tasteful-text-dim)" }}>
         Tap to like. Hold or Shift+Click to adopt.
       </p>
