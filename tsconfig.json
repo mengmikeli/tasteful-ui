@@ -23,7 +23,10 @@
       "@tasteful-ui/react": ["./packages/react/src/index.ts"],
       "@tasteful-ui/react/tokens.css": ["./packages/react/src/styles/tokens.css"],
       "@tasteful-ui/react/styles.css": ["./packages/react/src/styles/styles.css"],
-      "@tasteful-ui/react/glass-lens": ["./packages/react/src/glass-lens.ts"]
+      "@tasteful-ui/react/glass-lens": ["./packages/react/src/glass-lens.ts"],
+      "@tasteful-ui/react/theme": ["./packages/react/src/theme.ts"],
+      "@tasteful-ui/react/motion": ["./packages/react/src/motion.ts"],
+      "@tasteful-ui/react/shaders": ["./packages/react/src/shaders.ts"]
     }
   },
   "include": [

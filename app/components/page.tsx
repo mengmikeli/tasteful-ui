@@ -2,12 +2,16 @@ import type { Metadata } from "next"
 
 import { ComponentCard } from "@/components/docs/component-card"
 import { CopyCommand } from "@/components/showcase/copy-command"
-import { ALL_INSTALL, SURFACES, componentsBySurface } from "@/lib/catalog"
+import {
+  ALL_INSTALL,
+  componentsBySurface,
+  populatedSurfaces,
+} from "@/lib/catalog"
 
 export const metadata: Metadata = {
   title: "Components · tasteful-ui",
   description:
-    "Interaction craft upgrades and Phase 1 shell components, grouped by overlays, buttons, navigation, feedback, and surfaces.",
+    "Interaction craft upgrades and shell components, grouped by overlays, buttons, navigation, feedback, surfaces, and theme.",
 }
 
 export default function ComponentsOverviewPage() {
@@ -26,7 +30,7 @@ export default function ComponentsOverviewPage() {
       </div>
 
       <div className="mt-12 flex flex-col gap-10">
-        {SURFACES.map((surface) => (
+        {populatedSurfaces().map((surface) => (
           <section key={surface.id}>
             <h2 className="mb-3 text-sm font-medium tracking-wide text-muted-foreground uppercase">
               {surface.title}

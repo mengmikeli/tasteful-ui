@@ -6,17 +6,38 @@ import { usePathname } from "next/navigation"
 import { MenuIcon, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { COMPONENTS, SURFACES, componentsBySurface } from "@/lib/catalog"
+import {
+  COMPONENTS,
+  componentsBySurface,
+  populatedSurfaces,
+} from "@/lib/catalog"
 import { cn } from "@/lib/utils"
 
 const AGENT_LINKS = [
   { href: "/llms.txt", label: "llms.txt" },
   { href: "/skills/SKILL.md", label: "SKILL.md" },
+  { href: "/skills/tasteful-review.md", label: "Review skill" },
+  { href: "/skills/learn-tasteful.md", label: "Learn taste" },
   { href: "/r/registry.json", label: "Registry JSON" },
 ] as const
 
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
+  const activeRef = React.useRef<HTMLAnchorElement | null>(null)
+
+  React.useEffect(() => {
+    const link = activeRef.current
+    const scroller =
+      link?.closest("aside") ?? link?.closest("#docs-sidebar") ?? null
+    if (!link || !(scroller instanceof HTMLElement)) return
+    const linkBox = link.getBoundingClientRect()
+    const box = scroller.getBoundingClientRect()
+    if (linkBox.bottom > box.bottom - 12) {
+      scroller.scrollTop += linkBox.bottom - box.bottom + 16
+    } else if (linkBox.top < box.top + 12) {
+      scroller.scrollTop -= box.top - linkBox.top + 16
+    }
+  }, [pathname])
 
   return (
     <nav className="flex flex-col gap-4 text-sm">
@@ -33,7 +54,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           Overview
         </Link>
       </div>
-      {SURFACES.map((surface) => (
+      {populatedSurfaces().map((surface) => (
         <div key={surface.id}>
           <p className="mb-1 px-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {surface.title}
@@ -45,6 +66,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
               return (
                 <li key={item.slug}>
                   <Link
+                    ref={active ? activeRef : undefined}
                     href={href}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}

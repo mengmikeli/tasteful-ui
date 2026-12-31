@@ -32,6 +32,8 @@ import {
   Well,
   WellRow,
 } from "../src/index"
+import { ReorderList } from "../src/motion"
+import { ShaderCover } from "../src/shaders"
 
 describe("SSR smoke", () => {
   it("renders every exported component without touching window", () => {
@@ -89,6 +91,11 @@ describe("SSR smoke", () => {
         <StatWell stats={[{ label: "Pieces", value: 12 }]} />
         <Chip>Chip</Chip>
         <Badge tone="new" />
+        <ShaderCover>Cover</ShaderCover>
+        <ReorderList
+          items={[{ id: "a", label: "Alpha" }]}
+          onReorder={() => {}}
+        />
       </div>
     )
 
@@ -97,5 +104,7 @@ describe("SSR smoke", () => {
     expect(html).toContain("ssr-lens")
     expect(html).toContain("tasteful-well")
     expect(html).toContain("Hold to delete")
+    expect(html).toContain("tasteful-shader-cover")
+    expect(html).toContain("tasteful-reorder")
   })
 })

@@ -25,7 +25,7 @@ function SiteHeader() {
             tasteful-ui
           </span>
           <Badge variant="secondary" className="max-sm:hidden">
-            v0.2
+            v0.3
           </Badge>
         </Link>
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-4">

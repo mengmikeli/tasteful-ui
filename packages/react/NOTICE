@@ -1,0 +1,10 @@
+@tasteful-ui/react
+Copyright (c) 2026 Mike Li
+
+Optional peer integrations:
+- motion 15.0.4 (MIT) for @tasteful-ui/react/motion
+- @paper-design/shaders-react 0.0.84 (Apache-2.0) for @tasteful-ui/react/shaders
+  Powered by Paper Shaders: https://shaders.paper.design
+
+chroma-js 3.3.2 (BSD-3-Clause AND Apache-2.0 ColorBrewer) is a runtime dependency
+for accent theme generation.

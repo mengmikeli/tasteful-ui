@@ -1,12 +1,31 @@
 # tasteful-ui
 
-> Interaction craft for React. Install `@tasteful-ui/react`, or copy from the shadcn registry.
+> Taste, explained, for people building with AI. Interaction craft as `@tasteful-ui/react` or a shadcn registry.
 
 Showcase: /
 Components: /components
 Agent skill: /skills/SKILL.md
-Source skill: skills/tasteful-ui/SKILL.md
+Review skill: /skills/tasteful-review.md
+Learn skill: /skills/learn-tasteful.md
+Source skills: skills/tasteful-ui, skills/tasteful-review, skills/learn-tasteful
+Design rules: /DESIGN.md
 Machine-readable index: /llms.txt
+
+## Install the skill
+
+```
+npx skills add mengmikeli/tasteful-ui
+```
+
+Neighbouring skills (install alongside; do not copy):
+
+```
+npx skills add Leonxlnx/taste-skill
+npx skills add emilkowalski/skills
+npx motion-ai
+```
+
+GSAP skills may be referenced for scroll timelines. Do not add `gsap` unless the product already chose it. tasteful-ui uses Motion for drag, inertia, and layout.
 
 ## Consume
 
@@ -18,13 +37,22 @@ import "@tasteful-ui/react/tokens.css"
 import "@tasteful-ui/react/styles.css"
 ```
 
+Optional:
+
+```
+npm install motion@15.0.4
+npm install @paper-design/shaders-react@0.0.84
+import { ReorderList } from "@tasteful-ui/react/motion"
+import { ShaderCover } from "@tasteful-ui/react/shaders"
+import { generateAccentTheme } from "@tasteful-ui/react/theme"
+```
+
 Ink preset: `data-tasteful-theme="ink"` or `.tasteful-ink`.
 
 Registry:
 
 ```
-npx shadcn add <origin>/r/tasteful-all.json
-npx shadcn add mengmikeli/tasteful-ui/tasteful-all
+npx shadcn add https://tasteful-ui.vercel.app/r/tasteful-all.json
 ```
 
 ## Pages
@@ -47,6 +75,9 @@ npx shadcn add mengmikeli/tasteful-ui/tasteful-all
 10. Toast — /components/toast-pause-friction
 11. Glass, Cards & Wells — /components/glass-surfaces
 12. Search, Stats & Chips — /components/chrome-primitives
+13. Drag Reorder — /components/drag-reorder
+14. Accent Theme — /components/accent-theme
+15. Shader Cover — /components/shader-cover
 
 Bundle: /r/tasteful-all.json
 Registry index: /r/registry.json

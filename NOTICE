@@ -1,0 +1,18 @@
+tasteful-ui
+Copyright (c) 2026 Mike Li
+
+This product includes software developed for tasteful-ui.
+
+Optional integrations (not vendored; installed from npm when used):
+
+- Motion — MIT — https://github.com/motiondivision/motion
+- chroma-js — BSD-3-Clause AND Apache-2.0 (ColorBrewer) — https://github.com/gka/chroma.js
+- Paper Shaders — Apache-2.0 — https://github.com/paper-design/shaders
+  Powered by Paper Shaders: https://shaders.paper.design
+  Paper Shaders npm packages ship their own LICENSE and NOTICE. Pin 0.0.84.
+
+Skill and documentation references (no code copied):
+
+- Taste Skill — MIT — https://github.com/Leonxlnx/taste-skill
+- Emil Kowalski skills — MIT — https://github.com/emilkowalski/skills
+- GSAP Skills — MIT (skills only). The gsap library is not a dependency.

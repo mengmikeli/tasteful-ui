@@ -1,8 +1,8 @@
 # tasteful-ui
 
-Interaction craft for React. Use it as a shadcn registry, or install the `@tasteful-ui/react` package.
+Taste, explained, for people building with AI. Interaction craft for React, as a shadcn registry or the `@tasteful-ui/react` package.
 
-The showcase plays Stock vs Tasteful upgrades and the Phase 1 shell components. The library lives at `/components` and `/components/[slug]`.
+The showcase plays Stock vs Tasteful upgrades. The library lives at `/components` and `/components/[slug]`.
 
 ## Two ways to consume
 
@@ -26,15 +26,29 @@ Optional optical lens:
 import { GlassLensFilter } from "@tasteful-ui/react/glass-lens"
 ```
 
-Pass `refraction` to `Glass` / `GlassSurface` or `LiquidTabs` to opt in. Unsupported engines keep the regular `backdrop-filter` glass.
+Accent tokens from one color:
 
-Dark-first **ink** preset (Design Digest):
+```tsx
+import { generateAccentTheme } from "@tasteful-ui/react/theme"
+```
+
+Drag reorder (install `motion@15.0.4`):
+
+```tsx
+import { ReorderList } from "@tasteful-ui/react/motion"
+```
+
+Shader cover (install pinned `@paper-design/shaders-react@0.0.84`):
+
+```tsx
+import { ShaderCover } from "@tasteful-ui/react/shaders"
+```
+
+Dark-first **ink** preset:
 
 ```html
 <html data-tasteful-theme="ink">
 ```
-
-or wrap a subtree with `class="tasteful-ink"`.
 
 ### 2. shadcn registry (copy-paste)
 
@@ -43,7 +57,13 @@ npx shadcn add https://tasteful-ui.vercel.app/r/tasteful-all.json
 npx shadcn add mengmikeli/tasteful-ui/tasteful-all
 ```
 
-Registry items re-export the same package source and list `@tasteful-ui/react` as a dependency. After install, import the package CSS as above.
+### 3. Agent skill
+
+```bash
+npx skills add mengmikeli/tasteful-ui
+```
+
+Read `DESIGN.md` before changing UI. Pair with Taste Skill for page-level art direction and Emil Kowalski's skills for animation review. Do not add GSAP unless the product already chose it.
 
 ## Quickstart
 
@@ -63,13 +83,22 @@ npm test
 ## Stack
 
 - npm / pnpm workspaces: Next.js showcase + `packages/react`
-- `@tasteful-ui/react` 0.2.0, built with tsup (ESM + `.d.ts`)
+- `@tasteful-ui/react` 0.3.0, built with tsup (ESM + `.d.ts`)
 - Next.js App Router showcase, TypeScript, Tailwind CSS 4
 - `@ui-sdk/react` + `@ui-sdk/core` `0.1.0-beta.26`
 
 ## Attribution
 
-Glass rim and liquid tab-pill inspiration: Liquid Glass UI by Bilal Abdullah Gürşen ([liquid-glass](https://github.com/bilalgursen/liquid-glass), MIT). This library is an independent reimplementation; no code was copied.
+- Glass rim and liquid tab-pill inspiration: Liquid Glass UI by Bilal Abdullah Gürşen ([liquid-glass](https://github.com/bilalgursen/liquid-glass), MIT). Independent reimplementation; no code copied.
+- Motion ([motiondivision/motion](https://github.com/motiondivision/motion), MIT) for drag, inertia, and layout on `ReorderList`.
+- chroma-js ([gka/chroma.js](https://github.com/gka/chroma.js), BSD-3-Clause AND Apache-2.0 ColorBrewer) for accent scales and contrast.
+- Paper Shaders ([paper-design/shaders](https://github.com/paper-design/shaders), Apache-2.0), pinned at 0.0.84. See `NOTICE`.
+- Taste Skill and Emil Kowalski skills informed the agent layer. Skill text here is original.
+- GSAP skills are referenced for scroll timelines. The `gsap` library is not a dependency.
+
+## License
+
+MIT. See `LICENSE`.
 
 ## Scripts
 

@@ -20,3 +20,6 @@ export {
   Well,
   SearchCapsule,
 } from "@tasteful-ui/react"
+export { generateAccentTheme } from "@tasteful-ui/react/theme"
+export { ReorderList } from "@tasteful-ui/react/motion"
+export { ShaderCover } from "@tasteful-ui/react/shaders"

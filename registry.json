@@ -129,6 +129,45 @@
       ]
     },
     {
+      "name": "drag-reorder",
+      "type": "registry:ui",
+      "title": "Drag reorder list",
+      "description": "Reorder rows with drag, layout springs, and keyboard grab.",
+      "dependencies": ["@tasteful-ui/react", "motion@15.0.4"],
+      "files": [
+        {
+          "path": "registry/tasteful/drag-reorder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accent-theme",
+      "type": "registry:lib",
+      "title": "Accent theme generator",
+      "description": "Build contrast-checked tokens from one accent color.",
+      "dependencies": ["@tasteful-ui/react"],
+      "files": [
+        {
+          "path": "registry/tasteful/accent-theme.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "shader-cover",
+      "type": "registry:ui",
+      "title": "Shader cover",
+      "description": "Lazy Paper Shader cover with a still fallback.",
+      "dependencies": ["@tasteful-ui/react", "@paper-design/shaders-react@0.0.84"],
+      "files": [
+        {
+          "path": "registry/tasteful/shader-cover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tasteful-all",
       "type": "registry:block",
       "title": "All tasteful-ui upgrades",
@@ -142,7 +181,10 @@
         "https://tasteful-ui.vercel.app/r/cmdk-highlight-nearest.json",
         "https://tasteful-ui.vercel.app/r/toast-pause-friction.json",
         "https://tasteful-ui.vercel.app/r/safe-hover-tooltip.json",
-        "https://tasteful-ui.vercel.app/r/liquid-tabs.json"
+        "https://tasteful-ui.vercel.app/r/liquid-tabs.json",
+        "https://tasteful-ui.vercel.app/r/drag-reorder.json",
+        "https://tasteful-ui.vercel.app/r/accent-theme.json",
+        "https://tasteful-ui.vercel.app/r/shader-cover.json"
       ],
       "files": [
         {
