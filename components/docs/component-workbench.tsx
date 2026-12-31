@@ -1,37 +1,83 @@
 "use client"
 
-import { ChromeDemo } from "@/components/showcase/demos/chrome-demo"
-import { CommandDemo } from "@/components/showcase/demos/command-demo"
-import { DialogDemo } from "@/components/showcase/demos/dialog-demo"
-import { GlassSurfacesDemo } from "@/components/showcase/demos/glass-surfaces-demo"
-import { HeartToggleDemo } from "@/components/showcase/demos/heart-toggle-demo"
-import { HoldDeleteDemo } from "@/components/showcase/demos/hold-delete-demo"
-import { HoverTooltipDemo } from "@/components/showcase/demos/hover-tooltip-demo"
-import { LabelSwapDemo } from "@/components/showcase/demos/label-swap-demo"
-import { LiquidTabsDemo } from "@/components/showcase/demos/liquid-tabs-demo"
-import { PopoverDemo } from "@/components/showcase/demos/popover-demo"
-import { PressSpringDemo } from "@/components/showcase/demos/press-spring-demo"
-import { ToastDemo } from "@/components/showcase/demos/toast-demo"
-import { AccentThemeDemo } from "@/components/showcase/demos/accent-theme-demo"
-import { DragReorderDemo } from "@/components/showcase/demos/drag-reorder-demo"
-import { ShaderCoverDemo } from "@/components/showcase/demos/shader-cover-demo"
+import dynamic from "next/dynamic"
 
 const DEMOS = {
-  "origin-aware-popover": PopoverDemo,
-  "exit-faster-than-enter": DialogDemo,
-  "safe-hover-tooltip": HoverTooltipDemo,
-  "stable-label-swap": LabelSwapDemo,
-  "hold-to-delete": HoldDeleteDemo,
-  "press-spring": PressSpringDemo,
-  "heart-toggle": HeartToggleDemo,
-  "cmdk-highlight-nearest": CommandDemo,
-  "liquid-tabs": LiquidTabsDemo,
-  "toast-pause-friction": ToastDemo,
-  "glass-surfaces": GlassSurfacesDemo,
-  "chrome-primitives": ChromeDemo,
-  "drag-reorder": DragReorderDemo,
-  "accent-theme": AccentThemeDemo,
-  "shader-cover": ShaderCoverDemo,
+  "origin-aware-popover": dynamic(() =>
+    import("@/components/showcase/demos/popover-demo").then(
+      (mod) => mod.PopoverDemo
+    )
+  ),
+  "exit-faster-than-enter": dynamic(() =>
+    import("@/components/showcase/demos/dialog-demo").then(
+      (mod) => mod.DialogDemo
+    )
+  ),
+  "safe-hover-tooltip": dynamic(() =>
+    import("@/components/showcase/demos/hover-tooltip-demo").then(
+      (mod) => mod.HoverTooltipDemo
+    )
+  ),
+  "stable-label-swap": dynamic(() =>
+    import("@/components/showcase/demos/label-swap-demo").then(
+      (mod) => mod.LabelSwapDemo
+    )
+  ),
+  "hold-to-delete": dynamic(() =>
+    import("@/components/showcase/demos/hold-delete-demo").then(
+      (mod) => mod.HoldDeleteDemo
+    )
+  ),
+  "press-spring": dynamic(() =>
+    import("@/components/showcase/demos/press-spring-demo").then(
+      (mod) => mod.PressSpringDemo
+    )
+  ),
+  "heart-toggle": dynamic(() =>
+    import("@/components/showcase/demos/heart-toggle-demo").then(
+      (mod) => mod.HeartToggleDemo
+    )
+  ),
+  "cmdk-highlight-nearest": dynamic(() =>
+    import("@/components/showcase/demos/command-demo").then(
+      (mod) => mod.CommandDemo
+    )
+  ),
+  "liquid-tabs": dynamic(() =>
+    import("@/components/showcase/demos/liquid-tabs-demo").then(
+      (mod) => mod.LiquidTabsDemo
+    )
+  ),
+  "drag-reorder": dynamic(() =>
+    import("@/components/showcase/demos/drag-reorder-demo").then(
+      (mod) => mod.DragReorderDemo
+    )
+  ),
+  "toast-pause-friction": dynamic(() =>
+    import("@/components/showcase/demos/toast-demo").then(
+      (mod) => mod.ToastDemo
+    )
+  ),
+  "glass-surfaces": dynamic(() =>
+    import("@/components/showcase/demos/glass-surfaces-demo").then(
+      (mod) => mod.GlassSurfacesDemo
+    )
+  ),
+  "chrome-primitives": dynamic(() =>
+    import("@/components/showcase/demos/chrome-demo").then(
+      (mod) => mod.ChromeDemo
+    )
+  ),
+  "shader-cover": dynamic(() =>
+    import("@/components/showcase/demos/shader-cover-demo").then(
+      (mod) => mod.ShaderCoverDemo
+    )
+  ),
+  "accent-theme": dynamic(() =>
+    import("@/components/showcase/demos/accent-theme-demo").then(
+      (mod) => mod.AccentThemeDemo
+    )
+  ),
 } as const
 
 function ComponentWorkbench({ slug }: { slug: string }) {

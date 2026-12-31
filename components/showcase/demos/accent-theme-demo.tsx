@@ -9,7 +9,7 @@ import {
   applyAccentTheme,
   contrastRatio,
   generateAccentTheme,
-} from "@tasteful-ui/react"
+} from "@tasteful-ui/react/theme"
 
 const PRESETS = ["#c8f542", "#7c3aed", "#e11d48", "#0ea5e9"]
 
@@ -99,7 +99,11 @@ function AccentThemeDemo() {
         pair is unreadable.
       </p>
       <AgentInspector
-        craftState={{ accent, adjusted: theme.adjusted, hairline: theme.hairline }}
+        craftState={{
+          accent,
+          adjusted: theme.adjusted,
+          hairline: theme.hairline,
+        }}
       />
     </>
   )

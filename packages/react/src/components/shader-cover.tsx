@@ -9,7 +9,7 @@
 import * as React from "react"
 
 import { cn } from "../lib/cn"
-import { prefersReducedMotion } from "../lib/media"
+import { prefersReducedMotion, subscribeReducedMotion } from "../lib/media"
 
 export type ShaderCoverVariant = "grain" | "metal"
 
@@ -33,14 +33,17 @@ function ShaderCover({
   const ref = React.useRef<HTMLDivElement>(null)
   const [mods, setMods] = React.useState<ShaderMods | null>(null)
   const [live, setLive] = React.useState(false)
+  const [reduce, setReduce] = React.useState(false)
 
   React.useEffect(() => {
     const node = ref.current
-    if (!node) return
-    if (prefersReducedMotion(node)) {
-      setLive(false)
-      return
-    }
+    const sync = () => setReduce(prefersReducedMotion(node))
+    sync()
+    return subscribeReducedMotion(node, sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (reduce) return
     let cancelled = false
     import("@paper-design/shaders-react")
       .then((mod) => {
@@ -57,21 +60,22 @@ function ShaderCover({
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [reduce])
 
   const Grain = mods?.GrainGradient
   const Metal = mods?.LiquidMetal
+  const showLive = live && !reduce
 
   return (
     <div
       ref={ref}
       className={cn("tasteful-shader-cover", className)}
       data-variant={variant}
-      data-live={live ? "true" : "false"}
+      data-live={showLive ? "true" : "false"}
       {...props}
     >
       <div className="tasteful-shader-fallback" aria-hidden="true" />
-      {live && variant === "grain" && Grain ? (
+      {showLive && variant === "grain" && Grain ? (
         <Grain
           className="tasteful-shader-canvas"
           colors={[accent, "#1a1a1a", "#f4f1ea", "#8a8a82"]}
@@ -84,7 +88,7 @@ function ShaderCover({
           style={{ width: "100%", height: "100%" }}
         />
       ) : null}
-      {live && variant === "metal" && Metal ? (
+      {showLive && variant === "metal" && Metal ? (
         <Metal
           className="tasteful-shader-canvas"
           colorBack="#9a9a9c"

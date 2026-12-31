@@ -8,7 +8,7 @@ Agent skill: /skills/SKILL.md
 Review skill: /skills/tasteful-review.md
 Learn skill: /skills/learn-tasteful.md
 Source skills: skills/tasteful-ui, skills/tasteful-review, skills/learn-tasteful
-Design rules: DESIGN.md
+Design rules: /DESIGN.md
 Machine-readable index: /llms.txt
 
 ## Install the skill

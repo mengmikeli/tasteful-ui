@@ -24,6 +24,35 @@ export function prefersReducedMotion(from?: Element | null) {
   return hasDatasetFlag(from, "data-tasteful-reduced-motion")
 }
 
+export function subscribeReducedMotion(
+  from: Element | null | undefined,
+  onChange: () => void
+) {
+  if (!canUseDom()) return () => {}
+  const media =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null
+  media?.addEventListener("change", onChange)
+  const observer = new MutationObserver(onChange)
+  const roots = [
+    document.documentElement,
+    document.body,
+    from?.closest("[data-tasteful-reduced-motion]"),
+    from,
+  ].filter((node): node is Element => Boolean(node))
+  for (const node of roots) {
+    observer.observe(node, {
+      attributes: true,
+      attributeFilter: ["data-tasteful-reduced-motion"],
+    })
+  }
+  return () => {
+    media?.removeEventListener("change", onChange)
+    observer.disconnect()
+  }
+}
+
 export function prefersReducedTransparency(from?: Element | null) {
   if (
     canUseDom() &&

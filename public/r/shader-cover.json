@@ -5,7 +5,7 @@
   "description": "Lazy Paper Shader cover with a still fallback.",
   "dependencies": [
     "@tasteful-ui/react",
-    "@paper-design/shaders-react"
+    "@paper-design/shaders-react@0.0.84"
   ],
   "files": [
     {

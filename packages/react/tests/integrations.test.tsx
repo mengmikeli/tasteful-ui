@@ -43,4 +43,16 @@ describe("ShaderCover", () => {
       "false"
     )
   })
+
+  it("stays on the still fallback when reduced motion is flagged", async () => {
+    const stage = document.createElement("div")
+    stage.setAttribute("data-tasteful-reduced-motion", "true")
+    document.body.appendChild(stage)
+    render(<ShaderCover>Specimen</ShaderCover>, { container: stage })
+    expect(document.querySelector(".tasteful-shader-cover")).toHaveAttribute(
+      "data-live",
+      "false"
+    )
+    stage.remove()
+  })
 })

@@ -11,7 +11,7 @@ import * as React from "react"
 import { Reorder, useReducedMotion } from "motion/react"
 
 import { cn } from "../lib/cn"
-import { prefersReducedMotion } from "../lib/media"
+import { prefersReducedMotion, subscribeReducedMotion } from "../lib/media"
 
 export type ReorderListItem = {
   id: string
@@ -39,12 +39,20 @@ function ReorderList({
   className,
   "aria-label": ariaLabel = "Reorderable list",
 }: ReorderListProps) {
+  const rootRef = React.useRef<HTMLDivElement>(null)
   const motionPref = useReducedMotion()
-  const reduce = Boolean(motionPref) || prefersReducedMotion()
+  const [flagReduce, setFlagReduce] = React.useState(false)
+  React.useEffect(() => {
+    const node = rootRef.current
+    const sync = () => setFlagReduce(prefersReducedMotion(node))
+    sync()
+    return subscribeReducedMotion(node, sync)
+  }, [])
+  const reduce = Boolean(motionPref) || flagReduce
   const ids = items.map((item) => item.id)
 
   return (
-    <div className={cn("tasteful-reorder", className)}>
+    <div ref={rootRef} className={cn("tasteful-reorder", className)}>
       <p className="tasteful-reorder-hint">
         Drag a row, or focus it and press Space, then arrows.
       </p>

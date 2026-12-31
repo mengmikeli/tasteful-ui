@@ -171,6 +171,21 @@ export const COMPONENTS: ComponentEntry[] = [
     spotlight: true,
   },
   {
+    slug: "drag-reorder",
+    name: "Drag Reorder",
+    navLabel: "Drag Reorder",
+    surface: "navigation",
+    takeaway:
+      "A list should follow the finger, keep its place with layout springs, and still move with the keyboard.",
+    tags: ["gestures", "motion"],
+    guide: "/guides/drag-reorder.md",
+    craftNotes: [
+      "Motion supplies drag, inertia, and layout. Rows stay 32px capsules so the control shape system holds.",
+      "Space grabs a focused row; arrows move it. Reduced motion snaps instead of springing.",
+    ],
+    spotlight: true,
+  },
+  {
     slug: "toast-pause-friction",
     name: "Toast",
     navLabel: "Toast",
@@ -210,23 +225,22 @@ export const COMPONENTS: ComponentEntry[] = [
     guide: "/guides/chrome-primitives.md",
     craftNotes: [
       "SearchCapsule has an accessible label, a clear button, and an optional shortcut badge. Focus uses a soft halo, not a hard ring.",
-      "StatWell uses tabular sans figures in the same family as the surrounding UI. Badge tone=\"new\" marks a fresh item.",
+      'StatWell uses tabular sans figures in the same family as the surrounding UI. Badge tone="new" marks a fresh item.',
     ],
   },
   {
-    slug: "drag-reorder",
-    name: "Drag Reorder",
-    navLabel: "Drag Reorder",
-    surface: "navigation",
+    slug: "shader-cover",
+    name: "Shader Cover",
+    navLabel: "Shader Cover",
+    surface: "surfaces",
     takeaway:
-      "A list should follow the finger, keep its place with layout springs, and still move with the keyboard.",
-    tags: ["gestures", "motion"],
-    guide: "/guides/drag-reorder.md",
+      "A cover can carry grain or liquid metal, then fall back to a still wash when motion or WebGL is unavailable.",
+    tags: ["surfaces"],
+    guide: "/guides/shader-cover.md",
     craftNotes: [
-      "Motion supplies drag, inertia, and layout. Rows stay 32px capsules so the control shape system holds.",
-      "Space grabs a focused row; arrows move it. Reduced motion snaps instead of springing.",
+      "Paper Shaders is pinned at 0.0.84 and lazy-loaded. The static fallback paints first.",
+      "Reduced motion keeps the still wash. Use one cover moment, not a shader on every card.",
     ],
-    spotlight: true,
   },
   {
     slug: "accent-theme",
@@ -242,20 +256,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "If the raw accent fails on its own label, Tasteful nudges the fill. A pale lime keeps its hue, uses dark type, and adds a hairline so the button stays visible.",
     ],
     spotlight: true,
-  },
-  {
-    slug: "shader-cover",
-    name: "Shader Cover",
-    navLabel: "Shader Cover",
-    surface: "surfaces",
-    takeaway:
-      "A cover can carry grain or liquid metal, then fall back to a still wash when motion or WebGL is unavailable.",
-    tags: ["surfaces"],
-    guide: "/guides/shader-cover.md",
-    craftNotes: [
-      "Paper Shaders is pinned at 0.0.84 and lazy-loaded. The static fallback paints first.",
-      "Reduced motion keeps the still wash. Use one cover moment, not a shader on every card.",
-    ],
   },
 ]
 
@@ -294,6 +294,12 @@ export function getSurface(id: SurfaceId) {
 
 export function componentsBySurface(surface: SurfaceId) {
   return COMPONENTS.filter((item) => item.surface === surface)
+}
+
+export function populatedSurfaces() {
+  return SURFACES.filter(
+    (surface) => componentsBySurface(surface.id).length > 0
+  )
 }
 
 export function adjacentComponents(slug: string) {

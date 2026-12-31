@@ -5,7 +5,7 @@
   "description": "Reorder rows with drag, layout springs, and keyboard grab.",
   "dependencies": [
     "@tasteful-ui/react",
-    "motion"
+    "motion@15.0.4"
   ],
   "files": [
     {

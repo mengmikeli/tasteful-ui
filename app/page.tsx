@@ -4,7 +4,11 @@ import { ComponentCard } from "@/components/docs/component-card"
 import { Spotlight } from "@/components/home/spotlight"
 import { CopyCommand } from "@/components/showcase/copy-command"
 import { Button } from "@/components/ui/button"
-import { ALL_INSTALL, SURFACES, componentsBySurface } from "@/lib/catalog"
+import {
+  ALL_INSTALL,
+  componentsBySurface,
+  populatedSurfaces,
+} from "@/lib/catalog"
 
 export default function Page() {
   return (
@@ -15,7 +19,10 @@ export default function Page() {
             <span>Taste layer / 0.3</span>
             <span>Stock vs Tasteful</span>
             <span className="sm:text-right">
-              Accent <span className="text-[#6b8f12] dark:text-[#c8f542]">#C8F542</span>
+              Accent{" "}
+              <span className="text-[#6b8f12] dark:text-[#c8f542]">
+                #C8F542
+              </span>
             </span>
           </div>
           <p className="mb-3 text-sm text-muted-foreground">
@@ -50,7 +57,7 @@ export default function Page() {
             </h2>
           </div>
           <div className="flex flex-col gap-10">
-            {SURFACES.map((surface) => (
+            {populatedSurfaces().map((surface) => (
               <div key={surface.id}>
                 <h3 className="mb-3 text-sm font-medium tracking-wide text-muted-foreground uppercase">
                   {surface.title}
