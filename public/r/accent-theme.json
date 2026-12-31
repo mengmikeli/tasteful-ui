@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accent-theme",
+  "title": "Accent theme generator",
+  "description": "Build contrast-checked tokens from one accent color.",
+  "dependencies": [
+    "@tasteful-ui/react"
+  ],
+  "files": [
+    {
+      "path": "registry/tasteful/accent-theme.ts",
+      "content": "export {\n  generateAccentTheme,\n  applyAccentTheme,\n  clearAccentTheme,\n  contrastRatio,\n} from \"@tasteful-ui/react/theme\"\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

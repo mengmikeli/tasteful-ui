@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drag-reorder",
+  "title": "Drag reorder list",
+  "description": "Reorder rows with drag, layout springs, and keyboard grab.",
+  "dependencies": [
+    "@tasteful-ui/react",
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/tasteful/drag-reorder.tsx",
+      "content": "\"use client\"\n\nexport { ReorderList } from \"@tasteful-ui/react/motion\"\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

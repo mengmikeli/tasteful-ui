@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shader-cover",
+  "title": "Shader cover",
+  "description": "Lazy Paper Shader cover with a still fallback.",
+  "dependencies": [
+    "@tasteful-ui/react",
+    "@paper-design/shaders-react"
+  ],
+  "files": [
+    {
+      "path": "registry/tasteful/shader-cover.tsx",
+      "content": "\"use client\"\n\nexport { ShaderCover } from \"@tasteful-ui/react/shaders\"\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

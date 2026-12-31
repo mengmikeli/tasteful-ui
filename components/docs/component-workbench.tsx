@@ -12,6 +12,9 @@ import { LiquidTabsDemo } from "@/components/showcase/demos/liquid-tabs-demo"
 import { PopoverDemo } from "@/components/showcase/demos/popover-demo"
 import { PressSpringDemo } from "@/components/showcase/demos/press-spring-demo"
 import { ToastDemo } from "@/components/showcase/demos/toast-demo"
+import { AccentThemeDemo } from "@/components/showcase/demos/accent-theme-demo"
+import { DragReorderDemo } from "@/components/showcase/demos/drag-reorder-demo"
+import { ShaderCoverDemo } from "@/components/showcase/demos/shader-cover-demo"
 
 const DEMOS = {
   "origin-aware-popover": PopoverDemo,
@@ -26,6 +29,9 @@ const DEMOS = {
   "toast-pause-friction": ToastDemo,
   "glass-surfaces": GlassSurfacesDemo,
   "chrome-primitives": ChromeDemo,
+  "drag-reorder": DragReorderDemo,
+  "accent-theme": AccentThemeDemo,
+  "shader-cover": ShaderCoverDemo,
 } as const
 
 function ComponentWorkbench({ slug }: { slug: string }) {

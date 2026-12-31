@@ -11,8 +11,15 @@ export default function Page() {
     <div className="min-h-svh bg-background">
       <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <section className="py-12 sm:py-16">
+          <div className="mb-6 grid gap-2 border-y py-3 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase sm:grid-cols-3">
+            <span>Taste layer / 0.3</span>
+            <span>Stock vs Tasteful</span>
+            <span className="sm:text-right">
+              Accent <span className="text-[#6b8f12] dark:text-[#c8f542]">#C8F542</span>
+            </span>
+          </div>
           <p className="mb-3 text-sm text-muted-foreground">
-            Interaction craft for shadcn/ui + ui-sdk
+            Taste, explained, for people building with AI
           </p>
           <h1 className="max-w-3xl font-heading text-4xl tracking-tight text-balance sm:text-5xl">
             Stock components, then the same controls with the details that make
@@ -20,8 +27,8 @@ export default function Page() {
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
             Interaction craft as a registry and as the @tasteful-ui/react
-            package. Play Stock vs Tasteful upgrades, then the Phase 1 shell
-            pieces: liquid tabs, glass surfaces, and the ink token preset.
+            package. Play Stock vs Tasteful upgrades, generate an accent theme,
+            and check the result the way an agent should.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button shape="pill" render={<Link href="/components" />}>
@@ -84,7 +91,8 @@ export default function Page() {
             >
               <p className="font-medium">SKILL.md</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Install steps and the seven craft rules.
+                Taste, explained: when to use each piece, why it works, and how
+                to verify it.
               </p>
             </a>
             <a

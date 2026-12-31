@@ -16,7 +16,7 @@ const fontMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "tasteful-ui",
   description:
-    "Plug-and-play interaction craft for shadcn/ui and ui-sdk. Stock vs Tasteful demos, a custom registry, and an agent skill.",
+    "Taste, explained, for people building with AI. Stock vs Tasteful demos, a custom registry, and an agent skill.",
 }
 
 export default function RootLayout({

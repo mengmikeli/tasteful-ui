@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils"
 const AGENT_LINKS = [
   { href: "/llms.txt", label: "llms.txt" },
   { href: "/skills/SKILL.md", label: "SKILL.md" },
+  { href: "/skills/tasteful-review.md", label: "Review skill" },
+  { href: "/skills/learn-tasteful.md", label: "Learn taste" },
   { href: "/r/registry.json", label: "Registry JSON" },
 ] as const
 
