@@ -559,6 +559,31 @@
   height: 32px;
 }
 
+.tasteful-compare-toolbar-reserve {
+  position: relative;
+  width: 100%;
+}
+
+.tasteful-compare-toolbar-reserve > [aria-hidden="true"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tasteful-texture-stock-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 16px;
+}
+
 .tasteful-compare-toast-slot {
   display: block;
   width: 1px;

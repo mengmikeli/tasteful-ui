@@ -254,10 +254,12 @@ function TexturesDemo() {
           label="Stock"
           hint="flat shadcn card, no material"
           toolbar={
-            <span
-              className="tasteful-compare-toolbar-slot"
-              aria-hidden="true"
-            />
+            <div className="tasteful-compare-toolbar-reserve">
+              <div aria-hidden="true">{tastefulToolbar}</div>
+              <p className="tasteful-texture-stock-note">
+                Stock stays flat. Texture controls live on Tasteful.
+              </p>
+            </div>
           }
         >
           <div className="tasteful-stock-card">
@@ -379,7 +381,7 @@ function TexturesDemo() {
         more cells. Paper loads only when Animate cover is on.
       </CompareNote>
       <AgentInspector
-        craftState={{ texture, intensity, isolated, stock, animated }}
+        craftState={{ texture, intensity, isolated, animated }}
       />
     </>
   )
