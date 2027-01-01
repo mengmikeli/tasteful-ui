@@ -78,6 +78,11 @@ const DEMOS = {
       (mod) => mod.AccentThemeDemo
     )
   ),
+  textures: dynamic(() =>
+    import("@/components/showcase/demos/textures-demo").then(
+      (mod) => mod.TexturesDemo
+    )
+  ),
 } as const
 
 function ComponentWorkbench({ slug }: { slug: string }) {

@@ -4,6 +4,8 @@ import * as React from "react"
 
 import { cn } from "../lib/cn"
 import { prefersFinePointer, prefersReducedMotion } from "../lib/media"
+import { textureDataAttrs, type TextureOwnProps } from "../lib/texture"
+import { useResolvedTexture } from "./texture"
 import {
   sleepSpring,
   springAtRest,
@@ -104,7 +106,8 @@ type AsChildProps = {
 function mergePressProps(
   child: React.ReactElement<{ className?: string }>,
   className: string | undefined,
-  ref: React.Ref<HTMLElement>
+  ref: React.Ref<HTMLElement>,
+  textureAttrs: ReturnType<typeof textureDataAttrs>
 ) {
   return React.cloneElement(child, {
     className: cn(
@@ -113,20 +116,32 @@ function mergePressProps(
       child.props.className
     ),
     ref,
+    ...textureAttrs,
   } as never)
 }
 
 export type PressSpringButtonProps =
-  React.ButtonHTMLAttributes<HTMLButtonElement> & AsChildProps
+  React.ButtonHTMLAttributes<HTMLButtonElement> & AsChildProps & TextureOwnProps
 
 const PressSpringButton = React.forwardRef<
   HTMLButtonElement,
   PressSpringButtonProps
 >(function PressSpringButton(
-  { asChild, className, children, type = "button", ...props },
+  {
+    asChild,
+    className,
+    children,
+    type = "button",
+    texture,
+    textureIntensity,
+    textureDensity,
+    ...props
+  },
   forwardedRef
 ) {
   const innerRef = React.useRef<HTMLElement | null>(null)
+  const resolved = useResolvedTexture(texture, textureIntensity, textureDensity)
+  const textureAttrs = textureDataAttrs(resolved)
   usePressSpring(innerRef)
   const setRef = React.useCallback(
     (node: HTMLElement | null) => {
@@ -145,7 +160,8 @@ const PressSpringButton = React.forwardRef<
       children as React.ReactElement<{ className?: string }>,
       className,
       // eslint-disable-next-line react-hooks/refs -- asChild attaches the press ref
-      setRef
+      setRef,
+      textureAttrs
     )
   }
 
@@ -154,6 +170,7 @@ const PressSpringButton = React.forwardRef<
       ref={setRef as React.Ref<HTMLButtonElement>}
       type={type}
       className={cn("tasteful-press tasteful-focusable", className)}
+      {...textureAttrs}
       {...props}
     >
       {children}
@@ -162,16 +179,26 @@ const PressSpringButton = React.forwardRef<
 })
 
 export type PressSpringLinkProps =
-  React.AnchorHTMLAttributes<HTMLAnchorElement> & AsChildProps
+  React.AnchorHTMLAttributes<HTMLAnchorElement> & AsChildProps & TextureOwnProps
 
 const PressSpringLink = React.forwardRef<
   HTMLAnchorElement,
   PressSpringLinkProps
 >(function PressSpringLink(
-  { asChild, className, children, ...props },
+  {
+    asChild,
+    className,
+    children,
+    texture,
+    textureIntensity,
+    textureDensity,
+    ...props
+  },
   forwardedRef
 ) {
   const innerRef = React.useRef<HTMLElement | null>(null)
+  const resolved = useResolvedTexture(texture, textureIntensity, textureDensity)
+  const textureAttrs = textureDataAttrs(resolved)
   usePressSpring(innerRef)
   const setRef = React.useCallback(
     (node: HTMLElement | null) => {
@@ -189,13 +216,15 @@ const PressSpringLink = React.forwardRef<
       children as React.ReactElement<{ className?: string }>,
       className,
       // eslint-disable-next-line react-hooks/refs -- asChild attaches the press ref
-      setRef
+      setRef,
+      textureAttrs
     )
   }
   return (
     <a
       ref={setRef as React.Ref<HTMLAnchorElement>}
       className={cn("tasteful-press tasteful-focusable", className)}
+      {...textureAttrs}
       {...props}
     >
       {children}

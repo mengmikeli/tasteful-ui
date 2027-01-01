@@ -78,6 +78,7 @@ npx shadcn add https://tasteful-ui.vercel.app/r/tasteful-all.json
 13. Drag Reorder — /components/drag-reorder
 14. Accent Theme — /components/accent-theme
 15. Shader Cover — /components/shader-cover
+16. Textures — /components/textures
 
 Bundle: /r/tasteful-all.json
 Registry index: /r/registry.json

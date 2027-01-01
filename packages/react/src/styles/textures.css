@@ -1,0 +1,654 @@
+/*
+ * Surface textures. Default is none. Layers are absolute and never
+ * change the host box. Density stops change the pattern itself.
+ * Theme colors come from CSS, not JS.
+ */
+
+:root,
+.tasteful-theme,
+[data-tasteful-theme="studio"],
+.tasteful-studio {
+  --tasteful-texture-image: none;
+  --tasteful-texture-color: color-mix(
+    in srgb,
+    var(--tasteful-accent) 28%,
+    #141414
+  );
+  --tasteful-texture-size: 128px 128px;
+  --tasteful-texture-opacity: 0;
+  --tasteful-texture-blend: multiply;
+  --tasteful-texture-ink: #141414;
+  --tasteful-texture-paper: #f6f5f2;
+  --tasteful-texture-density: 0.3;
+}
+
+.dark,
+[data-tasteful-theme="ink"],
+.tasteful-ink {
+  --tasteful-texture-image: none;
+  --tasteful-texture-color: color-mix(
+    in srgb,
+    var(--tasteful-accent) 42%,
+    #f5f5f5
+  );
+  --tasteful-texture-size: 128px 128px;
+  --tasteful-texture-opacity: 0;
+  --tasteful-texture-blend: overlay;
+  --tasteful-texture-ink: #f5f5f5;
+  --tasteful-texture-paper: #0a0a0a;
+  --tasteful-texture-density: 0.3;
+}
+
+.tasteful-texture,
+.tasteful-card[data-texture],
+.tasteful-well[data-texture],
+.tasteful-stat-well[data-texture],
+.tasteful-glass[data-texture],
+.tasteful-press[data-texture],
+.tasteful-search[data-texture],
+.tasteful-shader-cover[data-texture] {
+  position: relative;
+  isolation: isolate;
+}
+
+.tasteful-texture-layer,
+.tasteful-press[data-texture]:not([data-texture="none"])::before,
+.tasteful-search[data-texture]:not([data-texture="none"])
+  .tasteful-search-input {
+  pointer-events: none;
+}
+
+.tasteful-texture-layer,
+.tasteful-press[data-texture]:not([data-texture="none"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background-image: var(--tasteful-texture-image);
+  background-size: var(--tasteful-texture-size);
+  background-repeat: repeat;
+  background-position: 0 0;
+  opacity: var(--tasteful-texture-opacity);
+  mix-blend-mode: var(--tasteful-texture-blend);
+}
+
+.tasteful-press[data-texture]:not([data-texture="none"])::before {
+  z-index: -1;
+}
+
+.tasteful-texture-layer {
+  display: block;
+}
+
+.tasteful-texture > *:not(.tasteful-texture-layer),
+.tasteful-card[data-texture] > *:not(.tasteful-texture-layer),
+.tasteful-well[data-texture] > *:not(.tasteful-texture-layer),
+.tasteful-stat-well[data-texture] > *:not(.tasteful-texture-layer),
+.tasteful-shader-cover[data-texture]
+  > *:not(.tasteful-texture-layer):not(.tasteful-shader-fallback):not(
+    .tasteful-shader-canvas
+  ) {
+  position: relative;
+  z-index: 1;
+}
+
+.tasteful-glass[data-texture] > .tasteful-texture-layer {
+  z-index: 0;
+}
+
+.tasteful-glass[data-texture]
+  > *:not(.tasteful-glass-lens):not(.tasteful-texture-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-texture-density="10"] {
+  --tasteful-texture-density: 0.1;
+}
+[data-texture-density="30"] {
+  --tasteful-texture-density: 0.3;
+}
+[data-texture-density="50"] {
+  --tasteful-texture-density: 0.5;
+}
+[data-texture-density="70"] {
+  --tasteful-texture-density: 0.7;
+}
+[data-texture-density="90"] {
+  --tasteful-texture-density: 0.9;
+}
+
+/* Grain — film grain; density raises presence, tile stays fine */
+[data-texture="grain"] {
+  --tasteful-texture-image: var(--tasteful-grain-tile);
+  --tasteful-texture-size: 128px 128px;
+  --tasteful-texture-blend: multiply;
+  --tasteful-texture-opacity: 0.045;
+}
+[data-texture="grain"][data-texture-density="10"] {
+  --tasteful-texture-opacity: 0.03;
+}
+[data-texture="grain"][data-texture-density="30"],
+[data-texture="grain"][data-texture-intensity="subtle"] {
+  --tasteful-texture-opacity: 0.08;
+}
+[data-texture="grain"][data-texture-density="50"],
+[data-texture="grain"][data-texture-intensity="medium"] {
+  --tasteful-texture-opacity: 0.2;
+}
+[data-texture="grain"][data-texture-density="70"],
+[data-texture="grain"][data-texture-intensity="bold"] {
+  --tasteful-texture-opacity: 0.26;
+}
+[data-texture="grain"][data-texture-density="90"] {
+  --tasteful-texture-opacity: 0.3;
+}
+.dark [data-texture="grain"],
+[data-tasteful-theme="ink"] [data-texture="grain"],
+.tasteful-ink [data-texture="grain"] {
+  --tasteful-texture-blend: soft-light;
+}
+.dark [data-texture="grain"][data-texture-density="30"],
+.dark [data-texture="grain"][data-texture-intensity="subtle"],
+[data-tasteful-theme="ink"] [data-texture="grain"][data-texture-density="30"],
+.tasteful-ink [data-texture="grain"][data-texture-density="30"] {
+  --tasteful-texture-opacity: 0.28;
+}
+.dark [data-texture="grain"][data-texture-density="50"],
+.dark [data-texture="grain"][data-texture-intensity="medium"],
+[data-tasteful-theme="ink"] [data-texture="grain"][data-texture-density="50"],
+.tasteful-ink [data-texture="grain"][data-texture-density="50"] {
+  --tasteful-texture-opacity: 0.46;
+}
+.dark [data-texture="grain"][data-texture-density="70"],
+.dark [data-texture="grain"][data-texture-intensity="bold"],
+[data-tasteful-theme="ink"] [data-texture="grain"][data-texture-density="70"],
+.tasteful-ink [data-texture="grain"][data-texture-density="70"] {
+  --tasteful-texture-opacity: 0.58;
+}
+.dark [data-texture="grain"][data-texture-density="90"],
+[data-tasteful-theme="ink"] [data-texture="grain"][data-texture-density="90"],
+.tasteful-ink [data-texture="grain"][data-texture-density="90"] {
+  --tasteful-texture-opacity: 0.66;
+}
+
+/* Dither — Bayer threshold rises with density; 70/90 use 8x8 */
+[data-texture="dither"] {
+  --tasteful-texture-image: var(--tasteful-dither-30);
+  --tasteful-texture-size: 8px 8px;
+  --tasteful-texture-blend: multiply;
+  --tasteful-texture-opacity: 0.12;
+}
+[data-texture="dither"][data-texture-density="10"] {
+  --tasteful-texture-image: var(--tasteful-dither-10);
+  --tasteful-texture-size: 8px 8px;
+}
+[data-texture="dither"][data-texture-density="30"] {
+  --tasteful-texture-image: var(--tasteful-dither-30);
+}
+[data-texture="dither"][data-texture-density="50"] {
+  --tasteful-texture-image: var(--tasteful-dither-50);
+}
+[data-texture="dither"][data-texture-density="70"] {
+  --tasteful-texture-image: var(--tasteful-dither-70);
+  --tasteful-texture-size: 16px 16px;
+}
+[data-texture="dither"][data-texture-density="90"] {
+  --tasteful-texture-image: var(--tasteful-dither-90);
+  --tasteful-texture-size: 16px 16px;
+  --tasteful-texture-opacity: 0.2;
+}
+.dark [data-texture="dither"],
+[data-tasteful-theme="ink"] [data-texture="dither"],
+.tasteful-ink [data-texture="dither"] {
+  --tasteful-texture-blend: screen;
+  --tasteful-texture-opacity: 0.16;
+}
+[data-texture="dither"] .tasteful-texture-layer,
+.tasteful-press[data-texture="dither"]::before,
+.tasteful-shader-cover[data-texture="dither"] .tasteful-texture-layer {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.tasteful-shader-cover[data-texture="dither"] {
+  --tasteful-texture-image: var(--tasteful-dither-cover-70);
+  --tasteful-texture-size: 16px 16px;
+  --tasteful-texture-blend: normal;
+  --tasteful-texture-opacity: 0.72;
+}
+
+/* Halftone — one grid; dots grow with density, mask avoids moiré */
+[data-texture="halftone"] {
+  --tasteful-texture-image: radial-gradient(
+    circle,
+    var(--tasteful-texture-color) 0.55px,
+    transparent 0.7px
+  );
+  --tasteful-texture-size: 7px 7px;
+  --tasteful-texture-blend: multiply;
+  --tasteful-texture-opacity: 0.2;
+}
+[data-texture="halftone"][data-texture-density="10"] {
+  --tasteful-texture-image: radial-gradient(
+    circle,
+    var(--tasteful-texture-color) 0.4px,
+    transparent 0.55px
+  );
+  --tasteful-texture-size: 8px 8px;
+}
+[data-texture="halftone"][data-texture-density="50"] {
+  --tasteful-texture-image: radial-gradient(
+    circle,
+    var(--tasteful-texture-color) 0.85px,
+    transparent 1px
+  );
+  --tasteful-texture-size: 7px 7px;
+}
+[data-texture="halftone"][data-texture-density="70"] {
+  --tasteful-texture-image: radial-gradient(
+    circle,
+    var(--tasteful-texture-color) 1.15px,
+    transparent 1.3px
+  );
+  --tasteful-texture-size: 6px 6px;
+}
+[data-texture="halftone"][data-texture-density="90"] {
+  --tasteful-texture-image: radial-gradient(
+    circle,
+    var(--tasteful-texture-color) 1.45px,
+    transparent 1.6px
+  );
+  --tasteful-texture-size: 6px 6px;
+  --tasteful-texture-opacity: 0.32;
+}
+[data-texture="halftone"] .tasteful-texture-layer,
+.tasteful-press[data-texture="halftone"]::before {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent);
+  mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent);
+}
+.dark [data-texture="halftone"],
+[data-tasteful-theme="ink"] [data-texture="halftone"],
+.tasteful-ink [data-texture="halftone"] {
+  --tasteful-texture-blend: overlay;
+}
+
+/* Stipple — seeded irregular dots; count rises with density */
+[data-texture="stipple"] {
+  --tasteful-texture-image: var(--tasteful-stipple-30);
+  --tasteful-texture-size: 64px 64px;
+  --tasteful-texture-blend: multiply;
+  --tasteful-texture-opacity: 0.28;
+}
+[data-texture="stipple"][data-texture-density="10"] {
+  --tasteful-texture-image: var(--tasteful-stipple-10);
+}
+[data-texture="stipple"][data-texture-density="50"] {
+  --tasteful-texture-image: var(--tasteful-stipple-50);
+}
+[data-texture="stipple"][data-texture-density="70"] {
+  --tasteful-texture-image: var(--tasteful-stipple-70);
+}
+[data-texture="stipple"][data-texture-density="90"] {
+  --tasteful-texture-image: var(--tasteful-stipple-90);
+  --tasteful-texture-opacity: 0.4;
+}
+.dark [data-texture="stipple"] .tasteful-texture-layer,
+.dark .tasteful-press[data-texture="stipple"]::before,
+[data-tasteful-theme="ink"] [data-texture="stipple"] .tasteful-texture-layer,
+.tasteful-ink [data-texture="stipple"] .tasteful-texture-layer,
+.dark [data-texture="contour"] .tasteful-texture-layer,
+.dark .tasteful-press[data-texture="contour"]::before,
+[data-tasteful-theme="ink"] [data-texture="contour"] .tasteful-texture-layer,
+.tasteful-ink [data-texture="contour"] .tasteful-texture-layer,
+.dark [data-texture="engrave"] .tasteful-texture-layer,
+.dark .tasteful-press[data-texture="engrave"]::before,
+[data-tasteful-theme="ink"] [data-texture="engrave"] .tasteful-texture-layer,
+.tasteful-ink [data-texture="engrave"] .tasteful-texture-layer {
+  filter: invert(1);
+}
+.dark [data-texture="stipple"],
+[data-tasteful-theme="ink"] [data-texture="stipple"],
+.tasteful-ink [data-texture="stipple"] {
+  --tasteful-texture-blend: overlay;
+}
+
+/* Contour — topographic curves; more lines as density rises */
+[data-texture="contour"] {
+  --tasteful-texture-image: var(--tasteful-contour-30);
+  --tasteful-texture-size: 96px 64px;
+  --tasteful-texture-blend: multiply;
+  --tasteful-texture-opacity: 0.2;
+}
+[data-texture="contour"][data-texture-density="10"] {
+  --tasteful-texture-image: var(--tasteful-contour-10);
+}
+[data-texture="contour"][data-texture-density="50"] {
+  --tasteful-texture-image: var(--tasteful-contour-50);
+}
+[data-texture="contour"][data-texture-density="70"] {
+  --tasteful-texture-image: var(--tasteful-contour-70);
+}
+[data-texture="contour"][data-texture-density="90"] {
+  --tasteful-texture-image: var(--tasteful-contour-90);
+  --tasteful-texture-opacity: 0.3;
+}
+.dark [data-texture="contour"],
+[data-tasteful-theme="ink"] [data-texture="contour"],
+.tasteful-ink [data-texture="contour"] {
+  --tasteful-texture-blend: overlay;
+}
+
+/* Engrave — swelling parallel lines, denser and heavier with density */
+[data-texture="engrave"] {
+  --tasteful-texture-image: var(--tasteful-engrave-30);
+  --tasteful-texture-size: 64px 64px;
+  --tasteful-texture-blend: multiply;
+  --tasteful-texture-opacity: 0.22;
+}
+[data-texture="engrave"][data-texture-density="10"] {
+  --tasteful-texture-image: var(--tasteful-engrave-10);
+}
+[data-texture="engrave"][data-texture-density="50"] {
+  --tasteful-texture-image: var(--tasteful-engrave-50);
+}
+[data-texture="engrave"][data-texture-density="70"] {
+  --tasteful-texture-image: var(--tasteful-engrave-70);
+}
+[data-texture="engrave"][data-texture-density="90"] {
+  --tasteful-texture-image: var(--tasteful-engrave-90);
+  --tasteful-texture-opacity: 0.34;
+}
+.dark [data-texture="engrave"],
+[data-tasteful-theme="ink"] [data-texture="engrave"],
+.tasteful-ink [data-texture="engrave"] {
+  --tasteful-texture-blend: overlay;
+}
+
+/* Hatch — spacing tightens; 70/90 add a cross hatch */
+[data-texture="hatch"] {
+  --tasteful-texture-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    color-mix(in srgb, var(--tasteful-texture-color) 55%, transparent) 10px 11px
+  );
+  --tasteful-texture-size: 16px 16px;
+  --tasteful-texture-blend: multiply;
+  --tasteful-texture-opacity: 0.28;
+}
+[data-texture="hatch"][data-texture-density="10"] {
+  --tasteful-texture-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 13px,
+    color-mix(in srgb, var(--tasteful-texture-color) 45%, transparent) 13px 14px
+  );
+}
+[data-texture="hatch"][data-texture-density="50"] {
+  --tasteful-texture-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 7px,
+    color-mix(in srgb, var(--tasteful-texture-color) 60%, transparent) 7px 8.5px
+  );
+}
+[data-texture="hatch"][data-texture-density="70"],
+[data-texture="hatch"][data-texture-density="90"] {
+  --tasteful-texture-image:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 6px,
+      color-mix(in srgb, var(--tasteful-texture-color) 62%, transparent) 6px 7.2px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 6px,
+      color-mix(in srgb, var(--tasteful-texture-color) 50%, transparent) 6px 7.2px
+    );
+}
+[data-texture="hatch"][data-texture-density="90"] {
+  --tasteful-texture-opacity: 0.42;
+}
+
+/* Scanlines — static; gap tightens with density, no flicker */
+[data-texture="scanline"] {
+  --tasteful-texture-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    color-mix(in srgb, var(--tasteful-texture-ink) 22%, transparent) 3px 4px
+  );
+  --tasteful-texture-size: 100% 4px;
+  --tasteful-texture-blend: multiply;
+  --tasteful-texture-opacity: 0.2;
+}
+[data-texture="scanline"][data-texture-density="10"] {
+  --tasteful-texture-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 4px,
+    color-mix(in srgb, var(--tasteful-texture-ink) 16%, transparent) 4px 5px
+  );
+  --tasteful-texture-size: 100% 5px;
+}
+[data-texture="scanline"][data-texture-density="70"],
+[data-texture="scanline"][data-texture-density="90"] {
+  --tasteful-texture-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    color-mix(in srgb, var(--tasteful-texture-ink) 28%, transparent) 2px 3px
+  );
+  --tasteful-texture-size: 100% 3px;
+  --tasteful-texture-opacity: 0.32;
+}
+.dark [data-texture="scanline"],
+[data-tasteful-theme="ink"] [data-texture="scanline"],
+.tasteful-ink [data-texture="scanline"] {
+  --tasteful-texture-blend: overlay;
+}
+
+/* Brushed metal — static anisotropic wash; density lifts the brush */
+[data-texture="metal"] {
+  --tasteful-texture-image:
+    var(--tasteful-metal-tile),
+    linear-gradient(
+      105deg,
+      #9a9aa0 0%,
+      #ececef 26%,
+      #8d8d94 48%,
+      #f4f4f6 68%,
+      #7a7a82 100%
+    );
+  --tasteful-texture-size: 160px 64px, 100% 100%;
+  --tasteful-texture-blend: overlay;
+  --tasteful-texture-opacity: 0.28;
+}
+[data-texture="metal"][data-texture-density="10"] {
+  --tasteful-texture-opacity: 0.18;
+}
+[data-texture="metal"][data-texture-density="50"] {
+  --tasteful-texture-opacity: 0.4;
+}
+[data-texture="metal"][data-texture-density="70"],
+[data-texture="metal"][data-texture-density="90"] {
+  --tasteful-texture-opacity: 0.55;
+}
+.tasteful-press-secondary[data-texture="metal"],
+a.tasteful-press[data-texture="metal"] {
+  background-color: #c8c8ce;
+  color: #141414;
+}
+.dark .tasteful-press-secondary[data-texture="metal"],
+[data-tasteful-theme="ink"] .tasteful-press-secondary[data-texture="metal"],
+.tasteful-ink .tasteful-press-secondary[data-texture="metal"] {
+  background-color: #8a8a90;
+  color: #111111;
+}
+
+/* Emboss / deboss — shadow depth follows density */
+[data-texture="emboss"] {
+  --tasteful-texture-image: none;
+  --tasteful-texture-opacity: 0;
+}
+.tasteful-press[data-texture="emboss"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(20, 18, 16, 0.18),
+    0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 4px rgba(20, 18, 16, 0.12);
+}
+.tasteful-press[data-texture="emboss"][data-texture-density="70"],
+.tasteful-press[data-texture="emboss"][data-texture-density="90"] {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -2px 1px rgba(20, 18, 16, 0.28),
+    0 2px 0 rgba(255, 255, 255, 0.28),
+    0 6px 14px rgba(20, 18, 16, 0.16);
+}
+.tasteful-card[data-texture="emboss"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(20, 18, 16, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 0 1px var(--tasteful-hairline),
+    0 10px 24px rgba(0, 0, 0, 0.06);
+}
+.tasteful-well[data-texture="emboss"],
+.tasteful-stat-well[data-texture="emboss"],
+.tasteful-well[data-texture="grain"],
+.tasteful-stat-well[data-texture="grain"] {
+  box-shadow:
+    inset 0 2px 4px rgba(20, 18, 16, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(20, 18, 16, 0.06);
+}
+.dark .tasteful-press[data-texture="emboss"],
+[data-tasteful-theme="ink"] .tasteful-press[data-texture="emboss"],
+.tasteful-ink .tasteful-press[data-texture="emboss"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.06),
+    0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.dark .tasteful-well[data-texture="emboss"],
+.dark .tasteful-well[data-texture="grain"],
+[data-tasteful-theme="ink"] .tasteful-well[data-texture="emboss"],
+.tasteful-ink .tasteful-well[data-texture="emboss"] {
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.tasteful-search[data-texture]:not([data-texture="none"])
+  .tasteful-search-input {
+  background-image: var(--tasteful-texture-image);
+  background-size: var(--tasteful-texture-size);
+  background-repeat: repeat;
+  background-blend-mode: var(--tasteful-texture-blend);
+  background-color: var(--tasteful-search-bg);
+}
+
+.tasteful-press[data-texture]:focus-visible,
+.tasteful-press-secondary[data-texture]:focus-visible,
+a.tasteful-press[data-texture]:focus-visible {
+  outline: 1px solid var(--tasteful-focus-ring);
+  outline-offset: 2px;
+}
+
+.dark .tasteful-press-secondary[data-texture="metal"],
+.dark a.tasteful-press[data-texture="metal"],
+[data-tasteful-theme="ink"] .tasteful-press-secondary[data-texture="metal"],
+.tasteful-ink .tasteful-press-secondary[data-texture="metal"],
+.dark [data-tasteful-theme="studio"] .tasteful-press-secondary[data-texture="metal"],
+.dark .tasteful-studio .tasteful-press-secondary[data-texture="metal"] {
+  background-color: #b8b8be;
+  color: #141414;
+}
+
+.tasteful-shader-cover .tasteful-texture-layer {
+  z-index: 1;
+}
+.tasteful-shader-cover[data-live="true"] .tasteful-texture-layer {
+  opacity: 0;
+}
+.tasteful-shader-cover[data-texture] > .tasteful-shader-copy {
+  z-index: 3;
+}
+.tasteful-shader-cover[data-texture="dither"] .tasteful-texture-layer {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 46%,
+    transparent 78%
+  );
+  mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 78%);
+}
+
+/* Dark page chrome must not restyle a nested Studio stage. */
+.dark [data-tasteful-theme="studio"] [data-texture="grain"],
+.dark .tasteful-studio [data-texture="grain"],
+.dark [data-tasteful-theme="studio"] [data-texture="dither"],
+.dark .tasteful-studio [data-texture="dither"],
+.dark [data-tasteful-theme="studio"] [data-texture="halftone"],
+.dark .tasteful-studio [data-texture="halftone"],
+.dark [data-tasteful-theme="studio"] [data-texture="stipple"],
+.dark .tasteful-studio [data-texture="stipple"],
+.dark [data-tasteful-theme="studio"] [data-texture="contour"],
+.dark .tasteful-studio [data-texture="contour"],
+.dark [data-tasteful-theme="studio"] [data-texture="engrave"],
+.dark .tasteful-studio [data-texture="engrave"],
+.dark [data-tasteful-theme="studio"] [data-texture="scanline"],
+.dark .tasteful-studio [data-texture="scanline"],
+.dark [data-tasteful-theme="studio"] [data-texture="hatch"],
+.dark .tasteful-studio [data-texture="hatch"] {
+  --tasteful-texture-blend: multiply;
+}
+.dark [data-tasteful-theme="studio"] [data-texture="dither"],
+.dark .tasteful-studio [data-texture="dither"] {
+  --tasteful-texture-opacity: 0.12;
+}
+.dark [data-tasteful-theme="studio"] [data-texture] .tasteful-texture-layer,
+.dark .tasteful-studio [data-texture] .tasteful-texture-layer,
+.dark [data-tasteful-theme="studio"] .tasteful-press[data-texture]::before,
+.dark .tasteful-studio .tasteful-press[data-texture]::before {
+  filter: none;
+}
+
+.tasteful-shader-cover[data-texture="dither"],
+.dark [data-tasteful-theme="studio"] .tasteful-shader-cover[data-texture="dither"],
+.dark .tasteful-studio .tasteful-shader-cover[data-texture="dither"],
+[data-tasteful-theme="ink"] .tasteful-shader-cover[data-texture="dither"],
+.tasteful-ink .tasteful-shader-cover[data-texture="dither"] {
+  --tasteful-texture-image: var(--tasteful-dither-cover-70);
+  --tasteful-texture-size: 16px 16px;
+  --tasteful-texture-blend: normal;
+  --tasteful-texture-opacity: 0.78;
+}
+
+@media (prefers-contrast: more) {
+  [data-texture] {
+    --tasteful-texture-opacity: 0 !important;
+  }
+  .tasteful-texture-layer,
+  .tasteful-press[data-texture]::before {
+    opacity: 0 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-texture] {
+    --tasteful-texture-opacity: 0 !important;
+  }
+  .tasteful-texture-layer,
+  .tasteful-press[data-texture]::before {
+    display: none !important;
+  }
+  .tasteful-search[data-texture] .tasteful-search-input {
+    background-image: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tasteful-shader-cover[data-texture-animated="true"] .tasteful-shader-canvas {
+    display: none;
+  }
+}

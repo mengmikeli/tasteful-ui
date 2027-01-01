@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textures",
+  "title": "Surface textures",
+  "description": "Opt-in grain, dither, hatch, and other quiet surface materials with a density ramp.",
+  "dependencies": [
+    "@tasteful-ui/react"
+  ],
+  "files": [
+    {
+      "path": "registry/tasteful/textures.tsx",
+      "content": "\"use client\"\n\nexport { Texture, TextureProvider, SurfaceCard, Well } from \"@tasteful-ui/react\"\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

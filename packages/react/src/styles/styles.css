@@ -7,6 +7,9 @@
  * reimplementation; no code copied.
  */
 
+@import "./textures-tiles.css";
+@import "./textures.css";
+
 .tasteful-root,
 .tasteful-menu,
 .tasteful-dialog,
@@ -27,7 +30,8 @@
 .tasteful-hold,
 .tasteful-stable,
 .tasteful-reorder,
-.tasteful-shader-cover {
+.tasteful-shader-cover,
+.tasteful-texture {
   font-family: var(--tasteful-font);
   box-sizing: border-box;
 }
@@ -51,7 +55,8 @@
 .tasteful-badge,
 .tasteful-hold,
 .tasteful-reorder,
-.tasteful-shader-cover {
+.tasteful-shader-cover,
+.tasteful-texture {
   color: var(--tasteful-text);
 }
 
@@ -914,7 +919,7 @@ a.tasteful-press,
   background: var(--tasteful-glass-specular);
   z-index: 0;
 }
-.tasteful-glass > *:not(.tasteful-glass-lens) {
+.tasteful-glass > *:not(.tasteful-glass-lens):not(.tasteful-texture-layer) {
   position: relative;
   z-index: 1;
 }
@@ -1463,7 +1468,7 @@ a.tasteful-press,
 
 .tasteful-shader-copy {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   min-height: 180px;
   flex-direction: column;
@@ -1471,11 +1476,21 @@ a.tasteful-press,
   padding: 18px;
   background: linear-gradient(
     180deg,
-    transparent 28%,
-    rgba(10, 10, 10, 0.72) 100%
+    transparent 34%,
+    rgba(10, 10, 10, 0.55) 68%,
+    rgba(10, 10, 10, 0.88) 100%
   );
   color: #f5f5f5;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.tasteful-shader-label {
+  width: max-content;
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(10, 10, 10, 0.88);
+  color: #f5f5f5;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .tasteful-theme[data-tasteful-hairline="true"] .tasteful-press {

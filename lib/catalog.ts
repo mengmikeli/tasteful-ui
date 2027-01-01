@@ -257,6 +257,22 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
     spotlight: true,
   },
+  {
+    slug: "textures",
+    name: "Textures",
+    navLabel: "Textures",
+    surface: "theme",
+    takeaway:
+      "A surface can carry one quiet material. Density changes the pattern itself, and the default stays the current untextured look.",
+    tags: ["surfaces"],
+    guide: "/guides/textures.md",
+    craftNotes: [
+      "Texture is opt-in. data-texture and a clipped overlay sit under the content, so the box never grows.",
+      "subtle / medium / bold snap to a 10–90 density ramp. Hatch tightens then cross-hatches; halftone dots grow; dither fills more Bayer cells.",
+      "Grain on cards, debossed grain on wells, emboss on PressSpring, brushed metal on a secondary button. Black-and-acid dither is the one loud cover.",
+    ],
+    spotlight: true,
+  },
 ]
 
 export const SPOTLIGHT_SLUGS = COMPONENTS.filter((item) => item.spotlight).map(
@@ -275,6 +291,7 @@ const REGISTRY_SLUGS = new Set([
   "drag-reorder",
   "accent-theme",
   "shader-cover",
+  "textures",
 ])
 
 export function installCommand(slug: string) {

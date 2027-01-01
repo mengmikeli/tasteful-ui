@@ -83,6 +83,10 @@ export type {
 } from "./components/liquid-selection"
 
 export { PressSpringButton, PressSpringLink } from "./components/press-spring"
+export type {
+  PressSpringButtonProps,
+  PressSpringLinkProps,
+} from "./components/press-spring"
 
 export { HeartToggle } from "./components/heart-toggle"
 export type { HeartToggleProps, HeartState } from "./components/heart-toggle"
@@ -94,7 +98,31 @@ export {
   Well,
   WellRow,
 } from "./components/surfaces"
-export type { GlassProps } from "./components/surfaces"
+export type {
+  GlassProps,
+  SurfaceCardProps,
+  WellProps,
+} from "./components/surfaces"
+
+export {
+  Texture,
+  TextureProvider,
+} from "./components/texture"
+export type {
+  TextureProps,
+  TextureProviderProps,
+} from "./components/texture"
+export type {
+  TextureName,
+  TextureIntensity,
+  TextureOwnProps,
+  TextureDensityStop,
+} from "./lib/texture"
+export {
+  TEXTURES,
+  TEXTURE_INTENSITIES,
+  TEXTURE_DENSITY_STOPS,
+} from "./lib/texture"
 
 export { GlassLensFilter, useGlassLens } from "./components/glass-lens"
 export type { GlassLensFilterProps } from "./components/glass-lens"

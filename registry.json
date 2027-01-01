@@ -168,6 +168,19 @@
       ]
     },
     {
+      "name": "textures",
+      "type": "registry:ui",
+      "title": "Surface textures",
+      "description": "Opt-in grain, dither, hatch, and other quiet surface materials with a density ramp.",
+      "dependencies": ["@tasteful-ui/react"],
+      "files": [
+        {
+          "path": "registry/tasteful/textures.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tasteful-all",
       "type": "registry:block",
       "title": "All tasteful-ui upgrades",
@@ -184,7 +197,8 @@
         "https://tasteful-ui.vercel.app/r/liquid-tabs.json",
         "https://tasteful-ui.vercel.app/r/drag-reorder.json",
         "https://tasteful-ui.vercel.app/r/accent-theme.json",
-        "https://tasteful-ui.vercel.app/r/shader-cover.json"
+        "https://tasteful-ui.vercel.app/r/shader-cover.json",
+        "https://tasteful-ui.vercel.app/r/textures.json"
       ],
       "files": [
         {

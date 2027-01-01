@@ -5,7 +5,9 @@ import * as React from "react"
 import { cn } from "../lib/cn"
 import { composeRefs } from "../lib/refs"
 import { bindPointerSheen } from "../lib/sheen"
+import { textureDataAttrs, type TextureOwnProps } from "../lib/texture"
 import { GlassLensFilter, useGlassLens } from "./glass-lens"
+import { TextureLayer, useResolvedTexture } from "./texture"
 
 const TIER_BLUR = {
   1: "var(--tasteful-glass-blur-1)",
@@ -13,23 +15,28 @@ const TIER_BLUR = {
   3: "var(--tasteful-glass-blur-3)",
 } as const
 
-export type GlassProps = React.HTMLAttributes<HTMLDivElement> & {
-  tier?: 1 | 2 | 3
-  refraction?: boolean
-  sheen?: boolean
-}
+export type GlassProps = React.HTMLAttributes<HTMLDivElement> &
+  TextureOwnProps & {
+    tier?: 1 | 2 | 3
+    refraction?: boolean
+    sheen?: boolean
+  }
 
 const Glass = React.forwardRef<HTMLDivElement, GlassProps>(function Glass(
   {
     tier = 2,
     refraction = false,
     sheen = true,
+    texture,
+    textureIntensity,
+    textureDensity,
     className,
     children,
     ...props
   },
   ref
 ) {
+  const resolved = useResolvedTexture(texture, textureIntensity, textureDensity)
   const innerRef = React.useRef<HTMLDivElement | null>(null)
   const lens = useGlassLens(
     refraction,
@@ -54,11 +61,13 @@ const Glass = React.forwardRef<HTMLDivElement, GlassProps>(function Glass(
         refraction ? (lens.active ? "true" : "fallback") : undefined
       }
       className={cn("tasteful-glass", className)}
+      {...textureDataAttrs(resolved)}
       {...props}
     >
       {lens.requested ? (
         <GlassLensFilter id={lens.filterId} scale={lens.scale} />
       ) : null}
+      <TextureLayer active={resolved.active} />
       {children}
     </div>
   )
@@ -66,20 +75,51 @@ const Glass = React.forwardRef<HTMLDivElement, GlassProps>(function Glass(
 
 const GlassSurface = Glass
 
-const SurfaceCard = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(function SurfaceCard({ className, ...props }, ref) {
-  return (
-    <div ref={ref} className={cn("tasteful-card", className)} {...props} />
-  )
-})
+export type SurfaceCardProps = React.HTMLAttributes<HTMLDivElement> &
+  TextureOwnProps
 
-const Well = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(function Well({ className, ...props }, ref) {
-  return <div ref={ref} className={cn("tasteful-well", className)} {...props} />
+const SurfaceCard = React.forwardRef<HTMLDivElement, SurfaceCardProps>(
+  function SurfaceCard(
+    { texture, textureIntensity, textureDensity, className, children, ...props },
+    ref
+  ) {
+    const resolved = useResolvedTexture(
+      texture,
+      textureIntensity,
+      textureDensity
+    )
+    return (
+      <div
+        ref={ref}
+        className={cn("tasteful-card", className)}
+        {...textureDataAttrs(resolved)}
+        {...props}
+      >
+        <TextureLayer active={resolved.active} />
+        {children}
+      </div>
+    )
+  }
+)
+
+export type WellProps = React.HTMLAttributes<HTMLDivElement> & TextureOwnProps
+
+const Well = React.forwardRef<HTMLDivElement, WellProps>(function Well(
+  { texture, textureIntensity, textureDensity, className, children, ...props },
+  ref
+) {
+  const resolved = useResolvedTexture(texture, textureIntensity, textureDensity)
+  return (
+    <div
+      ref={ref}
+      className={cn("tasteful-well", className)}
+      {...textureDataAttrs(resolved)}
+      {...props}
+    >
+      <TextureLayer active={resolved.active} />
+      {children}
+    </div>
+  )
 })
 
 const WellRow = React.forwardRef<

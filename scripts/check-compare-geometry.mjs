@@ -30,6 +30,7 @@ const SLUGS = [
   "chrome-primitives",
   "shader-cover",
   "accent-theme",
+  "textures",
 ]
 
 function chromePath() {

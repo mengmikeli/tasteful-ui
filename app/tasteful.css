@@ -349,6 +349,121 @@
   }
 }
 
+.tasteful-texture-gallery {
+  display: grid;
+  gap: 16px;
+}
+
+.tasteful-texture-spec {
+  padding: 16px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--tasteful-surface) 88%, transparent);
+  box-shadow: inset 0 0 0 1px var(--tasteful-hairline);
+}
+
+.tasteful-texture-spec-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tasteful-texture-spec-head h3 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.tasteful-texture-spec-head p {
+  margin: 6px 0 0;
+  color: var(--tasteful-text-muted);
+  font-size: 13px;
+}
+
+.tasteful-texture-spec-head span {
+  color: var(--tasteful-text-dim);
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+}
+
+.tasteful-texture-specimen {
+  min-height: 92px;
+}
+
+.tasteful-texture-spec-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+
+.tasteful-texture-spec-meta dt {
+  color: var(--tasteful-text-dim);
+  font-size: 11px;
+}
+
+.tasteful-texture-spec-meta dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+
+.tasteful-texture-ramp {
+  display: grid;
+  gap: 4px;
+}
+
+.tasteful-texture-ramp-stop {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tasteful-text) 8%, var(--tasteful-surface));
+}
+
+.tasteful-demo-stage[data-tasteful-theme="ink"]
+  .tasteful-texture-ramp-stop
+  .tasteful-texture-layer,
+.tasteful-demo-stage.tasteful-ink .tasteful-texture-ramp-stop .tasteful-texture-layer {
+  mix-blend-mode: screen;
+}
+
+.dark .tasteful-stock-card {
+  border-color: #3f3f46;
+  background: #18181b;
+  color: #fafafa;
+}
+
+.tasteful-texture-ramp-stop em {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin: 5px 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tasteful-surface) 88%, transparent);
+  font-style: normal;
+  font-size: 11px;
+  color: var(--tasteful-text);
+}
+
+@media (min-width: 800px) {
+  .tasteful-texture-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .tasteful-texture-spec-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 .tasteful-compare {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -442,6 +557,31 @@
   display: block;
   width: 1px;
   height: 32px;
+}
+
+.tasteful-compare-toolbar-reserve {
+  position: relative;
+  width: 100%;
+}
+
+.tasteful-compare-toolbar-reserve > [aria-hidden="true"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tasteful-texture-stock-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 16px;
 }
 
 .tasteful-compare-toast-slot {
