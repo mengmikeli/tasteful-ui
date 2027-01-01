@@ -26,6 +26,9 @@ import { ReorderList } from "@tasteful-ui/react/motion"
 import { ShaderCover } from "@tasteful-ui/react/shaders"
 ```
 
+Textures are opt-in on surfaces: `texture="grain"` with `textureIntensity` or `textureDensity`. Default is none.
+
+
 Dark-first ink preset:
 
 ```html

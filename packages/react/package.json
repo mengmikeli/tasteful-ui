@@ -43,7 +43,7 @@
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json && node ./scripts/copy-css.mjs && node ./scripts/banner.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run && node ./tests/texture-layout.mjs",
     "test:watch": "vitest"
   },
   "peerDependencies": {

@@ -7,6 +7,9 @@
  * reimplementation; no code copied.
  */
 
+@import "./textures-tiles.css";
+@import "./textures.css";
+
 .tasteful-root,
 .tasteful-menu,
 .tasteful-dialog,
@@ -27,7 +30,8 @@
 .tasteful-hold,
 .tasteful-stable,
 .tasteful-reorder,
-.tasteful-shader-cover {
+.tasteful-shader-cover,
+.tasteful-texture {
   font-family: var(--tasteful-font);
   box-sizing: border-box;
 }
@@ -51,7 +55,8 @@
 .tasteful-badge,
 .tasteful-hold,
 .tasteful-reorder,
-.tasteful-shader-cover {
+.tasteful-shader-cover,
+.tasteful-texture {
   color: var(--tasteful-text);
 }
 
@@ -914,7 +919,7 @@ a.tasteful-press,
   background: var(--tasteful-glass-specular);
   z-index: 0;
 }
-.tasteful-glass > *:not(.tasteful-glass-lens) {
+.tasteful-glass > *:not(.tasteful-glass-lens):not(.tasteful-texture-layer) {
   position: relative;
   z-index: 1;
 }

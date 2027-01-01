@@ -26,6 +26,7 @@ import {
   StableLabelButton,
   StatWell,
   SurfaceCard,
+  Texture,
   Toaster,
   Tooltip,
   TooltipProvider,
@@ -83,7 +84,10 @@ describe("SSR smoke", () => {
         </Glass>
         <GlassSurface tier={1}>Surface</GlassSurface>
         <GlassLensFilter id="ssr-lens" />
-        <SurfaceCard>Card</SurfaceCard>
+        <SurfaceCard texture="grain">Card</SurfaceCard>
+        <Texture texture="hatch" textureDensity={0.5}>
+          Plate
+        </Texture>
         <Well>
           <WellRow>Row</WellRow>
         </Well>

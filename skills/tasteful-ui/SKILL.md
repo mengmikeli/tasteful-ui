@@ -88,6 +88,7 @@ Ink preset: `data-tasteful-theme="ink"` or `.tasteful-ink`.
 - **ReorderList.** Ordered collections. Why: drag plus layout springs beat a pair of Up/Down buttons, and keyboard grab stays available.
 - **generateAccentTheme.** One brand color. Why: a hex is not a theme until the label, wash, and contrast are proven.
 - **ShaderCover.** One hero or cover. Why: grain or liquid metal can mark a moment; every card should stay quiet.
+- **Textures.** Opt-in surface materials. Why: grain on a card, debossed grain in a well, emboss on PressSpring, brushed metal on a secondary, black-and-acid dither only on a cover. Density changes the pattern, not just opacity. Default is none. Animated Paper stays off unless `textureAnimated` is set.
 
 ## Verify in the browser
 

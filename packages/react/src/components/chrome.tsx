@@ -3,15 +3,18 @@
 import * as React from "react"
 
 import { cn } from "../lib/cn"
+import { textureDataAttrs, type TextureOwnProps } from "../lib/texture"
+import { TextureLayer, useResolvedTexture } from "./texture"
 
 export type SearchCapsuleProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "type"
-> & {
-  label?: string
-  onClear?: () => void
-  shortcut?: string
-}
+> &
+  TextureOwnProps & {
+    label?: string
+    onClear?: () => void
+    shortcut?: string
+  }
 
 function SearchGlyph() {
   return (
@@ -40,10 +43,18 @@ const SearchCapsule = React.forwardRef<HTMLInputElement, SearchCapsuleProps>(
       onClear,
       shortcut,
       id,
+      texture,
+      textureIntensity,
+      textureDensity,
       ...props
     },
     ref
   ) {
+    const resolved = useResolvedTexture(
+      texture,
+      textureIntensity,
+      textureDensity
+    )
     const generatedId = React.useId()
     const inputId = id ?? generatedId
     const [uncontrolled, setUncontrolled] = React.useState(
@@ -56,6 +67,7 @@ const SearchCapsule = React.forwardRef<HTMLInputElement, SearchCapsuleProps>(
       <div
         className={cn("tasteful-search", className)}
         data-shortcut={showShortcut ? "true" : undefined}
+        {...textureDataAttrs(resolved)}
       >
         <label className="tasteful-sr-only" htmlFor={inputId}>
           {label}
@@ -100,18 +112,29 @@ const SearchCapsule = React.forwardRef<HTMLInputElement, SearchCapsuleProps>(
   }
 )
 
-export type StatWellProps = React.HTMLAttributes<HTMLDivElement> & {
-  stats: { label: string; value: React.ReactNode }[]
-}
+export type StatWellProps = React.HTMLAttributes<HTMLDivElement> &
+  TextureOwnProps & {
+    stats: { label: string; value: React.ReactNode }[]
+  }
 
 const StatWell = React.forwardRef<HTMLDivElement, StatWellProps>(
-  function StatWell({ stats, className, ...props }, ref) {
+  function StatWell(
+    { stats, className, texture, textureIntensity, textureDensity, ...props },
+    ref
+  ) {
+    const resolved = useResolvedTexture(
+      texture,
+      textureIntensity,
+      textureDensity
+    )
     return (
       <div
         ref={ref}
         className={cn("tasteful-stat-well", className)}
+        {...textureDataAttrs(resolved)}
         {...props}
       >
+        <TextureLayer active={resolved.active} />
         {stats.map((stat) => (
           <div key={stat.label} className="tasteful-stat">
             <span className="tasteful-stat-value">{stat.value}</span>

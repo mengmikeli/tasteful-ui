@@ -17,12 +17,13 @@
     "https://tasteful-ui.vercel.app/r/liquid-tabs.json",
     "https://tasteful-ui.vercel.app/r/drag-reorder.json",
     "https://tasteful-ui.vercel.app/r/accent-theme.json",
-    "https://tasteful-ui.vercel.app/r/shader-cover.json"
+    "https://tasteful-ui.vercel.app/r/shader-cover.json",
+    "https://tasteful-ui.vercel.app/r/textures.json"
   ],
   "files": [
     {
       "path": "registry/tasteful/tasteful-all.ts",
-      "content": "export {\n  OriginAwareMenu,\n  StableLabelButton,\n  HoldToDeleteButton,\n  AsymmetricDialog,\n  NearestCommand,\n  Toaster,\n  toast,\n  HoverCard,\n  Tooltip,\n  LiquidTabs,\n  LiquidFilterGroup,\n  LiquidFilters,\n  PressSpringButton,\n  HeartToggle,\n  Glass,\n  GlassSurface,\n  GlassLensFilter,\n  SurfaceCard,\n  Well,\n  SearchCapsule,\n} from \"@tasteful-ui/react\"\nexport { generateAccentTheme } from \"@tasteful-ui/react/theme\"\nexport { ReorderList } from \"@tasteful-ui/react/motion\"\nexport { ShaderCover } from \"@tasteful-ui/react/shaders\"\n",
+      "content": "export {\n  OriginAwareMenu,\n  StableLabelButton,\n  HoldToDeleteButton,\n  AsymmetricDialog,\n  NearestCommand,\n  Toaster,\n  toast,\n  HoverCard,\n  Tooltip,\n  LiquidTabs,\n  LiquidFilterGroup,\n  LiquidFilters,\n  PressSpringButton,\n  HeartToggle,\n  Glass,\n  GlassSurface,\n  GlassLensFilter,\n  SurfaceCard,\n  Well,\n  SearchCapsule,\n  Texture,\n  TextureProvider,\n} from \"@tasteful-ui/react\"\nexport { generateAccentTheme } from \"@tasteful-ui/react/theme\"\nexport { ReorderList } from \"@tasteful-ui/react/motion\"\nexport { ShaderCover } from \"@tasteful-ui/react/shaders\"\n",
       "type": "registry:lib"
     }
   ],
