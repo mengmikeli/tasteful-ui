@@ -29,6 +29,8 @@ function StockPress() {
 function PressSpringDemo() {
   return (
     <Phase1Workbench
+      stockHint="no press scale"
+      tastefulHint="squish, then spring past rest"
       renderTasteful={() => <TastefulPress />}
       renderStock={() => <StockPress />}
     />

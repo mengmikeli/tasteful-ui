@@ -15,15 +15,20 @@ function HoldDeleteDemo() {
   return (
     <>
       <CompareGrid>
-        <Panel label="Stock" hint="one click deletes immediately">
-          <div className="flex flex-1 flex-col justify-center gap-3">
-            <p className="text-sm text-muted-foreground">
+        <Panel
+          label="Stock"
+          hint="one click deletes immediately"
+          align="center"
+        >
+          <div className="tasteful-compare-stack">
+            <p className="tasteful-compare-copy">
               {stockDeleted
                 ? "Project deleted."
                 : "This removes the project and its history."}
             </p>
             <Button
               variant="destructive"
+              className="w-full"
               onClick={() => setStockDeleted(true)}
               disabled={stockDeleted}
             >
@@ -32,15 +37,20 @@ function HoldDeleteDemo() {
             <Button
               variant="outline"
               size="sm"
+              className="h-8 w-full"
               onClick={() => setStockDeleted(false)}
             >
               Reset
             </Button>
           </div>
         </Panel>
-        <Panel label="Tasteful" hint="hold ~1s, drain if released early">
-          <div className="flex flex-1 flex-col justify-center gap-3">
-            <p className="text-sm text-muted-foreground">
+        <Panel
+          label="Tasteful"
+          hint="hold ~1s, drain if released early"
+          align="center"
+        >
+          <div className="tasteful-compare-stack">
+            <p className="tasteful-compare-copy">
               Hold until the fill completes. Release early and nothing happens.
             </p>
             <HoldToDeleteButton

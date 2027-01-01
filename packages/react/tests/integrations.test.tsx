@@ -55,4 +55,27 @@ describe("ShaderCover", () => {
     )
     stage.remove()
   })
+
+  it("stays on the still fallback when WebGL2 is unavailable", async () => {
+    const getContext = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = () => null
+    const errors: unknown[] = []
+    const onError = (event: ErrorEvent) => {
+      errors.push(event.error ?? event.message)
+    }
+    window.addEventListener("error", onError)
+    try {
+      render(<ShaderCover>Specimen</ShaderCover>)
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      expect(document.querySelector(".tasteful-shader-cover")).toHaveAttribute(
+        "data-live",
+        "false"
+      )
+      expect(document.querySelector(".tasteful-shader-canvas")).toBeNull()
+      expect(errors).toEqual([])
+    } finally {
+      HTMLCanvasElement.prototype.getContext = getContext
+      window.removeEventListener("error", onError)
+    }
+  })
 })

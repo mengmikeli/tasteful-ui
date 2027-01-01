@@ -2,23 +2,24 @@
 
 import * as React from "react"
 
-import {
-  DemoStages,
-  type DemoBackdrop,
-} from "@/components/showcase/demo-stage"
+import { CompareGrid, Panel } from "@/components/showcase/demo-section"
+import { DemoStages, type DemoBackdrop } from "@/components/showcase/demo-stage"
 
 function Phase1Workbench({
   renderTasteful,
   renderStock,
   refractionToggle = false,
   backdrop = "clean",
+  stockHint = "stock controls, no craft layer",
+  tastefulHint = "same task, taste layer on",
 }: {
   renderTasteful: (opts: { refraction: boolean }) => React.ReactNode
   renderStock: () => React.ReactNode
   refractionToggle?: boolean
   backdrop?: DemoBackdrop
+  stockHint?: string
+  tastefulHint?: string
 }) {
-  const [mode, setMode] = React.useState<"tasteful" | "stock">("tasteful")
   const [reducedMotion, setReducedMotion] = React.useState(false)
   const [reducedTransparency, setReducedTransparency] = React.useState(false)
   const [refraction, setRefraction] = React.useState(false)
@@ -26,37 +27,7 @@ function Phase1Workbench({
   return (
     <div>
       <div className="tasteful-phase1-toolbar">
-        <div
-          className="tasteful-phase1-toggle"
-          role="group"
-          aria-label="Stock versus Tasteful"
-        >
-          <button
-            type="button"
-            aria-pressed={mode === "tasteful"}
-            onClick={() => setMode("tasteful")}
-          >
-            Tasteful
-          </button>
-          <button
-            type="button"
-            aria-pressed={mode === "stock"}
-            onClick={() => setMode("stock")}
-          >
-            Stock
-          </button>
-        </div>
         <div className="tasteful-phase1-flags">
-          {refractionToggle && mode === "tasteful" ? (
-            <button
-              type="button"
-              className="tasteful-phase1-flag"
-              aria-pressed={refraction}
-              onClick={() => setRefraction((value) => !value)}
-            >
-              Optical refraction
-            </button>
-          ) : null}
           <button
             type="button"
             className="tasteful-phase1-flag"
@@ -75,14 +46,50 @@ function Phase1Workbench({
           </button>
         </div>
       </div>
-      <DemoStages
-        backdrop={backdrop}
-        reducedMotion={reducedMotion}
-        reducedTransparency={reducedTransparency}
-        render={() =>
-          mode === "stock" ? renderStock() : renderTasteful({ refraction })
-        }
-      />
+      <CompareGrid>
+        <Panel
+          label="Stock"
+          hint={stockHint}
+          toolbar={
+            refractionToggle ? (
+              <span
+                className="tasteful-compare-toolbar-slot"
+                aria-hidden="true"
+              />
+            ) : undefined
+          }
+        >
+          <DemoStages
+            backdrop={backdrop}
+            reducedMotion={reducedMotion}
+            reducedTransparency={reducedTransparency}
+            render={renderStock}
+          />
+        </Panel>
+        <Panel
+          label="Tasteful"
+          hint={tastefulHint}
+          toolbar={
+            refractionToggle ? (
+              <button
+                type="button"
+                className="tasteful-phase1-flag"
+                aria-pressed={refraction}
+                onClick={() => setRefraction((value) => !value)}
+              >
+                Optical refraction
+              </button>
+            ) : undefined
+          }
+        >
+          <DemoStages
+            backdrop={backdrop}
+            reducedMotion={reducedMotion}
+            reducedTransparency={reducedTransparency}
+            render={() => renderTasteful({ refraction })}
+          />
+        </Panel>
+      </CompareGrid>
     </div>
   )
 }

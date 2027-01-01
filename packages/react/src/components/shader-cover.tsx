@@ -23,6 +23,16 @@ type ShaderMods = {
   LiquidMetal: React.ComponentType<Record<string, unknown>>
 }
 
+function supportsShaderWebGL() {
+  if (typeof document === "undefined") return false
+  try {
+    const canvas = document.createElement("canvas")
+    return Boolean(canvas.getContext("webgl2"))
+  } catch {
+    return false
+  }
+}
+
 function ShaderCover({
   variant = "grain",
   accent = "#c8f542",
@@ -44,6 +54,10 @@ function ShaderCover({
 
   React.useEffect(() => {
     if (reduce) return
+    // Paper Shaders mounts WebGL2 in an effect and throws if the context is
+    // missing. Probe first so the still wash stays up and the error never
+    // reaches the Next.js overlay.
+    if (!supportsShaderWebGL()) return
     let cancelled = false
     import("@paper-design/shaders-react")
       .then((mod) => {
