@@ -26,12 +26,4 @@ export default defineConfig({
     "motion/react",
     "@paper-design/shaders-react",
   ],
-  banner: {
-    js: '"use client";',
-  },
-  esbuildOptions(options) {
-    options.banner = {
-      js: '"use client";',
-    }
-  },
 })

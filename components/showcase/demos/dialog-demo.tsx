@@ -76,13 +76,13 @@ function DialogDemo() {
         <label htmlFor="slow-mo">0.5× slow motion</label>
       </div>
       <CompareGrid>
-        <Panel label="Stock" hint="250ms in and out">
-          <div className="flex flex-1 items-center justify-center">
+        <Panel label="Stock" hint="250ms in and out" align="center">
+          <div className="flex items-center justify-center">
             <StockDialog slow={slow} />
           </div>
         </Panel>
-        <Panel label="Tasteful" hint="250ms enter, 150ms exit">
-          <div className="flex flex-1 items-center justify-center">
+        <Panel label="Tasteful" hint="250ms enter, 150ms exit" align="center">
+          <div className="flex items-center justify-center">
             <TastefulDialog />
           </div>
         </Panel>

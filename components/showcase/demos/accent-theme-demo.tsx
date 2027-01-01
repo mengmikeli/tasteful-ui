@@ -4,7 +4,11 @@ import * as React from "react"
 import { useTheme } from "next-themes"
 
 import { AgentInspector } from "@/components/showcase/agent-inspector"
-import { CompareGrid, Panel } from "@/components/showcase/demo-section"
+import {
+  CompareGrid,
+  CompareNote,
+  Panel,
+} from "@/components/showcase/demo-section"
 import {
   applyAccentTheme,
   contrastRatio,
@@ -13,11 +17,34 @@ import {
 
 const PRESETS = ["#c8f542", "#7c3aed", "#e11d48", "#0ea5e9"]
 
+function accentNote(theme: ReturnType<typeof generateAccentTheme>) {
+  if (theme.adjusted) {
+    return "The raw accent could not carry a readable label, so the fill moved until contrast passed."
+  }
+  if (theme.hairline) {
+    return `${theme.accent} stays as picked. The label uses the higher-contrast type color, and a hairline keeps the pale fill visible on the page.`
+  }
+  return "Label color is chosen from measured contrast, not assumed white."
+}
+
+function useMounted() {
+  return React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  )
+}
+
 function AccentThemeDemo() {
   const [accent, setAccent] = React.useState("#c8f542")
   const tastefulRef = React.useRef<HTMLDivElement>(null)
   const { resolvedTheme } = useTheme()
-  const mode = resolvedTheme === "dark" ? "dark" : "light"
+  const mounted = useMounted()
+
+  // Server HTML and the hydration render must match. next-themes only knows
+  // the resolved theme in the browser, so contrast copy stays on the light
+  // tokens until the client snapshot is available.
+  const mode = mounted && resolvedTheme === "dark" ? "dark" : "light"
   const theme = generateAccentTheme(accent, mode)
   const stockContrast = Math.round(contrastRatio("#ffffff", accent) * 100) / 100
 
@@ -53,7 +80,7 @@ function AccentThemeDemo() {
       </div>
       <CompareGrid>
         <Panel label="Stock" hint="raw hex, white label">
-          <div className="flex min-h-44 flex-col justify-center gap-4">
+          <div className="tasteful-compare-stack min-h-56">
             <button
               type="button"
               className="h-8 w-max rounded-lg px-3 text-sm text-white"
@@ -71,7 +98,7 @@ function AccentThemeDemo() {
           <div
             ref={tastefulRef}
             data-tasteful-theme={mode === "dark" ? "ink" : "studio"}
-            className="tasteful-theme flex min-h-44 flex-col justify-center gap-4"
+            className="tasteful-theme tasteful-compare-stack min-h-56"
           >
             <button type="button" className="tasteful-press">
               Save changes
@@ -83,21 +110,15 @@ function AccentThemeDemo() {
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-muted-foreground">
-              {theme.adjusted
-                ? "The raw accent could not carry a readable label, so the fill moved until contrast passed."
-                : theme.hairline
-                  ? "The lime stays lime. Dark type carries the label, and a hairline keeps the pale fill visible on the page."
-                  : "Label color is chosen from measured contrast, not assumed white."}
-            </p>
+            <p className="text-xs text-muted-foreground">{accentNote(theme)}</p>
           </div>
         </Panel>
       </CompareGrid>
-      <p className="mt-3 text-xs text-muted-foreground">
+      <CompareNote>
         Label contrast on the generated fill: {theme.checks[0]?.ratio}:1. Fill:{" "}
         {theme.accent}. Stock keeps the picker hex and white text even when that
         pair is unreadable.
-      </p>
+      </CompareNote>
       <AgentInspector
         craftState={{
           accent,

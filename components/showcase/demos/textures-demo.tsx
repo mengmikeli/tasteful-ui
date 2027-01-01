@@ -13,7 +13,11 @@ import {
 import { ShaderCover } from "@tasteful-ui/react/shaders"
 
 import { AgentInspector } from "@/components/showcase/agent-inspector"
-import { CompareGrid, Panel } from "@/components/showcase/demo-section"
+import {
+  CompareGrid,
+  CompareNote,
+  Panel,
+} from "@/components/showcase/demo-section"
 import { DemoStages } from "@/components/showcase/demo-stage"
 
 const SPECS: {
@@ -194,66 +198,68 @@ function TexturesDemo() {
   const [intensity, setIntensity] =
     React.useState<TextureIntensity>("bold")
   const [isolated, setIsolated] = React.useState(true)
-  const [stock, setStock] = React.useState(false)
   const [animated, setAnimated] = React.useState(false)
+
+  const tastefulToolbar = (
+    <>
+      <div className="tasteful-phase1-flags" role="group" aria-label="Texture">
+        {SPECS.map((spec) => (
+          <button
+            key={spec.texture}
+            type="button"
+            className="tasteful-phase1-flag"
+            aria-pressed={texture === spec.texture}
+            onClick={() => setTexture(spec.texture)}
+          >
+            {spec.name}
+          </button>
+        ))}
+      </div>
+      <div className="tasteful-phase1-flags">
+        {(["subtle", "medium", "bold"] as const).map((value) => (
+          <button
+            key={value}
+            type="button"
+            className="tasteful-phase1-flag"
+            aria-pressed={intensity === value}
+            onClick={() => setIntensity(value)}
+          >
+            {value}
+          </button>
+        ))}
+        <button
+          type="button"
+          className="tasteful-phase1-flag"
+          aria-pressed={isolated}
+          onClick={() => setIsolated((value) => !value)}
+        >
+          Texture isolation
+        </button>
+        <button
+          type="button"
+          className="tasteful-phase1-flag"
+          aria-pressed={animated}
+          onClick={() => setAnimated((value) => !value)}
+        >
+          Animate cover
+        </button>
+      </div>
+    </>
+  )
 
   return (
     <>
-      <div className="tasteful-phase1-toolbar">
-        <div className="tasteful-phase1-flags" role="group" aria-label="Texture">
-          {SPECS.map((spec) => (
-            <button
-              key={spec.texture}
-              type="button"
-              className="tasteful-phase1-flag"
-              aria-pressed={texture === spec.texture}
-              onClick={() => setTexture(spec.texture)}
-            >
-              {spec.name}
-            </button>
-          ))}
-        </div>
-        <div className="tasteful-phase1-flags">
-          {(["subtle", "medium", "bold"] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              className="tasteful-phase1-flag"
-              aria-pressed={intensity === value}
-              onClick={() => setIntensity(value)}
-            >
-              {value}
-            </button>
-          ))}
-          <button
-            type="button"
-            className="tasteful-phase1-flag"
-            aria-pressed={isolated}
-            onClick={() => setIsolated((value) => !value)}
-          >
-            Texture isolation
-          </button>
-          <button
-            type="button"
-            className="tasteful-phase1-flag"
-            aria-pressed={stock}
-            onClick={() => setStock((value) => !value)}
-          >
-            {stock ? "Stock" : "Tasteful"}
-          </button>
-          <button
-            type="button"
-            className="tasteful-phase1-flag"
-            aria-pressed={animated}
-            onClick={() => setAnimated((value) => !value)}
-          >
-            Animate cover
-          </button>
-        </div>
-      </div>
-
       <CompareGrid>
-        <Panel label="Stock" hint="flat shadcn card, no material">
+        <Panel
+          label="Stock"
+          hint="flat shadcn card, no material"
+          toolbar={
+            <span
+              className="tasteful-compare-toolbar-slot"
+              aria-hidden="true"
+            />
+          }
+        >
           <div className="tasteful-stock-card">
             <p className="text-sm font-medium">Specimen plate</p>
             <p className="mt-1 text-sm opacity-70">
@@ -268,26 +274,20 @@ function TexturesDemo() {
               ? "texture on, same box as the quiet card"
               : "Tasteful with texture off"
           }
+          toolbar={tastefulToolbar}
         >
-          {stock ? (
-            <div className="tasteful-stock-card">
-              <p className="text-sm font-medium">Specimen plate</p>
-              <p className="mt-1 text-sm opacity-70">Stock stays stock.</p>
-            </div>
-          ) : (
-            <SurfaceCard
-              texture={isolated ? texture : "none"}
-              textureIntensity={intensity}
+          <SurfaceCard
+            texture={isolated ? texture : "none"}
+            textureIntensity={intensity}
+          >
+            <p className="text-sm font-medium">Specimen plate</p>
+            <p
+              className="mt-1 text-sm"
+              style={{ color: "var(--tasteful-text-muted)" }}
             >
-              <p className="text-sm font-medium">Specimen plate</p>
-              <p
-                className="mt-1 text-sm"
-                style={{ color: "var(--tasteful-text-muted)" }}
-              >
-                Tasteful keeps the same card. Texture sits underneath.
-              </p>
-            </SurfaceCard>
-          )}
+              Tasteful keeps the same card. Texture sits underneath.
+            </p>
+          </SurfaceCard>
         </Panel>
       </CompareGrid>
 
@@ -373,11 +373,11 @@ function TexturesDemo() {
         />
       </section>
 
-      <p className="mt-4 text-xs text-muted-foreground">
+      <CompareNote>
         Isolation turns Tasteful texture off without changing Stock. Density
         changes the pattern: hatch tightens, halftone dots grow, dither fills
         more cells. Paper loads only when Animate cover is on.
-      </p>
+      </CompareNote>
       <AgentInspector
         craftState={{ texture, intensity, isolated, stock, animated }}
       />

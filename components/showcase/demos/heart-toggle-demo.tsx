@@ -38,7 +38,10 @@ function TastefulHeart() {
       >
         Fail the next action
       </PressSpringButton>
-      <p className="text-sm" style={{ color: "var(--tasteful-text-dim)" }}>
+      <p
+        className="min-h-10 text-sm"
+        style={{ color: "var(--tasteful-text-dim)" }}
+      >
         Tap to like. Hold or Shift+Click to adopt.
       </p>
     </div>
@@ -57,7 +60,11 @@ function StockHeart() {
       >
         {liked ? "Liked" : "Like"}
       </button>
-      <p className="text-sm" style={{ color: "var(--tasteful-text-dim)" }}>
+      <span className="tasteful-compare-toast-slot" aria-hidden="true" />
+      <p
+        className="min-h-10 text-sm"
+        style={{ color: "var(--tasteful-text-dim)" }}
+      >
         Instant two-state toggle. No hold-to-adopt, no rollback.
       </p>
     </div>
@@ -68,6 +75,8 @@ function HeartToggleDemo() {
   return (
     <>
       <Phase1Workbench
+        stockHint="instant two-state toggle"
+        tastefulHint="like, hold to adopt, rollback"
         renderTasteful={() => <TastefulHeart />}
         renderStock={() => <StockHeart />}
       />
