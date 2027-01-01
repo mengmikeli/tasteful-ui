@@ -192,7 +192,7 @@ function SpecCard({
 function TexturesDemo() {
   const [texture, setTexture] = React.useState<TextureName>("grain")
   const [intensity, setIntensity] =
-    React.useState<TextureIntensity>("medium")
+    React.useState<TextureIntensity>("bold")
   const [isolated, setIsolated] = React.useState(true)
   const [stock, setStock] = React.useState(false)
   const [animated, setAnimated] = React.useState(false)
@@ -346,10 +346,12 @@ function TexturesDemo() {
                   textureAnimated
                   accent="#c8f542"
                 >
-                  <p className="font-mono text-[11px] tracking-[0.14em] uppercase">
-                    Cover 01
-                  </p>
-                  <p className="mt-1 text-sm font-medium">Acid dither.</p>
+                  <div className="tasteful-shader-label">
+                    <p className="font-mono text-[11px] tracking-[0.14em] uppercase">
+                      Cover 01
+                    </p>
+                    <p className="mt-1 text-sm font-medium">Acid dither.</p>
+                  </div>
                 </ShaderCover>
               ) : (
                 <ShaderCover
@@ -358,10 +360,12 @@ function TexturesDemo() {
                   textureAnimated={false}
                   accent="#c8f542"
                 >
-                  <p className="font-mono text-[11px] tracking-[0.14em] uppercase">
-                    Cover 01
-                  </p>
-                  <p className="mt-1 text-sm font-medium">Acid dither.</p>
+                  <div className="tasteful-shader-label">
+                    <p className="font-mono text-[11px] tracking-[0.14em] uppercase">
+                      Cover 01
+                    </p>
+                    <p className="mt-1 text-sm font-medium">Acid dither.</p>
+                  </div>
                 </ShaderCover>
               )}
             </div>

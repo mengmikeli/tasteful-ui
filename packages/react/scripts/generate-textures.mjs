@@ -41,7 +41,7 @@ function mulberry32(seed) {
 }
 
 function grainSvg(seed) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><filter id="g" x="0" y="0" width="128" height="128" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" seed="${seed}" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="saturate" values="0"/></filter><rect width="128" height="128" filter="url(#g)"/></svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><filter id="g" x="0" y="0" width="128" height="128" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="${seed}" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g0"/><feComponentTransfer in="g0"><feFuncR type="linear" slope="1.85" intercept="-0.38"/><feFuncG type="linear" slope="1.85" intercept="-0.38"/><feFuncB type="linear" slope="1.85" intercept="-0.38"/></feComponentTransfer></filter><rect width="128" height="128" filter="url(#g)"/></svg>`
 }
 
 function metalSvg(seed) {
