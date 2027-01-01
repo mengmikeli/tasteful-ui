@@ -39,7 +39,11 @@ function LabelSwapDemo() {
   return (
     <>
       <CompareGrid>
-        <Panel label="Stock" hint="width follows the current label">
+        <Panel
+          label="Stock"
+          hint="width follows the current label"
+          align="center"
+        >
           <Toolbar>
             <Button
               onClick={() => setStock((value) => (value + 1) % LABELS.length)}
@@ -48,7 +52,11 @@ function LabelSwapDemo() {
             </Button>
           </Toolbar>
         </Panel>
-        <Panel label="Tasteful" hint="all labels share one grid cell">
+        <Panel
+          label="Tasteful"
+          hint="all labels share one grid cell"
+          align="center"
+        >
           <Toolbar shape="pill">
             <StableLabelButton
               labels={LABELS}

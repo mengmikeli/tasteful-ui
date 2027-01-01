@@ -3,7 +3,11 @@
 import * as React from "react"
 
 import { AgentInspector } from "@/components/showcase/agent-inspector"
-import { CompareGrid, Panel } from "@/components/showcase/demo-section"
+import {
+  CompareGrid,
+  CompareNote,
+  Panel,
+} from "@/components/showcase/demo-section"
 import { Button } from "@/components/ui/button"
 import { ReorderList, type ReorderListItem } from "@tasteful-ui/react/motion"
 
@@ -31,6 +35,9 @@ function DragReorderDemo() {
     <>
       <CompareGrid>
         <Panel label="Stock" hint="nudge with buttons only">
+          <p className="tasteful-compare-lead">
+            Use Up or Down to move a row one step.
+          </p>
           <ol className="flex flex-col gap-2">
             {stock.map((item, index) => (
               <li
@@ -66,10 +73,10 @@ function DragReorderDemo() {
           <ReorderList items={tasteful} onReorder={setTasteful} />
         </Panel>
       </CompareGrid>
-      <p className="mt-3 text-xs text-muted-foreground">
+      <CompareNote>
         Stock can only step one place at a time. Tasteful follows the pointer,
         springs neighbours into the gap, and still works from the keyboard.
-      </p>
+      </CompareNote>
       <AgentInspector
         craftState={{
           stock: stock.map((item) => item.id).join(","),

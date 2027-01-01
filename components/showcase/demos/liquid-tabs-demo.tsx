@@ -41,7 +41,10 @@ function TastefulLiquid({ refraction }: { refraction: boolean }) {
           </LiquidTab>
         ))}
       </LiquidTabs>
-      <p className="text-sm" style={{ color: "var(--tasteful-text-muted)" }}>
+      <p
+        className="min-h-10 text-sm"
+        style={{ color: "var(--tasteful-text-muted)" }}
+      >
         Active tab: {tab}. Use Left / Right / Home / End.
       </p>
       <LiquidFilterGroup
@@ -112,7 +115,10 @@ function StockLiquid() {
           </button>
         ))}
       </div>
-      <p className="text-sm" style={{ color: "var(--tasteful-text-muted)" }}>
+      <p
+        className="min-h-10 text-sm"
+        style={{ color: "var(--tasteful-text-muted)" }}
+      >
         Active tab: {tab}. Instant switch, no spring pill.
       </p>
       <div className="tasteful-stock-filters" role="group" aria-label="Section">
@@ -135,6 +141,8 @@ function LiquidTabsDemo() {
   return (
     <Phase1Workbench
       refractionToggle
+      stockHint="instant switch, square track"
+      tastefulHint="spring pill, stretch then squash"
       renderTasteful={({ refraction }) => (
         <TastefulLiquid refraction={refraction} />
       )}

@@ -4,7 +4,11 @@ import * as React from "react"
 import { useTheme } from "next-themes"
 
 import { AgentInspector } from "@/components/showcase/agent-inspector"
-import { CompareGrid, Panel } from "@/components/showcase/demo-section"
+import {
+  CompareGrid,
+  CompareNote,
+  Panel,
+} from "@/components/showcase/demo-section"
 import {
   applyAccentTheme,
   contrastRatio,
@@ -76,7 +80,7 @@ function AccentThemeDemo() {
       </div>
       <CompareGrid>
         <Panel label="Stock" hint="raw hex, white label">
-          <div className="flex min-h-44 flex-col justify-center gap-4">
+          <div className="tasteful-compare-stack min-h-56">
             <button
               type="button"
               className="h-8 w-max rounded-lg px-3 text-sm text-white"
@@ -94,7 +98,7 @@ function AccentThemeDemo() {
           <div
             ref={tastefulRef}
             data-tasteful-theme={mode === "dark" ? "ink" : "studio"}
-            className="tasteful-theme flex min-h-44 flex-col justify-center gap-4"
+            className="tasteful-theme tasteful-compare-stack min-h-56"
           >
             <button type="button" className="tasteful-press">
               Save changes
@@ -110,11 +114,11 @@ function AccentThemeDemo() {
           </div>
         </Panel>
       </CompareGrid>
-      <p className="mt-3 text-xs text-muted-foreground">
+      <CompareNote>
         Label contrast on the generated fill: {theme.checks[0]?.ratio}:1. Fill:{" "}
         {theme.accent}. Stock keeps the picker hex and white text even when that
         pair is unreadable.
-      </p>
+      </CompareNote>
       <AgentInspector
         craftState={{
           accent,

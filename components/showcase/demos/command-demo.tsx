@@ -3,7 +3,11 @@
 import * as React from "react"
 
 import { AgentInspector } from "@/components/showcase/agent-inspector"
-import { CompareGrid, Panel } from "@/components/showcase/demo-section"
+import {
+  CompareGrid,
+  CompareNote,
+  Panel,
+} from "@/components/showcase/demo-section"
 import {
   Command,
   CommandEmpty,
@@ -64,7 +68,10 @@ function StockCommandList() {
   }, [])
 
   return (
-    <div ref={rootRef} className="overflow-hidden rounded-xl border">
+    <div
+      ref={rootRef}
+      className="flex h-[272px] flex-col overflow-hidden rounded-xl border"
+    >
       <Command
         aria-label="Stock commands"
         onKeyDown={(event) => {
@@ -74,7 +81,7 @@ function StockCommandList() {
         }}
       >
         <CommandInput placeholder="Type a command or search..." />
-        <CommandList className="max-h-64">
+        <CommandList className="h-[230px] max-h-[230px]">
           {COMMAND_ITEMS.map((item) => (
             <CommandItem key={item.name} value={item.name}>
               <span>{item.name}</span>
@@ -90,9 +97,13 @@ function StockCommandList() {
 
 function TastefulCommandList() {
   return (
-    <NearestCommand mode="nearest" label="Tasteful commands">
+    <NearestCommand
+      mode="nearest"
+      label="Tasteful commands"
+      className="flex h-[272px] flex-col"
+    >
       <NearestCommand.Input />
-      <NearestCommand.List>
+      <NearestCommand.List className="h-[230px] max-h-[230px]">
         {COMMAND_ITEMS.map((item) => (
           <NearestCommand.Item key={item.name} value={item.name}>
             <span>{item.name}</span>
@@ -120,10 +131,10 @@ function CommandDemo() {
           <TastefulCommandList />
         </Panel>
       </CompareGrid>
-      <p className="mt-3 text-xs text-muted-foreground">
+      <CompareNote>
         Focus a list, then use Arrow Up / Arrow Down. Tasteful scrolling uses
         createTypeahead from @ui-sdk/core.
-      </p>
+      </CompareNote>
       <AgentInspector
         craftState={{ scroll: { stock: "start", tasteful: "nearest" } }}
       />

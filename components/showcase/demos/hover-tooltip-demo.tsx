@@ -8,7 +8,11 @@ import {
 } from "lucide-react"
 
 import { AgentInspector } from "@/components/showcase/agent-inspector"
-import { CompareGrid, Panel } from "@/components/showcase/demo-section"
+import {
+  CompareGrid,
+  CompareNote,
+  Panel,
+} from "@/components/showcase/demo-section"
 import { Button } from "@/components/ui/button"
 import {
   HoverCard as StockHoverCard,
@@ -77,8 +81,12 @@ function HoverTooltipDemo() {
   return (
     <>
       <CompareGrid>
-        <Panel label="Stock" hint="gap drops hover, every tip waits">
-          <div className="flex flex-1 flex-col items-start justify-center gap-8">
+        <Panel
+          label="Stock"
+          hint="gap drops hover, every tip waits"
+          align="center"
+        >
+          <div className="flex flex-col items-start justify-center gap-8">
             <StockHoverCard>
               <StockHoverCardTrigger href="#preview">
                 @hollis
@@ -93,8 +101,12 @@ function HoverTooltipDemo() {
             <StockToolbar />
           </div>
         </Panel>
-        <Panel label="Tasteful" hint="safe bridge, first delay only">
-          <div className="flex flex-1 flex-col items-start justify-center gap-8">
+        <Panel
+          label="Tasteful"
+          hint="safe bridge, first delay only"
+          align="center"
+        >
+          <div className="flex flex-col items-start justify-center gap-8">
             <HoverCard safeBridge>
               <HoverCard.Trigger href="#preview">@hollis</HoverCard.Trigger>
               <HoverCard.Content>
@@ -108,11 +120,11 @@ function HoverTooltipDemo() {
           </div>
         </Panel>
       </CompareGrid>
-      <p className="mt-3 text-xs text-muted-foreground">
+      <CompareNote>
         ui-sdk tooltips already hand off instantly after the first open. The
         stock toolbar uses a custom delay on every button so the difference is
         visible.
-      </p>
+      </CompareNote>
       <AgentInspector
         craftState={{
           hoverCard: "safe-bridge",

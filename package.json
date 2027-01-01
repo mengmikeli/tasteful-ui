@@ -14,6 +14,7 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit && npm run typecheck --workspace=@tasteful-ui/react",
     "test": "npm run test --workspace=@tasteful-ui/react",
+    "test:geometry": "node scripts/check-compare-geometry.mjs",
     "registry:build": "shadcn build registry.json --output public/r"
   },
   "dependencies": {
@@ -43,6 +44,7 @@
     "eslint-config-next": "16.5.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "puppeteer-core": "^26.3.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

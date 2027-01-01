@@ -125,17 +125,19 @@ function PopoverDemo() {
   return (
     <>
       <CompareGrid>
-        <Panel label="Stock" hint="origin stays top right">
+        <Panel
+          label="Stock"
+          hint="origin stays top right"
+          footnote={`origin: ${stockOrigin}`}
+        >
           <MenuList mode="stock" onOrigin={setStockOrigin} />
-          <p className="mt-3 text-xs text-muted-foreground">
-            origin: {stockOrigin}
-          </p>
         </Panel>
-        <Panel label="Tasteful" hint="origin follows the landed box">
+        <Panel
+          label="Tasteful"
+          hint="origin follows the landed box"
+          footnote={`origin: ${tastefulOrigin}`}
+        >
           <MenuList mode="tasteful" onOrigin={setTastefulOrigin} />
-          <p className="mt-3 text-xs text-muted-foreground">
-            origin: {tastefulOrigin}
-          </p>
         </Panel>
       </CompareGrid>
       <AgentInspector

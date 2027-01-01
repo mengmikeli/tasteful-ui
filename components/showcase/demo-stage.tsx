@@ -13,8 +13,8 @@ function EditorialCanvas() {
       <p className="tasteful-demo-stage-kicker">Specimen 18 / 24</p>
       <p className="tasteful-demo-stage-display">Quiet surfaces, earned.</p>
       <p className="tasteful-demo-stage-copy">
-        Hairline rims and frost should sample real type and rules — not a
-        wash of colored blur.
+        Hairline rims and frost should sample real type and rules — not a wash
+        of colored blur.
       </p>
     </div>
   )
@@ -72,7 +72,7 @@ function DemoStages({
   reducedTransparency?: boolean
 }) {
   return (
-    <div className={cn("grid gap-4", className)}>
+    <div className={cn("grid w-full gap-4", className)}>
       <DemoStage
         theme="ink"
         backdrop={backdrop}
