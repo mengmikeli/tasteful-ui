@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit && npm run typecheck --workspace=@tasteful-ui/react",
     "test": "npm run test --workspace=@tasteful-ui/react",
     "test:geometry": "node scripts/check-compare-geometry.mjs",
+    "test:shape": "node scripts/check-texture-shape.mjs",
     "registry:build": "shadcn build registry.json --output public/r"
   },
   "dependencies": {

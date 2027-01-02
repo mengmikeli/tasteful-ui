@@ -39,33 +39,55 @@
   --tasteful-texture-density: 0.3;
 }
 
+/*
+ * Shape contract.
+ * The texture fills the host border box. Absolute inset is the padding box,
+ * so the layer is pulled out by the host border widths. Those widths default
+ * to 0 because hairlines are box-shadows; a bordered host can set the four
+ * --tasteful-texture-border-* variables. Radius and corner-shape come from
+ * the host. The host clips, so a press scale moves the texture with it.
+ * Search is a void input: the texture is a background clipped to its border box.
+ */
 .tasteful-texture,
 .tasteful-card[data-texture],
 .tasteful-well[data-texture],
 .tasteful-stat-well[data-texture],
 .tasteful-glass[data-texture],
 .tasteful-press[data-texture],
-.tasteful-search[data-texture],
-.tasteful-shader-cover[data-texture] {
+.tasteful-shader-cover[data-texture],
+.tasteful-texture-ramp-stop[data-texture] {
+  --tasteful-texture-border-top: 0px;
+  --tasteful-texture-border-right: 0px;
+  --tasteful-texture-border-bottom: 0px;
+  --tasteful-texture-border-left: 0px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.tasteful-search[data-texture] {
   position: relative;
   isolation: isolate;
 }
 
 .tasteful-texture-layer,
-.tasteful-press[data-texture]:not([data-texture="none"])::before,
-.tasteful-search[data-texture]:not([data-texture="none"])
-  .tasteful-search-input {
+.tasteful-press[data-texture]::before {
   pointer-events: none;
 }
 
 .tasteful-texture-layer,
-.tasteful-press[data-texture]:not([data-texture="none"])::before {
+.tasteful-press[data-texture]::before {
   content: "";
   position: absolute;
-  inset: 0;
+  box-sizing: border-box;
+  top: calc(-1 * var(--tasteful-texture-border-top));
+  right: calc(-1 * var(--tasteful-texture-border-right));
+  bottom: calc(-1 * var(--tasteful-texture-border-bottom));
+  left: calc(-1 * var(--tasteful-texture-border-left));
   z-index: 0;
   border-radius: inherit;
-  overflow: hidden;
+  corner-shape: inherit;
+  overflow: clip;
   background-image: var(--tasteful-texture-image);
   background-size: var(--tasteful-texture-size);
   background-repeat: repeat;
@@ -74,7 +96,7 @@
   mix-blend-mode: var(--tasteful-texture-blend);
 }
 
-.tasteful-press[data-texture]:not([data-texture="none"])::before {
+.tasteful-press[data-texture]::before {
   z-index: -1;
 }
 
@@ -538,13 +560,14 @@ a.tasteful-press[data-texture="metal"] {
     inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
-.tasteful-search[data-texture]:not([data-texture="none"])
-  .tasteful-search-input {
+.tasteful-search[data-texture] .tasteful-search-input {
   background-image: var(--tasteful-texture-image);
   background-size: var(--tasteful-texture-size);
   background-repeat: repeat;
   background-blend-mode: var(--tasteful-texture-blend);
   background-color: var(--tasteful-search-bg);
+  background-clip: border-box;
+  background-origin: border-box;
 }
 
 .tasteful-press[data-texture]:focus-visible,
@@ -631,6 +654,9 @@ a.tasteful-press[data-texture]:focus-visible {
   .tasteful-texture-layer,
   .tasteful-press[data-texture]::before {
     opacity: 0 !important;
+  }
+  .tasteful-search[data-texture] .tasteful-search-input {
+    background-image: none !important;
   }
 }
 
