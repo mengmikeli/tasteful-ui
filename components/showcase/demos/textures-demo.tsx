@@ -2,9 +2,13 @@
 
 import * as React from "react"
 import {
+  Glass,
   PressSpringButton,
+  SearchCapsule,
+  StatWell,
   SurfaceCard,
   TEXTURE_DENSITY_STOPS,
+  Texture,
   Well,
   WellRow,
   type TextureIntensity,
@@ -199,6 +203,7 @@ function TexturesDemo() {
     React.useState<TextureIntensity>("bold")
   const [isolated, setIsolated] = React.useState(true)
   const [animated, setAnimated] = React.useState(false)
+  const [query, setQuery] = React.useState("")
 
   const tastefulToolbar = (
     <>
@@ -329,6 +334,39 @@ function TexturesDemo() {
                   <WellRow>Rows stay readable</WellRow>
                 </Well>
               </SurfaceCard>
+              <Glass texture="grain" textureIntensity="subtle" className="p-4">
+                <p className="text-sm font-medium">Grain glass</p>
+                <p
+                  className="mt-1 text-sm"
+                  style={{ color: "var(--tasteful-text-muted)" }}
+                >
+                  Texture follows the glass corner.
+                </p>
+              </Glass>
+              <SearchCapsule
+                texture="scanline"
+                textureIntensity="medium"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onClear={() => setQuery("")}
+                placeholder="Search"
+                shortcut="⌘K"
+              />
+              <StatWell
+                texture="contour"
+                textureIntensity="medium"
+                stats={[
+                  { label: "Plates", value: 10 },
+                  { label: "Stops", value: 5 },
+                ]}
+              />
+              <Texture
+                texture="hatch"
+                textureIntensity="medium"
+                className="tasteful-texture-plate"
+              >
+                <p className="text-sm font-medium">Hatch plate</p>
+              </Texture>
               <div className="flex flex-wrap gap-3">
                 <PressSpringButton texture="emboss" textureIntensity="medium">
                   Emboss press

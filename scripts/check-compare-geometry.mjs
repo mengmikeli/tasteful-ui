@@ -7,6 +7,8 @@
  *
  * Checks header baselines, stage top offsets, and panel sizes within 0.5px
  * on the home spotlight, /components, and every component page.
+ * 375px also runs with a coarse pointer so touch pill height cannot
+ * stretch the Tasteful panel past Stock, including /components/press-spring.
  */
 import puppeteer from "puppeteer-core"
 
@@ -296,6 +298,47 @@ try {
           }
         }
       }
+    }
+  }
+
+  for (const theme of THEMES) {
+    await page.setViewport({
+      width: 375,
+      height: 900,
+      deviceScaleFactor: 1,
+      isMobile: true,
+      hasTouch: true,
+    })
+    await page.goto(`${BASE}/components/press-spring`, {
+      waitUntil: "networkidle0",
+      timeout: 60000,
+    })
+    await setTheme(page, theme)
+    await waitForDemos(page)
+    const coarse = await page.evaluate(
+      () => matchMedia("(pointer: coarse)").matches
+    )
+    if (!coarse) {
+      failures.push(`${theme}@375-coarse:press-spring: pointer is not coarse`)
+    }
+    const grids = await measure(page)
+    if (grids.length === 0) {
+      failures.push(`${theme}@375-coarse:press-spring: no comparison grid`)
+    }
+    for (const [gridIndex, grid] of grids.entries()) {
+      if (grid.panels.length !== 2) {
+        failures.push(
+          `${theme}@375-coarse:press-spring: grid ${gridIndex} has ${grid.panels.length} panels`
+        )
+        continue
+      }
+      comparisons += 1
+      failures.push(
+        ...checkPair(
+          `${theme}@375-coarse:press-spring#${gridIndex}`,
+          grid.panels
+        )
+      )
     }
   }
 } finally {
